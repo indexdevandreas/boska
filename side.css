@@ -582,19 +582,19 @@ h1, h2, h3 { overflow-wrap: break-word; }
    Bare første gang i fanen (sessionStorage) og aldri med redusert bevegelse. Toppbildet tegnes
    under introen med en gang, så den gjør ikke siden tregere. Trykk for å hoppe over. */
 .intro { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; background: #000; cursor: pointer;
-  animation: introUt .55s cubic-bezier(.65,0,.35,1) 1.45s forwards; }
+  animation: introUt .4s cubic-bezier(.65,0,.35,1) .95s forwards; }
 .intro-innhold { display: grid; justify-items: center; gap: 18px; width: min(78vw, 460px); }
-.intro img { width: 100%; opacity: 0; transform: scale(.94); animation: introLogo .7s cubic-bezier(.22,1,.36,1) .15s forwards; }
+.intro img { width: 100%; opacity: 0; transform: scale(.94); animation: introLogo .5s cubic-bezier(.22,1,.36,1) .05s forwards; }
 .intro-strek { display: block; width: 70%; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #2f8cff, #8a5cff 50%, #ff6a1f);
-  transform: scaleX(0); transform-origin: left; animation: introStrek .8s cubic-bezier(.65,0,.35,1) .55s forwards; }
+  transform: scaleX(0); transform-origin: left; animation: introStrek .55s cubic-bezier(.65,0,.35,1) .3s forwards; }
 @keyframes introLogo { to { opacity: 1; transform: none; } }
 @keyframes introStrek { to { transform: scaleX(1); } }
 @keyframes introUt { to { opacity: 0; visibility: hidden; } }
 .intro.ferdig { animation: introUt .3s ease forwards; }
 html.uten-intro .intro { display: none; }
 html:not(.uten-intro) .helt-tekst > * { animation: heltInn .8s cubic-bezier(.22,1,.36,1) both; }
-html:not(.uten-intro) .helt-tekst > :nth-child(1) { animation-delay: 1.6s; }
-html:not(.uten-intro) .helt-tekst > :nth-child(2) { animation-delay: 1.68s; }
-html:not(.uten-intro) .helt-tekst > :nth-child(3) { animation-delay: 1.76s; }
-html:not(.uten-intro) .helt-tekst > :nth-child(4) { animation-delay: 1.84s; }
+html:not(.uten-intro) .helt-tekst > :nth-child(1) { animation-delay: 1s; }
+html:not(.uten-intro) .helt-tekst > :nth-child(2) { animation-delay: 1.07s; }
+html:not(.uten-intro) .helt-tekst > :nth-child(3) { animation-delay: 1.14s; }
+html:not(.uten-intro) .helt-tekst > :nth-child(4) { animation-delay: 1.21s; }
 @keyframes heltInn { from { opacity: 0; transform: translateY(18px); } }
