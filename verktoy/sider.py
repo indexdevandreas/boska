@@ -136,7 +136,7 @@ def topp(aktiv=''):
         {a("/om-oss", "Om oss")}
         {a("/kontakt", "Kontakt")}
       </nav>
-      <a href="{TEL}" class="knapp knapp-mork topp-ring">{RING}<span>Ring {TLF}</span></a>
+      <a href="{TEL}" class="knapp knapp-mork topp-ring" aria-label="Ring {TLF_RA}">{RING}<span>Ring {TLF}</span></a>
       <button type="button" class="meny-knapp" aria-expanded="false" aria-controls="mobilmeny" aria-label="Åpne meny"><span></span><span></span></button>
     </div>
     <nav class="mobilmeny" id="mobilmeny" aria-label="Meny">
@@ -981,7 +981,16 @@ def artikler_sider():
                 {'@type': 'ListItem', 'position': 3, 'name': tittel, 'item': DOMENE + sti}]},
             ORG]}
         os.makedirs(os.path.join(ROT, 'artikler'), exist_ok=True)
-        skriv(f'artikler/{slug}.html', hode(f'{tittel} | Boska Ventilasjon', utdrag, sti, ld) + topp('artikler/' + slug) + main + bunn())
+        forlast = ''
+        if bildenavn.startswith('prosjekt-'):
+            from PIL import Image
+            b1 = Image.open(os.path.join(ROT, 'bilder', 'galleri', f'{bildenavn}-liten.webp')).size[0]
+            b2 = Image.open(os.path.join(ROT, 'bilder', 'galleri', f'{bildenavn}-stor.webp')).size[0]
+            forlast = (f'  <link rel="preload" as="image" type="image/webp" imagesrcset="/bilder/galleri/{bildenavn}-liten.webp {b1}w, '
+                       f'/bilder/galleri/{bildenavn}-stor.webp {b2}w" imagesizes="(max-width: 860px) 92vw, 820px" fetchpriority="high">\n')
+        else:
+            forlast = f'  <link rel="preload" as="image" type="image/webp" href="/bilder/{bildenavn}.webp" fetchpriority="high">\n'
+        skriv(f'artikler/{slug}.html', hode(f'{tittel} | Boska Ventilasjon', utdrag, sti, ld, forlast) + topp('artikler/' + slug) + main + bunn())
         SIDER.append((sti, '0.6'))
 
     kort = ''.join(artikkelkort(*x) for x in ARTIKLER)
