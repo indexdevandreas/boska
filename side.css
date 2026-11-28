@@ -440,9 +440,9 @@ section[id] { scroll-margin-top: 24px; }
 /* ---------- Bunnen: banneret til Tommy på svart ---------- */
 .bunn { background: var(--svart); color: #b9bfc6; }
 .bunn-banner { text-align: center; padding: 72px 0 8px; }
-.bunn-banner picture { display: block; width: min(100% - 16px, 1080px); margin: 0 auto; }
-.bunn-banner img { width: 100%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.bunn-ord { font-weight: 600; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.15; color: #fff; letter-spacing: -.015em; margin-top: .5rem; padding: 0 24px; hyphens: manual; }
+.bunn-logo { display: block; width: min(100% - 48px, 420px); height: auto; margin: 0 auto; }
+
+.bunn-ord { font-weight: 600; font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.15; color: #fff; letter-spacing: -.015em; margin-top: 1.5rem; padding: 0 24px; hyphens: manual; }
 .bunn-spalter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; padding: 64px 0; margin-top: 56px; border-top: 1px solid #1d2126; }
 .bunn-spalter h2 { font-size: 17px; color: #fff; letter-spacing: 0; margin-bottom: 1rem; }
 .bunn-spalter a, .bunn-spalter p { display: block; color: #b9bfc6; text-decoration: none; font-size: 17px; padding: .2rem 0; transition: color .2s, transform .3s var(--mykt); }
@@ -453,7 +453,7 @@ section[id] { scroll-margin-top: 24px; }
 .bunn-linje a { color: #b9bfc6; text-decoration: none; }
 .bunn-linje a:hover { color: #fff; }
 @media (max-width: 900px) { .bunn-spalter { grid-template-columns: 1fr 1fr; gap: 2.5rem 1.5rem; } }
-@media (max-width: 600px) { .bunn-banner { padding-top: 48px; } .bunn-banner picture { width: 100%; } .bunn-banner img { -webkit-mask-image: none; mask-image: none; } }
+@media (max-width: 600px) { .bunn-banner { padding-top: 48px; } .bunn-logo { width: min(100% - 48px, 300px); } }
 
 /* ---------- Mobil: Ring og befaring for hånden når man har rullet litt ---------- */
 .mobillinje { display: none; }
@@ -511,7 +511,6 @@ h1, h2, h3 { overflow-wrap: break-word; }
 .lenke-pil { color: var(--bla); }
 .tekst-lenke { color: var(--bla); }
 .infolinje { background: var(--navy); }
-.topp::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: linear-gradient(90deg, var(--bla), #7a5cff 50%, var(--aksent)); }
 .topp-meny > a::after, .meny-gruppe-lenke::after { background: var(--aksent); }
 .pil-liste svg { color: var(--aksent); }
 @media (hover: hover) { .pil-liste a:hover { color: var(--bla); } }
@@ -573,25 +572,33 @@ h1, h2, h3 { overflow-wrap: break-word; }
 /* Kartet vises alltid */
 .kart { height: 280px; background: var(--bla-lys); display: block; box-shadow: inset 0 0 0 1px #d3dff3; }
 
-/* ---------- Introen på forsiden: logoen på svart, lufta glir under, siden kommer fram ----------
-   Bare første gang i fanen (sessionStorage) og aldri med redusert bevegelse. Toppbildet tegnes
-   under introen med en gang, så den gjør ikke siden tregere. Trykk for å hoppe over. */
+/* ---------- Introen på forsiden: viften snurrer, glir inn i logoen, og navnet kommer opp ----------
+   Viften er Tommys eget merke (bildet han bruker på Facebook). Den lander nøyaktig på virvelen i
+   logoen (18,3 % inn, 46,1 % ned, 32,6 % av bredden), og logoen med navnet toner fram over.
+   Bare første gang i fanen (sessionStorage) og aldri med redusert bevegelse. Trykk for å hoppe over. */
 .intro { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; background: #000; cursor: pointer;
-  animation: introUt .4s cubic-bezier(.65,0,.35,1) .95s forwards; }
-.intro-innhold { display: grid; justify-items: center; gap: 18px; width: min(78vw, 460px); }
-.intro img { width: 100%; opacity: 0; transform: scale(.94); animation: introLogo .5s cubic-bezier(.22,1,.36,1) .05s forwards; }
-.intro-strek { display: block; width: 70%; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #2f8cff, #8a5cff 50%, #ff6a1f);
-  transform: scaleX(0); transform-origin: left; animation: introStrek .55s cubic-bezier(.65,0,.35,1) .3s forwards; }
-@keyframes introLogo { to { opacity: 1; transform: none; } }
-@keyframes introStrek { to { transform: scaleX(1); } }
+  animation: introUt .4s cubic-bezier(.65,0,.35,1) 1.65s forwards; }
+.intro-logo { position: relative; width: min(84vw, 560px); aspect-ratio: 640 / 231; }
+.intro-navn { position: relative; z-index: 2; width: 100%; height: auto; opacity: 0; clip-path: inset(0 0 0 30%); animation: introNavn .5s cubic-bezier(.22,1,.36,1) 1.05s forwards; }
+.intro-vifte { position: absolute; z-index: 1; left: 2%; top: 1%; width: 32.6%; height: auto; border-radius: 50%;
+  -webkit-mask-image: radial-gradient(circle, #000 66%, transparent 71%); mask-image: radial-gradient(circle, #000 66%, transparent 71%);
+  opacity: 0; animation: introVifte 1.5s linear .05s forwards; will-change: transform, opacity; }
+@keyframes introVifte {
+  0%   { opacity: 0; transform: translate(97%, 4%) scale(1.35) rotate(-1080deg); animation-timing-function: cubic-bezier(.1,.62,.25,1); }
+  10%  { opacity: 1; }
+  62%  { opacity: 1; transform: translate(97%, 4%) scale(1.35) rotate(0deg); animation-timing-function: cubic-bezier(.65,0,.35,1); }
+  80%  { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: translate(0, 0) scale(1) rotate(0deg); }
+}
+@keyframes introNavn { from { opacity: 0; clip-path: inset(0 0 0 30%); transform: translateX(-10px); } to { opacity: 1; clip-path: inset(0 0 0 0); transform: none; } }
 @keyframes introUt { to { opacity: 0; visibility: hidden; } }
 .intro.ferdig { animation: introUt .3s ease forwards; }
 html.uten-intro .intro { display: none; }
 html:not(.uten-intro) .helt-tekst > * { animation: heltInn .8s cubic-bezier(.22,1,.36,1) both; }
-html:not(.uten-intro) .helt-tekst > :nth-child(1) { animation-delay: 1s; }
-html:not(.uten-intro) .helt-tekst > :nth-child(2) { animation-delay: 1.07s; }
-html:not(.uten-intro) .helt-tekst > :nth-child(3) { animation-delay: 1.14s; }
-html:not(.uten-intro) .helt-tekst > :nth-child(4) { animation-delay: 1.21s; }
+html:not(.uten-intro) .helt-tekst > :nth-child(1) { animation-delay: 1.7s; }
+html:not(.uten-intro) .helt-tekst > :nth-child(2) { animation-delay: 1.77s; }
+html:not(.uten-intro) .helt-tekst > :nth-child(3) { animation-delay: 1.84s; }
+html:not(.uten-intro) .helt-tekst > :nth-child(4) { animation-delay: 1.91s; }
 @keyframes heltInn { from { opacity: 0; transform: translateY(18px); } }
 .anmeldelser .anm { justify-content: flex-start; gap: 1rem; }
 .anmeldelser .anm figcaption { margin-top: auto; }
