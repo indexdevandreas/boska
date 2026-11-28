@@ -234,6 +234,13 @@ h1,h2,h3,h4 {
 .reveal.from-right { transform: translateX(48px); }
 .reveal.scale-up   { transform: scale(0.93) translateY(18px); }
 .reveal.big-up     { transform: translateY(70px); }
+/* Når elementet er kommet inn, skal det stå på plass. Uten denne vinner
+   from-left/from-right/scale-up over .in (samme spesifisitet, står senere),
+   og elementene ble stående 48px forskjøvet eller i 93 % størrelse. */
+.reveal.in.from-left,
+.reveal.in.from-right,
+.reveal.in.scale-up,
+.reveal.in.big-up { transform: none; }
 
 .testimonial-section .reveal,
 .cta-section .reveal { transition-duration: 1.1s; }
@@ -666,6 +673,11 @@ main > .ventilasjon-hero {
 .service-photo-card:last-child .spc-content {
   padding-left: max(2.5rem, calc((100vw - var(--max-w)) / 4));
 }
+/* Kortene er bare halve bredden: høyremargen skal ikke regnes ut fra hele skjermen */
+.service-photo-card:first-child .spc-content,
+.service-photo-card:last-child .spc-content {
+  padding-right: 3rem;
+}
 .spc-num {
   display: block;
   font-family: 'Montserrat', var(--font), sans-serif;
@@ -730,6 +742,7 @@ main > .ventilasjon-hero {
   .service-photo-grid { grid-template-columns: 1fr; }
   .service-photo-card { min-height: 480px; }
   .spc-content,
+  .service-photo-card:first-child .spc-content,
   .service-photo-card:last-child .spc-content {
     padding: 2.5rem 1.5rem;
   }
@@ -1902,6 +1915,7 @@ a.hc-item-val:hover { color: var(--c-primary); }
   background: var(--c-line);
 }
 .marquee-item--tall { width: 360px; height: 280px; }
+.marquee-item--portrait { width: 240px; height: 280px; }
 
 .marquee-item img {
   width: 100%; height: 100%;
@@ -1927,6 +1941,7 @@ a.hc-item-val:hover { color: var(--c-primary); }
 @media (max-width: 768px) {
   .marquee-item { width: 300px; height: 200px; }
   .marquee-item--tall { width: 260px; height: 200px; }
+  .marquee-item--portrait { width: 172px; height: 200px; }
   .gallery-section { padding: 4rem 0 0; }
 }
 
@@ -2477,6 +2492,7 @@ a.hc-item-val:hover { color: var(--c-primary); }
   /* Gallery */
   .marquee-item { width: 260px; height: 175px; }
   .marquee-item--tall { width: 220px; height: 175px; }
+  .marquee-item--portrait { width: 150px; height: 175px; }
 
   /* Service photo cards */
   .service-photo-card { min-height: 420px; }
