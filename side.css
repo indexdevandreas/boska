@@ -603,3 +603,12 @@ html:not(.uten-intro) .helt-tekst > :nth-child(4) { animation-delay: 1.91s; }
 .anmeldelser .anm { justify-content: flex-start; gap: 1rem; }
 .anmeldelser .anm figcaption { margin-top: auto; }
 .anmeldelser .anm blockquote { margin-bottom: 1rem; }
+
+/* «Utviklet av index dev.» med sebraen, som på Olympus */
+.bunn-kreditt { color: #8a9098; }
+.bunn-kreditt a { display: inline-flex; align-items: center; gap: 6px; margin-left: 2px; color: #fff; font-weight: 600; white-space: nowrap; vertical-align: middle; }
+.bunn-kreditt img { width: 26px; height: 26px; }
+.bunn-kreditt a:hover { color: #fff; opacity: .85; }
+@media (min-width: 761px) and (max-width: 1340px) { .bunn-linje-rad { padding-right: 80px; } }
+.bunn-kreditt { display: inline-flex; align-items: center; gap: 6px; }
+.bunn-kreditt a { margin-left: 0; vertical-align: baseline; }
