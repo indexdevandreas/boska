@@ -558,7 +558,8 @@ h1, h2, h3 { overflow-wrap: break-word; }
 .anmeldelser h2 { color: #fff; }
 .anmeldelser .anm-rad { gap: 20px; }
 .anmeldelser .anm, .anmeldelser .anm:first-child { padding: 2rem 2rem 1.75rem; border: 0; border-radius: 16px; background: #fff; transition: transform .45s var(--mykt), box-shadow .45s var(--mykt); }
-.anmeldelser .anm::before { content: '«'; font: 400 54px/0.6 var(--sitat); color: var(--aksent); height: 22px; }
+.anmeldelser .anm-stjerner { display: flex; gap: 3px; margin: 0; color: var(--aksent); line-height: 0; }
+.anmeldelser .anm-stjerner svg { width: 20px; height: 20px; fill: currentColor; }
 .anmeldelser .anm blockquote { font-size: clamp(1.2rem, 1.6vw, 1.35rem); }
 .anmeldelser .anm figcaption { padding-top: 1rem; border-top: 1px solid var(--linje); }
 @media (hover: hover) { .anmeldelser .anm:hover { transform: translateY(-4px); box-shadow: 0 24px 44px -28px rgba(0,0,0,.6); } }

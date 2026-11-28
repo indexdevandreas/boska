@@ -409,7 +409,9 @@ ANMELDELSER = [
 def anmeldelser():
     """De tre Google-anmeldelsene, stille ved siden av hverandre. Ikke rullebånd:
     med bare tre anmeldelser ser det ut som vi later som det er flere (Andreas 28. nov)."""
-    kort = ''.join(f'<figure class="anm"><blockquote>{t}</blockquote><figcaption>{n}<span>Google-anmeldelse</span></figcaption></figure>'
+    stjerne = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>'
+    stjerner = f'<p class="anm-stjerner" role="img" aria-label="5 av 5 stjerner">{stjerne * 5}</p>'
+    kort = ''.join(f'<figure class="anm">{stjerner}<blockquote>{t}</blockquote><figcaption>{n}<span>Google-anmeldelse</span></figcaption></figure>'
                    for t, n in ANMELDELSER)
     return f"""
     <section class="anmeldelser" aria-labelledby="anm-tittel">
