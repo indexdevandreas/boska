@@ -43,6 +43,7 @@ MENY = [(s, k) for s, k, *_ in TJENESTER] + [('befaring', 'Gratis befaring')]
 KUNDER = [('privat', 'Private boliger'), ('borettslag', 'Borettslag og sameier'), ('naering', 'Næring, offentlig og industri')]
 ARTIKLER = [
     # slug, tittel, utdrag, bilde (fil i bilder/ eller galleri-navn)
+    ('hva-bor-et-tilbud-pa-ventilasjon-inneholde', 'Hva bør et tilbud på ventilasjon inneholde?', 'Pris, hva som er med, tillegg og dokumentasjon. Dette bør du se etter før du sier ja.', 'prosjekt-02'),
     ('trenger-jeg-a-bytte-ventilasjonsanlegget', 'Trenger jeg å bytte ventilasjonsanlegget?', 'Ikke alltid. Slik finner du ut om service, oppgradering eller nytt anlegg er riktig for deg.', 'prosjekt-05'),
     ('hvordan-finner-jeg-ut-om-ventilasjonen-fungerer', 'Hvordan finner jeg ut om ventilasjonen fungerer?', 'Det du kan se og kjenne etter selv, og når det er lurt å få anlegget målt.', 'prosjekt-10'),
     ('hvorfor-rense-ventilasjonskanalene', 'Hvorfor rense ventilasjonskanalene?', 'Støv og smuss samler seg over tid. Dette skjer, og dette gjør kanalrensen.', 'for-kjokken'),
@@ -288,9 +289,8 @@ def kontakt_del(tittel='Bestill gratis befaring', h='h2'):
             <a href="#" class="sosial" aria-label="Boska Ventilasjon på Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v6h4v-6h3l1-4h-4V8z"/></svg></a>
             <a href="#" class="sosial" aria-label="Boska Ventilasjon på Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
           </div>
-          <div class="kart" data-kart="https://www.google.com/maps?q=%C3%98rsta&amp;z=11&amp;output=embed">
-            <button type="button" class="kart-knapp">Vis kart over Ørsta</button>
-            <p>Kartet hentes fra Google når du trykker.</p>
+          <div class="kart">
+            <iframe src="https://www.google.com/maps?q=%C3%98rsta&amp;z=10&amp;output=embed" title="Kart over Ørsta" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
         </div>
         <form class="skjema" id="skjema" novalidate>
@@ -408,16 +408,22 @@ ANMELDELSER = [
 
 
 def anmeldelser():
-    f = '\n'.join(f'''          <figure class="anm"><blockquote>«{t}»</blockquote><figcaption>{n}<span>Google-anmeldelse</span></figcaption></figure>''' for t, n in ANMELDELSER)
-    return f'''
+    """Rullebånd som går i loop. Anmeldelsene legges inn to ganger per halvdel, så båndet alltid er
+    bredere enn skjermen, og halvdelen gjentas (aria-hidden) så overgangen ikke synes."""
+    def kort(skjult):
+        ah = ' aria-hidden="true"' if skjult else ''
+        return ''.join(f'<figure class="anm"{ah}><blockquote>{t}</blockquote><figcaption>{n}<span>Google-anmeldelse</span></figcaption></figure>'
+                       for t, n in ANMELDELSER)
+    halv = kort(False) + kort(True)
+    return f"""
     <section class="anmeldelser" aria-labelledby="anm-tittel">
       <div class="ramme">
         <h2 id="anm-tittel">Hva kundene sier</h2>
-        <div class="anm-rad">
-{f}
-        </div>
       </div>
-    </section>'''
+      <div class="anm-band" tabindex="0" aria-label="Kundeanmeldelser fra Google, ruller av seg selv. Hold over for å stoppe.">
+        <div class="anm-spor">{halv}{kort(True)}{kort(True)}</div>
+      </div>
+    </section>"""
 
 
 ORG = {
@@ -491,7 +497,7 @@ def artikkelkort(slug, tittel, utdrag, bildenavn):
         bh = bilde(bildenavn, '', '(max-width: 900px) 92vw, 380px')
     else:
         bh = f'<img src="/bilder/{bildenavn}.webp" width="680" height="510" alt="" loading="lazy" decoding="async">'
-    return (f'<a href="/artikler/{slug}" class="art-kort"><span class="art-bilde">{bh}</span>'
+    return (f'<a href="/artikler/{slug}" class="art-kort"><span class="art-bilde">{bh}<span class="bilde-merke"><img src="/bilder/logo-topp.webp" alt="" width="304" height="108" loading="lazy" decoding="async"></span></span>'
             f'<strong>{del_ord(tittel)}</strong><span class="art-utdrag">{utdrag}</span><em>Les artikkelen {PIL}</em></a>')
 
 
@@ -883,9 +889,9 @@ def kundesider():
 def sitat_del(i):
     t, n = ANMELDELSER[i]
     return f"""
-    <section class="anmeldelser" aria-label="Kundeanmeldelse">
+    <section class="sitat-del" aria-label="Kundeanmeldelse">
       <div class="ramme ramme-smal">
-        <figure class="anm" style="padding:0;border:0"><blockquote>«{t}»</blockquote><figcaption>{n}<span>Google-anmeldelse</span></figcaption></figure>
+        <figure><blockquote>«{t}»</blockquote><figcaption>{n}<span>Google-anmeldelse</span></figcaption></figure>
       </div>
     </section>"""
 
@@ -893,6 +899,14 @@ def sitat_del(i):
 # ---------- Artiklene ----------
 
 ARTIKKELTEKST = {
+    'hva-bor-et-tilbud-pa-ventilasjon-inneholde': ('Et godt tilbud skal ikke gi deg overraskelser når regningen kommer. Her er det du bør se etter før du sier ja til en ventilasjonsjobb.', [
+        ('Hva jobben omfatter', '<p>Tilbudet bør si tydelig hva som skal gjøres. Gjelder det et nytt anlegg, en oppgradering, service eller kanalrens? Står det hva som er med, er det lettere å sammenligne, og lettere å se hva som ikke er med.</p>'),
+        ('Prisen, og hva som er med i den', '<p>Se etter én pris for jobben, og en liste over hva den dekker. Hos oss har kanalrens med innregulering fast pris, 3 990 kr per bolig inkl. mva., og listen over hva som er med står på <a href="/kanalrens">siden om kanalrens</a>. Andre jobber gir vi pris på etter en gratis befaring.</p>'),
+        ('Tillegg som kan komme', '<p>Spør om noe kan komme i tillegg. Hos oss er det bare reisen: ved ferje eller reisevei over 30 minutter kommer 490 kr i tillegg. Det står i tilbudet før du sier ja.</p>'),
+        ('Dokumentasjon når jobben er ferdig', '<p>Du bør få dokumentasjon på det som er gjort. Etter kanalrens får du før- og etterbilder og en rapport. Etter andre jobber får du ryddig dokumentasjon på arbeidet.</p>'),
+        ('Hvem du har kontakt med', '<p>Et tilbud er også en avtale med folk. Spør hvem du kan ringe underveis. Hos oss får du tett, personlig oppfølging fra første befaring til ferdig arbeid.</p>'),
+        ('Slik gjør vi det', '<p>Vi kommer på en gratis og uforpliktende befaring, ser på bygget og anlegget, og sier fra om hva du trenger, og hva du ikke trenger. Så får du et tydelig tilbud uten overraskelser, og du bestemmer selv. <a href="/artikler/slik-foregar-en-befaring">Les hvordan befaringen foregår</a>.</p>'),
+    ]),
     'trenger-jeg-a-bytte-ventilasjonsanlegget': ('Kort svar: ikke alltid. Mange anlegg blir gode igjen med service eller en oppgradering. Andre ganger er det bedre å bytte. Slik finner du ut hva som gjelder for deg.', [
         ('Tegn på at anlegget ikke gjør jobben', '<p>Tung eller innestengt luft, dugg på vinduene, lukt som blir hengende igjen og et anlegg som bråker mer enn før, er alle tegn på at noe bør ses på. <a href="/artikler/tegn-pa-at-ventilasjonen-trenger-service">Les mer om tegnene</a>.</p>'),
         ('Når service kan være nok', '<p>Er anlegget i grei stand, kan det holde med service, filterbytte og kanalrens med innregulering. Da får anlegget riktige luftmengder igjen, og du får dokumentasjon på hva som er gjort.</p>'),
@@ -963,7 +977,7 @@ def artikler_sider():
         <nav class="sti" aria-label="Brødsmuler"><a href="/">Forside</a><span aria-hidden="true">/</span><a href="/artikler">Artikler</a><span aria-hidden="true">/</span><span aria-current="page">{tittel}</span></nav>
         <h1>{del_ord(tittel)}</h1>
         <p class="ingress">{fast(ingress)}</p>
-        <div class="artikkel-bilde">{bh}</div>
+        <div class="artikkel-bilde">{bh}<span class="bilde-merke"><img src="/bilder/logo-topp.webp" alt="" width="304" height="108" decoding="async"></span></div>
         {tekst}
         <div class="artikkel-kort"><p><strong>Vil du ha hjelp?</strong> Ring <a href="{TEL}">{TLF}</a> eller <a href="/kontakt">bestill en gratis befaring</a>. Vi holder til i Ørsta og leverer på hele Sunnmøre.</p></div>
       </div>
@@ -1028,9 +1042,10 @@ def personvern_og_404():
     pv = open(os.path.join(ROT, 'personvern.html'), encoding='utf-8').read()
     m = re.search(r'<div class="juridisk">(.*?)<p style="margin-top:2.5rem">', pv, re.S)
     innhold = m.group(1) if m else ''
-    if 'Kartet på kontaktsiden' not in innhold:
+    innhold = innhold.replace(' Kartet på kontaktsiden hentes fra Google bare når du trykker «Vis kart». Da kan Google lagre informasjonskapsler og få IP-adressen din.', '')
+    if 'Google Maps' not in innhold:
         innhold = innhold.replace('Nettsiden bruker ingen informasjonskapsler (cookies) og ingen sporingsverktøy for annonser eller analyse.',
-                              'Nettsiden bruker ingen informasjonskapsler (cookies) og ingen sporingsverktøy for annonser eller analyse. Kartet på kontaktsiden hentes fra Google bare når du trykker «Vis kart». Da kan Google lagre informasjonskapsler og få IP-adressen din.')
+                              'Nettsiden bruker ingen informasjonskapsler (cookies) og ingen sporingsverktøy for annonser eller analyse. Kartet over Ørsta på nettsiden hentes fra Google Maps. Når kartet vises, kan Google lagre informasjonskapsler og få IP-adressen din.')
     main = f'''
   <main id="innhold">
     <section class="side-topp side-topp-enkel">

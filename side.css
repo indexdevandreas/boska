@@ -13,7 +13,10 @@
   --dempet: #646b74;
   --linje: #e4e6e9;
   --flate: #f4f5f6;
-  --aksent: #c2410c;          /* logoens oransje, mørk nok mot hvitt */
+  --aksent: #cf410d;          /* logoens rødoransje, mørk nok til hvit tekst (4,8:1) */
+  --bla: #1d5fd1;             /* den blå lufta i banneret (5,8:1 mot hvitt) */
+  --navy: #0b2547;
+  --bla-lys: #eef3fc;
   --ramme: 1200px;
   --rund: 16px;
   --skrift: 'Barlow', 'Barlow-reserve', system-ui, sans-serif;
@@ -487,3 +490,90 @@ section[id] { scroll-margin-top: 24px; }
   .knapp { white-space: normal; text-align: center; line-height: 1.25; padding-block: .75rem; }
 }
 h1, h2, h3 { overflow-wrap: break-word; }
+
+/* Boska-logoen på artikkelbildene */
+.art-bilde, .artikkel-bilde { position: relative; }
+.bilde-merke { position: absolute; left: 14px; top: 14px; z-index: 1; display: block; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.94); box-shadow: 0 4px 16px -6px rgba(16,19,23,.35); }
+.bilde-merke img { height: 26px; width: auto; }
+.artikkel-bilde .bilde-merke { left: 20px; top: 20px; padding: 9px 16px; }
+.artikkel-bilde .bilde-merke img { height: 34px; }
+@media (max-width: 600px) { .bilde-merke img { height: 22px; } .artikkel-bilde .bilde-merke { left: 12px; top: 12px; padding: 7px 12px; } .artikkel-bilde .bilde-merke img { height: 26px; } }
+
+
+/* ======================================================================
+   Farger fra logoen og banneret: rødoransje på handlingene, blått på
+   flater og lenker (Andreas 28. nov: «litt mer farger … den rødoransje og blå»)
+   ====================================================================== */
+.knapp-mork { background-color: var(--aksent); --fyll: var(--navy); }
+.knapp-kant { color: var(--bla); box-shadow: inset 0 0 0 1.5px var(--bla); --fyll: var(--bla); }
+.knapp-lys { --fyll: var(--aksent); }
+@media (hover: hover) { .knapp-lys:hover { color: #fff; } }
+.lenke-pil { color: var(--bla); }
+.tekst-lenke { color: var(--bla); }
+.infolinje { background: var(--navy); }
+.topp::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: linear-gradient(90deg, var(--bla), #7a5cff 50%, var(--aksent)); }
+.topp-meny > a::after, .meny-gruppe-lenke::after { background: var(--aksent); }
+.pil-liste svg { color: var(--aksent); }
+@media (hover: hover) { .pil-liste a:hover { color: var(--bla); } }
+.hake-liste li::before { background: var(--aksent); }
+.prisliste dd { color: var(--aksent); }
+.sp-liste summary::before, .sp-liste summary::after { background: var(--aksent); }
+@media (hover: hover) { .sp-liste summary:hover { color: var(--bla); } }
+.befaring, .sporsmal, .tekstdel.flate { background: var(--bla-lys); }
+.steg, .steg li, .sp-liste, .sp-liste details { border-color: #d3dff3; }
+.side-topp { background: linear-gradient(180deg, var(--bla-lys), #fff 85%); }
+.liten-tj { border-top-color: var(--bla); }
+@media (hover: hover) { .liten-tj:hover { border-color: var(--aksent); } .liten-tj:hover strong { color: var(--aksent); } }
+@media (hover: hover) { .rad-pil:hover { background: var(--bla); } }
+.mobillinje a:last-child { background: var(--aksent); }
+.kontakt-tlf { color: var(--navy); }
+.felt input:focus, .felt select:focus, .felt textarea:focus { border-color: var(--bla); box-shadow: 0 0 0 3px rgba(29,95,209,.15); }
+
+/* Utsagnet på mørk blå */
+.utsagn { background: var(--navy); color: #fff; }
+.utsagn-tekst { color: #fff; }
+.utsagn-ingress { color: #b8c7e0; }
+.utsagn-bunn { border-top-color: #22406b; }
+.utsagn-navn, .leverer { color: #fff; }
+.utsagn-navn em, .leverer::before { color: #b8c7e0; }
+.leverer li { border-left-color: #2b4c7c; }
+
+/* Artikkelkortene: mørk blå tekstflate, rødoransje lenke, blå ved hover */
+.art-kort { border-radius: 16px; overflow: hidden; background: var(--navy); box-shadow: 0 18px 40px -28px rgba(11,37,71,.6); transition: transform .45s var(--mykt), box-shadow .45s var(--mykt); }
+.art-kort .art-bilde { border-radius: 0; }
+.art-kort strong { color: #fff; margin: 0; padding: 1.4rem 1.5rem 0; transition: color .3s; }
+.art-kort .art-utdrag { color: #b8c7e0; padding: .5rem 1.5rem 0; flex: 1; }
+.art-kort em { color: #ff7a45; padding: 1.1rem 1.5rem 1.5rem; margin: 0; }
+.art-kort { position: relative; }
+.art-kort::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, var(--bla), #7a5cff 50%, var(--aksent)); z-index: 2; transform: scaleX(0); transform-origin: left; transition: transform .6s var(--mykt); }
+@media (hover: hover) {
+  .art-kort:hover { transform: translateY(-4px); background: var(--bla); box-shadow: 0 26px 50px -28px rgba(29,95,209,.7); }
+  .art-kort:hover::after { transform: scaleX(1); }
+  .art-kort:hover strong { color: #fff; }
+  .art-kort:hover em { color: #fff; }
+}
+.artikler { background: #fff; }
+
+/* Anmeldelsene: rullebånd som går i loop */
+.anmeldelser { background: var(--navy); border-top: 0; overflow: hidden; }
+.anmeldelser h2 { color: #fff; }
+.anm-band { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.anm-spor { display: flex; gap: 20px; width: max-content; animation: anmRull 60s linear infinite; }
+.anm-band:hover .anm-spor, .anm-band:focus-within .anm-spor { animation-play-state: paused; }
+@keyframes anmRull { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 10px)); } }
+.anm-band .anm { width: 400px; flex: none; margin: 0; padding: 2rem 2rem 1.75rem; border: 0; border-radius: 16px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; gap: 1.75rem; transition: transform .4s var(--mykt); }
+.anm-band .anm:first-child { padding: 2rem 2rem 1.75rem; }
+.anm-band .anm::before { content: '«'; font: 400 54px/0.6 var(--sitat); color: var(--aksent); height: 22px; }
+.anm-band .anm blockquote { font-size: 1.3rem; }
+.anm-band .anm figcaption { padding-top: 1rem; border-top: 1px solid var(--linje); }
+@media (hover: hover) { .anm-band .anm:hover { transform: translateY(-4px); } }
+@media (max-width: 600px) { .anm-band .anm { width: 300px; padding: 1.6rem 1.5rem 1.4rem; } .anm-band .anm blockquote { font-size: 1.15rem; } }
+@media (prefers-reduced-motion: reduce) { .anm-spor { animation: none; } .anm-band { overflow-x: auto; } }
+.sitat-del { padding: 104px 0; background: var(--bla-lys); }
+.sitat-del blockquote { margin: 0; font: 400 clamp(1.5rem, 2.6vw, 2.1rem)/1.35 var(--sitat); color: var(--navy); }
+.sitat-del figure { margin: 0; }
+.sitat-del figcaption { margin-top: 1.5rem; font-weight: 600; color: var(--blekk); }
+.sitat-del figcaption span { display: block; font-weight: 400; font-size: 16px; color: var(--dempet); }
+
+/* Kartet vises alltid */
+.kart { height: 280px; background: var(--bla-lys); display: block; box-shadow: inset 0 0 0 1px #d3dff3; }
