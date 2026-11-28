@@ -506,6 +506,41 @@ INTRO = """
 """
 
 
+def for_etter_glider(klasse='', straks=False):
+    """Før- og etterbildene fra kanalrensen, oppå hverandre. Man drar (eller bruker piltastene) for å sammenligne."""
+    lz = '' if straks else ' loading="lazy"'
+    return f"""<div class="glider {klasse}" style="--pos:50%">
+          <img src="/bilder/for-kjokken.webp" width="680" height="510" alt="Kanalen før rens: støv og smuss på innsiden"{lz} decoding="async">
+          <div class="glider-etter"><img src="/bilder/etter-kjokken.webp" width="680" height="510" alt="Samme kanal etter rens"{lz} decoding="async"></div>
+          <span class="glider-merke glider-for">Før</span><span class="glider-merke glider-etter-merke">Etter</span>
+          <span class="glider-strek" aria-hidden="true"><span class="glider-hank"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Dra for å sammenligne før og etter kanalrens">
+        </div>"""
+
+
+LUFT_SPORSMAL = [
+    'Føles luften tung eller innestengt?',
+    'Blir det dugg på innsiden av vinduene?',
+    'Blir lukt hengende igjen etter matlaging eller dusjing?',
+    'Bråker anlegget mer enn før?',
+    'Er du usikker på når filteret sist ble byttet?',
+]
+
+
+def luftsjekk():
+    rader = ''.join(f'<li><span>{q}</span><span class="ls-valg"><button type="button" data-svar="ja" aria-pressed="false">Ja</button><button type="button" data-svar="nei" aria-pressed="false">Nei</button></span></li>' for q in LUFT_SPORSMAL)
+    return f"""<div class="luftsjekk" id="luftsjekk">
+          <p class="ls-tittel">Luftsjekken</p>
+          <p class="ls-ingress">Fem raske spørsmål om ventilasjonen der du bor eller jobber.</p>
+          <ol class="ls-liste">{rader}</ol>
+          <div class="ls-resultat" hidden aria-live="polite">
+            <p class="ls-dom"></p>
+            <p class="ls-tekst"></p>
+            <a href="#kontakt" class="knapp knapp-mork ls-befaring">Bestill gratis befaring {PIL}</a>
+          </div>
+        </div>"""
+
+
 def forside():
     ld = {'@context': 'https://schema.org', '@graph': [ORG,
           {'@type': 'WebSite', '@id': DOMENE + '/#nettsted', 'url': DOMENE + '/', 'name': 'Boska Ventilasjon', 'inLanguage': 'nb-NO', 'publisher': {'@id': DOMENE + '/#bedrift'}},
@@ -571,6 +606,18 @@ def forside():
       </div>
     </section>
 
+    <section class="forskjell" aria-labelledby="forskjell-tittel">
+      <div class="ramme forskjell-rad">
+        <div class="forskjell-tekst">
+          <h2 id="forskjell-tittel">Se forskjellen</h2>
+          <p>Slik så kanalen i et kjøkkenavtrekk ut før og etter kanalrens. Dra i bildet for å sammenligne.</p>
+          <p>Etter hver kanalrens får du før- og etterbilder og en rapport, så du ser selv hva som er gjort.</p>
+          <a href="/kanalrens" class="knapp knapp-kant">Les om kanalrens {PIL}</a>
+        </div>
+        {for_etter_glider()}
+      </div>
+    </section>
+
     <section class="inneklima" aria-labelledby="inneklima-tittel">
       <div class="ramme inneklima-rad">
         <div class="inneklima-tekst">
@@ -579,10 +626,7 @@ def forside():
           <p>Over tid samler støv og smuss seg i kanalene, og filtrene tettes. Da må anlegget jobbe hardere, og luften blir dårligere. Service, filterbytte og kanalrens holder anlegget i god stand.</p>
           <a href="/artikler/tegn-pa-at-ventilasjonen-trenger-service" class="knapp knapp-kant">Fem tegn på at anlegget trenger service {PIL}</a>
         </div>
-        <div class="inneklima-bilder" aria-hidden="true">
-          {bilde('prosjekt-06', '', '(max-width: 900px) 45vw, 280px')}
-          {bilde('prosjekt-07', '', '(max-width: 900px) 45vw, 280px')}
-        </div>
+        {luftsjekk()}
       </div>
     </section>
 
@@ -635,8 +679,7 @@ def forside():
 
 def tjenesteside(slug, sti_navn, tittel, beskrivelse, h1, ingress, toppbilde, deler, faq, tjeneste):
     if toppbilde == 'for-etter':
-        bh = ('<span class="for-etter stor"><span><img src="/bilder/for-kjokken.webp" width="680" height="510" alt="Kanal før rens" fetchpriority="high" decoding="async"><em>Før</em></span>'
-              '<span><img src="/bilder/etter-kjokken.webp" width="680" height="510" alt="Samme kanal etter rens" decoding="async"><em>Etter</em></span></span>')
+        bh = for_etter_glider('glider-hoy', straks=True)
     elif toppbilde == 'tommy':
         bh = '<picture><source srcset="/bilder/tommy.avif" type="image/avif"><img src="/bilder/tommy.webp" width="560" height="700" alt="Tommy Boska, daglig leder i Boska Ventilasjon" fetchpriority="high" decoding="async"></picture>'
     else:

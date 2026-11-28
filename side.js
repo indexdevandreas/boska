@@ -28,7 +28,7 @@
 
   /* Inntoning: det som ikke er på skjermen ved lasting, toner inn når det kommer fram */
   const inn = document.querySelectorAll(
-    '.seksjon-topp, .tj-kort, .innledning-rad > *, .inneklima-tekst, .inneklima-bilder, .utsagn-tekst, .utsagn-ingress, .utsagn-bunn, ' +
+    '.seksjon-topp, .tj-kort, .innledning-rad > *, .inneklima-tekst, .luftsjekk, .forskjell-tekst, .forskjell .glider, .utsagn-tekst, .utsagn-ingress, .utsagn-bunn, ' +
     '.befaring-tekst, .befaring-bilde, .om-bilde, .om-tekst, .anm, .art-kort, .sporsmal h2, .sp-liste, .kontakt-info, .skjema, ' +
     '.punkter-rad > *, .tekstdel .ramme, .priser-rad > *, .liten-tj, .anmeldelser h2'
   );
@@ -111,6 +111,48 @@
       if (Math.abs(dx) > 40) vis(dx < 0 ? i + 1 : i - 1);
       x0 = null;
     }, { passive: true });
+  }
+
+  /* Før/etter-glideren */
+  document.querySelectorAll('.glider').forEach((g) => {
+    const r = g.querySelector('input[type=range]');
+    if (!r) return;
+    const sett = () => g.style.setProperty('--pos', r.value + '%');
+    r.addEventListener('input', sett);
+    sett();
+  });
+
+  /* Luftsjekken på forsiden */
+  const ls = document.getElementById('luftsjekk');
+  if (ls) {
+    const rader = [...ls.querySelectorAll('.ls-liste li')];
+    const res = ls.querySelector('.ls-resultat');
+    const oppdater = () => {
+      const svar = rader.map((li) => { const v = li.querySelector('[aria-pressed="true"]'); return v ? v.dataset.svar : null; });
+      if (svar.includes(null)) { res.hidden = true; return; }
+      const ja = svar.filter((x) => x === 'ja').length;
+      const [dom, tekst] = ja === 0
+        ? ['Det høres bra ut.', 'Ingen av tegnene passet. Husk at filteret må byttes jevnlig. Med en filteravtale minner vi deg på det.']
+        : ja <= 2
+          ? ['Det kan være lurt å få anlegget sett på.', 'Du svarte ja på ' + ja + ' av 5. Service eller kanalrens med innregulering kan være nok. På en gratis befaring får du et ærlig svar.']
+          : ['Anlegget bør ses på.', 'Du svarte ja på ' + ja + ' av 5. Bestill en gratis befaring, så får du et ærlig svar på hva som trengs, og et tydelig tilbud.'];
+      res.querySelector('.ls-dom').textContent = dom;
+      res.querySelector('.ls-tekst').textContent = tekst;
+      res.hidden = false;
+      const valgte = rader.filter((_, i) => svar[i] === 'ja').map((li) => li.firstElementChild.textContent.replace('?', '').toLowerCase());
+      res.dataset.melding = 'Luftsjekken: ja på ' + ja + ' av 5' + (valgte.length ? ': ' + valgte.join('; ') : '') + '. Jeg vil gjerne ha en gratis befaring.';
+    };
+    rader.forEach((li) => li.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+      li.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      oppdater();
+    })));
+    ls.querySelector('.ls-befaring').addEventListener('click', () => {
+      const f = document.getElementById('skjema');
+      if (f && res.dataset.melding) {
+        f.melding.value = res.dataset.melding;
+        if (f.tjeneste) f.tjeneste.value = 'Befaring';
+      }
+    });
   }
 
   /* Kontaktskjema (Web3Forms). Henvendelsen går til e-posten som er registrert på nøkkelen. */
