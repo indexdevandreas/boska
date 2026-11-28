@@ -1,5 +1,5 @@
-# Cloudflare Pages les denne fila. Gjeld statiske filer, ikkje Functions
-# (/api/chat set sine eigne headers i functions/api/chat.js).
+# Cloudflare Pages leser denne fila. Gjelder statiske filer, ikke Functions
+# (/api/chat setter egne headers i functions/api/chat.js).
 
 # Chat-widgeten: alltid sjekk mot tenaren (ETag → 304 når uendra), så ein
 # ny versjon slår inn med ein gong i staden for å ligge fire timar i cache.
@@ -7,11 +7,18 @@
   Cache-Control: public, max-age=0, must-revalidate
 /chatbot-widget.js
   Cache-Control: public, max-age=0, must-revalidate
-/style.css
+/side.css
   Cache-Control: public, max-age=0, must-revalidate
-/main.js
+/side.js
   Cache-Control: public, max-age=0, must-revalidate
 
 # Fontane endrar seg aldri (nytt filnamn ved ny versjon)
 /fonter/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Galleribildene: ett døgn, så et bilde som byttes ut med samme navn slår inn neste dag
+/bilder/galleri/*
+  Cache-Control: public, max-age=86400
+# Originalene i prosjekter/ er bare kilde for galleriet
+/prosjekter/*
+  X-Robots-Tag: noindex

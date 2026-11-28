@@ -1,0 +1,41 @@
+# Når noen legger bilder i prosjekter/ (for eksempel med «Add file → Upload files»
+# på github.com), lager denne jobben galleriet og committer resultatet.
+# Cloudflare Pages publiserer så siden av seg selv.
+name: Galleri
+
+on:
+  push:
+    paths:
+      - 'prosjekter/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: galleri-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  galleri:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet pillow==11.0.0 pillow-heif==0.20.0
+      - run: python3 verktoy/galleri.py
+      - name: Commit galleriet
+        run: |
+          git config user.name "galleri-bot"
+          git config user.email "galleri-bot@users.noreply.github.com"
+          git add -A bilder/galleri index.html
+          if git diff --cached --quiet; then
+            echo "Ingen endringer."
+          else
+            git commit -m "Galleri oppdatert fra prosjekter/"
+            git push
+          fi
