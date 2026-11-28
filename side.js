@@ -132,7 +132,7 @@
       if (svar.includes(null)) { res.hidden = true; return; }
       const ja = svar.filter((x) => x === 'ja').length;
       const [dom, tekst] = ja === 0
-        ? ['Det høres bra ut.', 'Ingen av tegnene passet. Husk at filteret må byttes jevnlig. Med en filteravtale minner vi deg på det.']
+        ? ['Det høres bra ut.', 'Ingen av tegnene passet. Husk at filteret må byttes jevnlig. Med en filteravtale minner jeg deg på det.']
         : ja <= 2
           ? ['Det kan være lurt å få anlegget sett på.', 'Du svarte ja på ' + ja + ' av 5. Service eller kanalrens med innregulering kan være nok. På en gratis befaring får du et ærlig svar.']
           : ['Anlegget bør ses på.', 'Du svarte ja på ' + ja + ' av 5. Bestill en gratis befaring, så får du et ærlig svar på hva som trengs, og et tydelig tilbud.'];
@@ -167,7 +167,7 @@
       const navn = skjema.navn.value.trim();
       const tlf = skjema.telefon.value.trim();
       if (!navn || !tlf) {
-        status.textContent = 'Skriv inn navn og telefonnummer, så ringer vi deg.';
+        status.textContent = 'Skriv inn navn og telefonnummer, så ringer jeg deg.';
         status.classList.add('feil');
         (navn ? skjema.telefon : skjema.navn).focus();
         return;
@@ -183,10 +183,10 @@
         const json = await res.json();
         if (!json.success) throw new Error(json.message);
         skjema.reset();
-        status.textContent = 'Takk! Vi tar kontakt så snart vi kan, vanligvis samme dag.';
+        status.textContent = 'Takk! Jeg tar kontakt så snart jeg kan, vanligvis samme dag.';
         status.classList.add('ok');
       } catch (err) {
-        status.textContent = 'Noe gikk galt. Ring oss på 941 68 653, eller send e-post til post@boskavent.no.';
+        status.textContent = 'Noe gikk galt. Ring meg på 941 68 653, eller send e-post til post@boskavent.no.';
         status.classList.add('feil');
       } finally {
         send.disabled = false;

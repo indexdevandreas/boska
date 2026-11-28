@@ -185,3 +185,28 @@
 @media (min-width: 481px) and (max-width: 760px) { #bv-boble { bottom: 86px; } #bv-vindu { bottom: 156px; height: min(620px, calc(100svh - 180px)); } }
 @media (prefers-reduced-motion: reduce) { #bv-vindu, .bv-visning, .bv-msg { transition: none; animation: none !important; } }
 #bv-vindu input:focus-visible, #bv-vindu textarea:focus-visible { outline: none; }
+
+/* Startbildet skal få plass uten at man må rulle */
+.bv-topp { padding: 14px 14px 62px 20px; }
+.bv-topp-rad { margin-bottom: 12px; }
+.bv-ansikt-stor { width: 46px; height: 46px; }
+.bv-hei { margin: 10px 0 2px; font-size: 25px; }
+.bv-kort-liste { gap: 8px; margin-top: -46px; padding-bottom: 12px; }
+.bv-kort { padding: 12px 14px 12px 16px; }
+.bv-kort-tekst span { font-size: 14px; }
+.bv-snarveier a { padding: 11px 16px 11px 18px; }
+.bv-skjema { gap: 10px; padding-top: 14px; }
+@media (max-height: 600px), (min-width: 481px) and (max-height: 760px) {
+  .bv-topp { padding-bottom: 54px; }
+  .bv-ansikt-stor { display: none; }
+  .bv-hei { margin-top: 0; font-size: 23px; }
+  .bv-kort-tekst span { display: none; }
+  .bv-luft-innhold { padding: 20px 20px; }
+  .bv-skjema { gap: 8px; padding-top: 10px; }
+  .bv-skjema textarea { min-height: 58px; height: 58px; }
+  .bv-skjema .bv-fot { display: none; }
+  .bv-skjema input:not([type="checkbox"]) { padding-block: 9px; }
+}
+
+/* Ingen neonstrek øverst i vinduet */
+.bv-luftstrek { display: none; }

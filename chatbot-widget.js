@@ -100,7 +100,7 @@
             <button type="button" class="bv-lukk" aria-label="Lukk chat">${I.lukk}</button>
           </div>
           <span class="bv-ansikt bv-ansikt-stor">${TOMMY}</span>
-          <p class="bv-hei">Hei! Hva kan vi hjelpe deg med?</p>
+          <p class="bv-hei">Hei! Hva kan jeg hjelpe deg med?</p>
           <p class="bv-svartid">Tommy svarer som regel samme dag</p>
           <span class="bv-luftstrek" aria-hidden="true"></span>
         </div>
@@ -122,7 +122,6 @@
           <nav class="bv-snarveier" aria-label="Snarveier">
             <a href="/kontakt">${I.kalender}<span>Bestill gratis befaring</span>${I.pil}</a>
             <a href="tel:${PHONE_TEL}">${I.ring}<span>Ring ${PHONE_DISPLAY}</span>${I.pil}</a>
-            <a href="/artikler/hva-koster-kanalrens">${I.lapp}<span>Hva koster kanalrens?</span>${I.pil}</a>
           </nav>
         </div>
       </div>
@@ -155,10 +154,10 @@
           <input type="checkbox" name="botcheck" class="bv-gjerde" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label>Navn<input name="navn" required autocomplete="name"></label>
           <label>Telefon<input name="telefon" type="tel" required autocomplete="tel" inputmode="tel"></label>
-          <label><span>Hva gjelder det? <em>valgfritt</em></span><textarea name="melding" rows="4"></textarea></label>
+          <label><span>Hva gjelder det? <em>valgfritt</em></span><textarea name="melding" rows="3"></textarea></label>
           <p class="bv-feil" hidden></p>
           <button type="submit" class="bv-send-melding">Send til Tommy ${I.send}</button>
-          <p class="bv-fot">Vi bruker opplysningene bare til å ringe deg tilbake.</p>
+          <p class="bv-fot">Tommy bruker opplysningene bare til å ringe deg tilbake.</p>
         </form>
         <div class="bv-takk" hidden>
           <span class="bv-ansikt bv-ansikt-stor">${TOMMY}</span>
@@ -313,7 +312,7 @@
           try {
             await streamChat({ messages: history, continuation: { text: lead.text, tool_use: lead.tool_use, ok } }, ctrl.signal, onText);
           } catch {
-            onText(ok ? 'Beskjeden er sendt til Tommy. Han tar kontakt så snart han kan.' : 'Beskjeden ble dessverre ikke sendt. Ring oss på ' + PHONE_DISPLAY + ' eller send e-post til ' + EMAIL + '.');
+            onText(ok ? 'Beskjeden er sendt til Tommy. Han tar kontakt så snart han kan.' : 'Beskjeden ble dessverre ikke sendt. Ring Tommy på ' + PHONE_DISPLAY + ' eller send e-post til ' + EMAIL + '.');
           }
         }
         if (!svar) throw new Error('Tomt svar');
@@ -323,7 +322,7 @@
         if (skriver.parentElement) skriver.parentElement.remove();
         if (svarBoble) svarBoble.parentElement.remove();
         if (history.length && history[history.length - 1].role === 'user') { history.pop(); saveHistory(); }
-        addBubble(meldinger, 'Jeg fikk ikke kontakt akkurat nå. Ring oss på <a href="tel:' + PHONE_TEL + '">' + PHONE_DISPLAY + '</a>, eller send melding til Tommy.', 'bot');
+        addBubble(meldinger, 'Jeg fikk ikke kontakt akkurat nå. Ring Tommy på <a href="tel:' + PHONE_TEL + '">' + PHONE_DISPLAY + '</a>, eller send melding til Tommy.', 'bot');
       } finally {
         clearTimeout(timer);
         busy = false; input.disabled = false; sendBtn.disabled = false;
@@ -350,7 +349,7 @@
       }
       const ja = svarene.filter(Boolean).length;
       const [tittel, tekst] = ja === 0
-        ? ['Det høres bra ut.', 'Ingen av tegnene passet. Husk at filteret må byttes jevnlig. Med en filteravtale minner vi deg på det.']
+        ? ['Det høres bra ut.', 'Ingen av tegnene passet. Husk at filteret må byttes jevnlig. Med en filteravtale minner Tommy deg på det.']
         : ja <= 2
           ? ['Det kan være lurt å få anlegget sett på.', 'Du svarte ja på ' + ja + ' av 5. Service eller kanalrens med innregulering kan være nok. På en gratis befaring får du et ærlig svar.']
           : ['Anlegget bør ses på.', 'Du svarte ja på ' + ja + ' av 5. Bestill en gratis befaring, så får du et ærlig svar på hva som trengs, og et tydelig tilbud.'];

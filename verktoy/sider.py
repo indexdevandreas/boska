@@ -31,27 +31,27 @@ NED = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg
 TJENESTER = [
     # slug, kort navn, langt navn, bilde (galleri-navn eller None), kort tekst
     ('ventilasjonsanlegg', 'Levering og montering', 'Levering og montering av ventilasjonsanlegg', 'prosjekt-08',
-     'Nye ventilasjonsanlegg i boliger, offentlige bygg, næringsbygg og industri. Vi ser på bygget sammen med deg før vi gir pris.'),
+     'Nye ventilasjonsanlegg i boliger, offentlige bygg, næringsbygg og industri. Jeg ser på bygget sammen med deg før jeg gir pris.'),
     ('oppgradering', 'Oppgradering og utskifting', 'Oppgradering og utskifting av ventilasjonsanlegg', 'prosjekt-05',
-     'Har du et eldre anlegg som ikke gjør jobben lenger? Vi oppgraderer det eller bytter det ut.'),
+     'Har du et eldre anlegg som ikke gjør jobben lenger? Jeg oppgraderer det eller bytter det ut.'),
     ('service', 'Service og feilsøking', 'Service, vedlikehold og feilsøking', 'prosjekt-01',
-     'Vi holder anlegget i god stand, og finner feilen når noe ikke virker som det skal.'),
+     'Jeg holder anlegget i god stand, og finner feilen når noe ikke virker som det skal.'),
     ('kanalrens', 'Kanalrens', 'Kanalrens med innregulering', None,
-     'Vi renser kanaler og ventiler og regulerer inn anlegget. Du får før- og etterbilder og en rapport.'),
+     'Jeg renser kanaler og ventiler og regulerer inn anlegget. Du får før- og etterbilder og en rapport.'),
 ]
 MENY = [(s, k) for s, k, *_ in TJENESTER] + [('befaring', 'Gratis befaring')]
 KUNDER = [('privat', 'Private boliger'), ('borettslag', 'Borettslag og sameier'), ('naering', 'Næring, offentlig og industri')]
 ARTIKLER = [
     # slug, tittel, utdrag, bilde (fil i bilder/ eller galleri-navn)
-    ('hva-bor-et-tilbud-pa-ventilasjon-inneholde', 'Hva bør et tilbud på ventilasjon inneholde?', 'Pris, hva som er med, tillegg og dokumentasjon. Dette bør du se etter før du sier ja.', 'prosjekt-02'),
+    ('hva-bor-et-tilbud-pa-ventilasjon-inneholde', 'Hva bør et tilbud på ventilasjon inneholde?', 'Pris, hva som er med, tillegg og dokumentasjon. Dette bør du se etter før du sier ja.', 'prosjekt-09'),
     ('trenger-jeg-a-bytte-ventilasjonsanlegget', 'Trenger jeg å bytte ventilasjonsanlegget?', 'Ikke alltid. Slik finner du ut om service, oppgradering eller nytt anlegg er riktig for deg.', 'prosjekt-05'),
     ('hvordan-finner-jeg-ut-om-ventilasjonen-fungerer', 'Hvordan finner jeg ut om ventilasjonen fungerer?', 'Det du kan se og kjenne etter selv, og når det er lurt å få anlegget målt.', 'prosjekt-10'),
     ('hvorfor-rense-ventilasjonskanalene', 'Hvorfor rense ventilasjonskanalene?', 'Støv og smuss samler seg over tid. Dette skjer, og dette gjør kanalrensen.', 'for-kjokken'),
     ('hva-er-balansert-ventilasjon', 'Hva er balansert ventilasjon?', 'Frisk luft inn, brukt luft ut, og varmen tatt vare på. Kort forklart.', 'prosjekt-01'),
-    ('hva-er-en-filteravtale', 'Hva er en filteravtale?', 'Vi husker filterbyttet for deg. Dette er med, og dette koster det.', 'prosjekt-06'),
+    ('hva-er-en-filteravtale', 'Hva er en filteravtale?', 'Jeg husker filterbyttet for deg. Dette er med, og dette koster det.', 'prosjekt-06'),
     ('hva-koster-kanalrens', 'Hva koster kanalrens?', 'Fast pris, hva som er med, og hva borettslag og sameier betaler.', 'etter-kjokken'),
     ('tegn-pa-at-ventilasjonen-trenger-service', 'Fem tegn på at ventilasjonsanlegget trenger service', 'Tung luft, dugg på vinduene eller et anlegg som bråker. Dette bør du se etter.', 'prosjekt-07'),
-    ('slik-foregar-en-befaring', 'Slik foregår en gratis befaring', 'Hva vi ser på, hva du får, og hvorfor det ikke koster noe.', 'prosjekt-03'),
+    ('slik-foregar-en-befaring', 'Slik foregår en gratis befaring', 'Hva jeg ser på, hva du får, og hvorfor det ikke koster noe.', 'prosjekt-03'),
 ]
 
 
@@ -134,7 +134,7 @@ def topp(aktiv=''):
         </div>
         {a("/prosjekter", "Prosjekter")}
         <a href="/artikler"{art_aktiv}>Artikler</a>
-        {a("/om-oss", "Om oss")}
+        {a("/om-oss", "Om meg")}
         {a("/kontakt", "Kontakt")}
       </nav>
       <a href="{TEL}" class="knapp knapp-mork topp-ring" aria-label="Ring {TLF_RA}">{RING}<span>Ring {TLF}</span></a>
@@ -144,7 +144,7 @@ def topp(aktiv=''):
 {mob}
       {a("/prosjekter", "Prosjekter")}
       <a href="/artikler"{art_aktiv}>Artikler</a>
-      {a("/om-oss", "Om oss")}
+      {a("/om-oss", "Om meg")}
       {a("/kontakt", "Kontakt")}
       <a href="{TEL}" class="mobilmeny-tlf">Ring {TLF}</a>
     </nav>
@@ -181,14 +181,14 @@ def bunn(lysboks=False):
 {tj}
       </div>
       <div>
-        <h2>Vi leverer til</h2>
+        <h2>Jeg leverer til</h2>
 {kunder}
       </div>
       <div>
         <h2>Boska Ventilasjon</h2>
         <a href="/prosjekter">Prosjekter</a>
         <a href="/artikler">Artikler</a>
-        <a href="/om-oss">Om oss</a>
+        <a href="/om-oss">Om meg</a>
         <a href="/kontakt">Kontakt</a>
         <a href="/personvern">Personvern</a>
       </div>
@@ -214,7 +214,7 @@ def bunn(lysboks=False):
 '''
 
 
-def bilde(navn, alt, sizes, klasse='', lat=True, straks=False):
+def bilde(navn, alt, sizes, klasse='', lat=True, straks=False, fokus=None):
     """Galleribilde i to bredder (600 og 1600/full)."""
     lz = '' if straks else ' loading="lazy"'
     pri = ' fetchpriority="high"' if straks else ''
@@ -223,7 +223,7 @@ def bilde(navn, alt, sizes, klasse='', lat=True, straks=False):
     b2 = Image.open(os.path.join(ROT, 'bilder', 'galleri', f'{navn}-stor.webp')).size
     k = f' class="{klasse}"' if klasse else ''
     return (f'<img{k} src="/bilder/galleri/{navn}-liten.webp" srcset="/bilder/galleri/{navn}-liten.webp {b1[0]}w, '
-            f'/bilder/galleri/{navn}-stor.webp {b2[0]}w" sizes="{sizes}" width="{b2[0]}" height="{b2[1]}" alt="{esc(alt)}"{lz}{pri} decoding="async">')
+            f'/bilder/galleri/{navn}-stor.webp {b2[0]}w" sizes="{sizes}" width="{b2[0]}" height="{b2[1]}" alt="{esc(alt)}"{lz}{pri} decoding="async"' + (f' style="object-position:{fokus}"' if fokus else '') + '>')
 
 
 def knapper(lys=False):
@@ -252,11 +252,11 @@ def befaring_del(bildenavn='prosjekt-09'):
       <div class="ramme befaring-rad">
         <div class="befaring-tekst">
           <h2 id="befaring-tittel">Gratis og uforpliktende befaring</h2>
-          <p>Vi kommer ut og ser på jobben. Du får en ærlig vurdering og et tydelig tilbud uten overraskelser. Så bestemmer du selv.</p>
+          <p>Jeg kommer ut og ser på jobben. Du får en ærlig vurdering og et tydelig tilbud uten overraskelser. Så bestemmer du selv.</p>
           <ol class="steg">
-            <li><strong>Du tar kontakt</strong><span>Ring, send e-post eller bruk skjemaet. Vi finner en tid som passer deg.</span></li>
-            <li><strong>Vi kommer på befaring</strong><span>Vi ser på bygget og anlegget, og hører hva du trenger.</span></li>
-            <li><strong>Du får et tydelig tilbud</strong><span>Ingen skjulte kostnader. Sier du ja, følger vi deg fra start til ferdig arbeid.</span></li>
+            <li><strong>Du tar kontakt</strong><span>Ring, send e-post eller bruk skjemaet. Jeg finner en tid som passer deg.</span></li>
+            <li><strong>Jeg kommer på befaring</strong><span>Jeg ser på bygget og anlegget, og hører hva du trenger.</span></li>
+            <li><strong>Du får et tydelig tilbud</strong><span>Ingen skjulte kostnader. Du får tilbudet fra meg, og det er jeg som gjør jobben.</span></li>
           </ol>
           <a href="/kontakt" class="knapp knapp-mork">Bestill gratis befaring {PIL}</a>
         </div>
@@ -273,7 +273,7 @@ def kontakt_del(tittel='Bestill gratis befaring', h='h2'):
       <div class="ramme kontakt-rad">
         <div class="kontakt-info">
           <{h} id="kontakt-tittel">{tittel}</{h}>
-          <p>Fortell kort hva det gjelder, så tar vi kontakt. Vi svarer som regel samme dag.</p>
+          <p>Fortell kort hva det gjelder, så tar jeg kontakt. Jeg svarer som regel samme dag.</p>
           <a href="{TEL}" class="kontakt-tlf">{TLF}</a>
           <dl class="kontakt-liste">
             <div><dt>E-post</dt><dd><a href="mailto:{EPOST}">{EPOST}</a></dd></div>
@@ -315,7 +315,7 @@ def kontakt_del(tittel='Bestill gratis befaring', h='h2'):
           <label class="felt"><span>Melding</span><textarea name="melding" rows="4" placeholder="Fortell kort hva du trenger hjelp med"></textarea></label>
           <button type="submit" class="knapp knapp-mork knapp-full">Send henvendelse</button>
           <p class="skjema-status" role="status" aria-live="polite"></p>
-          <p class="skjema-merk">Vi bruker opplysningene bare til å svare deg. Les mer i <a href="/personvern">personvernerklæringen</a>.</p>
+          <p class="skjema-merk">Jeg bruker opplysningene bare til å svare deg. Les mer i <a href="/personvern">personvernerklæringen</a>.</p>
         </form>
       </div>
     </section>'''
@@ -328,7 +328,7 @@ def andre_tjenester(unntatt):
             continue
         kort.append(f'<a href="/{s}" class="liten-tj"><strong>{kn}</strong><span>{t}</span><em>Les mer {PIL}</em></a>')
     if unntatt != 'befaring':
-        kort.append(f'<a href="/befaring" class="liten-tj"><strong>Gratis befaring</strong><span>Vi ser på jobben og gir deg et tydelig tilbud. Det koster ingenting.</span><em>Les mer {PIL}</em></a>')
+        kort.append(f'<a href="/befaring" class="liten-tj"><strong>Gratis befaring</strong><span>Jeg ser på jobben og gir deg et tydelig tilbud. Det koster ingenting.</span><em>Les mer {PIL}</em></a>')
     return f'''
     <section class="andre" aria-labelledby="andre-tittel">
       <div class="ramme">
@@ -478,20 +478,27 @@ SIDER = []   # (sti, prioritet) til sitemap
 # ---------- Forsiden ----------
 
 FAQ_FORSIDE = [
-    ('Hvilke områder dekker dere?', 'Vi holder til i Ørsta og leverer på hele Sunnmøre.'),
+    ('Hvilke områder dekker du?', 'Jeg holder til i Ørsta og leverer på hele Sunnmøre.'),
     ('Koster befaringen noe?', 'Nei. Befaringen er gratis og uforpliktende. Du får et tydelig tilbud, og så bestemmer du selv.'),
-    ('Hvem leverer dere til?', 'Private boliger, offentlige bygg, næringsbygg og industri.'),
-    ('Gjør dere noe med eldre anlegg?', 'Ja. Vi oppgraderer og bytter ut eksisterende ventilasjonsanlegg, og vi tar service, vedlikehold og feilsøking.'),
+    ('Hvem leverer du til?', 'Private boliger, offentlige bygg, næringsbygg og industri.'),
+    ('Gjør du noe med eldre anlegg?', 'Ja. Jeg oppgraderer og bytter ut eksisterende ventilasjonsanlegg, og jeg tar service, vedlikehold og feilsøking.'),
     ('Hva koster kanalrens?', 'Kanalrens med innregulering koster 3 990 kr per bolig inkl. mva. I borettslag og sameier er prisen 3 490 kr per bolig når flere bestiller sammen. Ved ferje eller reisevei over 30 minutter kommer 490 kr i tillegg.'),
-    ('Hvor raskt svarer dere?', f'Vi svarer som regel samme dag. Haster det, ring <a href="{TEL}">{TLF}</a>.'),
+    ('Hvor raskt svarer du?', f'Jeg svarer som regel samme dag. Haster det, ring <a href="{TEL}">{TLF}</a>.'),
 ]
+
+
+FOKUS = {   # hvor i bildet motivet er, så beskjæringen viser ventilasjonen
+    'prosjekt-01': '50% 55%', 'prosjekt-02': '50% 55%', 'prosjekt-03': '50% 62%', 'prosjekt-04': '55% 45%',
+    'prosjekt-05': '50% 45%', 'prosjekt-06': '50% 45%', 'prosjekt-07': '40% 14%', 'prosjekt-08': '50% 40%',
+    'prosjekt-09': '50% 50%', 'prosjekt-10': '50% 55%', 'for-kjokken': '45% 50%', 'etter-kjokken': '50% 50%',
+}
 
 
 def artikkelkort(slug, tittel, utdrag, bildenavn):
     if bildenavn.startswith('prosjekt-'):
-        bh = bilde(bildenavn, '', '(max-width: 900px) 92vw, 380px')
+        bh = bilde(bildenavn, '', '(max-width: 900px) 92vw, 380px', fokus=FOKUS.get(bildenavn))
     else:
-        bh = f'<img src="/bilder/{bildenavn}.webp" width="680" height="510" alt="" loading="lazy" decoding="async">'
+        bh = f'<img src="/bilder/{bildenavn}.webp" width="680" height="510" alt="" loading="lazy" decoding="async" style="object-position:{FOKUS.get(bildenavn, "50% 50%")}">'
     return (f'<a href="/artikler/{slug}" class="art-kort"><span class="art-bilde">{bh}<span class="bilde-merke"><img src="/bilder/logo-topp.webp" alt="" width="304" height="108" loading="lazy" decoding="async"></span></span>'
             f'<strong>{del_ord(tittel)}</strong><span class="art-utdrag">{utdrag}</span><em>Les artikkelen {PIL}</em></a>')
 
@@ -575,7 +582,7 @@ def forside():
       <div class="ramme helt-tekst">
         <p class="helt-sted">Din lokale ventilasjonspartner på Sunnmøre</p>
         <h1 id="helt-tittel">Ventilasjon i Ørsta og på Sunnmøre</h1>
-        <p class="helt-ingress">Vi leverer og monterer ventilasjonsanlegg, oppgraderer gamle anlegg og tar service og kanalrens. For private boliger, offentlige bygg, næringsbygg og industri.</p>
+        <p class="helt-ingress">Jeg leverer og monterer ventilasjonsanlegg, oppgraderer gamle anlegg og tar service og kanalrens. For private boliger, offentlige bygg, næringsbygg og industri.</p>
         {knapper(lys=True)}
       </div>
     </section>
@@ -588,17 +595,30 @@ def forside():
         </div>
         <div class="innledning-tekst">
           <h2 id="innledning-tittel">Ventilasjon for boliger, bygg og industri på hele Sunnmøre</h2>
-          <p>Boska Ventilasjon holder til i Ørsta og driver bare med ventilasjon. Vi leverer og monterer <a href="/ventilasjonsanlegg" class="tekst-lenke">nye ventilasjonsanlegg</a>, <a href="/oppgradering" class="tekst-lenke">oppgraderer og bytter ut gamle anlegg</a>, og tar <a href="/service" class="tekst-lenke">service, vedlikehold og feilsøking</a>.</p>
-          <p>Vi jobber for <a href="/privat" class="tekst-lenke">private boliger</a>, <a href="/borettslag" class="tekst-lenke">borettslag og sameier</a>, og <a href="/naering" class="tekst-lenke">næringsbygg, offentlige bygg og industri</a>. <a href="/kanalrens" class="tekst-lenke">Kanalrens</a> har fast pris. Alt annet gir vi pris på etter en gratis befaring.</p>
+          <p>Boska Ventilasjon holder til i Ørsta og driver bare med ventilasjon. Jeg leverer og monterer <a href="/ventilasjonsanlegg" class="tekst-lenke">nye ventilasjonsanlegg</a>, <a href="/oppgradering" class="tekst-lenke">oppgraderer og bytter ut gamle anlegg</a>, og tar <a href="/service" class="tekst-lenke">service, vedlikehold og feilsøking</a>.</p>
+          <p>Jeg jobber for <a href="/privat" class="tekst-lenke">private boliger</a>, <a href="/borettslag" class="tekst-lenke">borettslag og sameier</a>, og <a href="/naering" class="tekst-lenke">næringsbygg, offentlige bygg og industri</a>. <a href="/kanalrens" class="tekst-lenke">Kanalrens</a> har fast pris. Alt annet gir jeg pris på etter en gratis befaring.</p>
           {knapper()}
         </div>
+      </div>
+    </section>
+
+    <section class="inneklima" aria-labelledby="inneklima-tittel">
+      <div class="ramme inneklima-rad">
+        <div class="inneklima-tekst">
+          <h2 id="inneklima-tittel">Hvordan er luften hos deg?</h2>
+          <p>Ta luftsjekken: fem raske spørsmål om ventilasjonen der du bor eller jobber. Du får et ærlig råd med en gang.</p>
+          <p>Et godt ventilasjonsanlegg gir bedre inneklima, lavere energibruk og mer komfort i hverdagen.</p>
+          <p>Over tid samler støv og smuss seg i kanalene, og filtrene tettes. Da må anlegget jobbe hardere, og luften blir dårligere. Service, filterbytte og kanalrens holder anlegget i god stand.</p>
+          <a href="/artikler/tegn-pa-at-ventilasjonen-trenger-service" class="knapp knapp-kant">Fem tegn på at anlegget trenger service {PIL}</a>
+        </div>
+        {luftsjekk()}
       </div>
     </section>
 
     <section class="tjenester" id="tjenester" aria-labelledby="tjenester-tittel">
       <div class="ramme">
         <div class="seksjon-topp">
-          <h2 id="tjenester-tittel">Det vi gjør</h2>
+          <h2 id="tjenester-tittel">Det jeg gjør</h2>
           <p>Fra nytt anlegg til service på det du har.</p>
         </div>
         <div class="tj-rutenett">{''.join(kort)}
@@ -618,22 +638,11 @@ def forside():
       </div>
     </section>
 
-    <section class="inneklima" aria-labelledby="inneklima-tittel">
-      <div class="ramme inneklima-rad">
-        <div class="inneklima-tekst">
-          <h2 id="inneklima-tittel">Hvorfor bry seg om ventilasjonen?</h2>
-          <p>Et godt ventilasjonsanlegg gir bedre inneklima, lavere energibruk og mer komfort i hverdagen.</p>
-          <p>Over tid samler støv og smuss seg i kanalene, og filtrene tettes. Da må anlegget jobbe hardere, og luften blir dårligere. Service, filterbytte og kanalrens holder anlegget i god stand.</p>
-          <a href="/artikler/tegn-pa-at-ventilasjonen-trenger-service" class="knapp knapp-kant">Fem tegn på at anlegget trenger service {PIL}</a>
-        </div>
-        {luftsjekk()}
-      </div>
-    </section>
 
     <section class="utsagn" aria-labelledby="utsagn-tittel">
       <div class="ramme">
-        <h2 id="utsagn-tittel" class="utsagn-tekst">Kvalitet, trygghet og forutsigbarhet.</h2>
-        <p class="utsagn-ingress">Du får et tydelig tilbud uten overraskelser, god kommunikasjon og tett, personlig oppfølging fra første befaring til ferdig arbeid. Det viktigste for Tommy er at du er fornøyd med både resultatet og opplevelsen.</p>
+        <h2 id="utsagn-tittel" class="utsagn-tekst">Du snakker med meg fra første befaring til ferdig arbeid.</h2>
+        <p class="utsagn-ingress">Jeg driver Boska Ventilasjon alene. Du får tilbudet fra meg, og det er jeg som gjør jobben. Det jeg står for, er kvalitet, trygghet og forutsigbarhet: et tydelig tilbud uten overraskelser, god kommunikasjon og tett, personlig oppfølging. Det viktigste for meg er at du er fornøyd med både resultatet og opplevelsen.</p>
         <div class="utsagn-bunn">
           <p class="utsagn-navn"><img src="/bilder/tommy-ansikt.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><span>Tommy Boska<em>Daglig leder</em></span></p>
           <ul class="leverer"><li>Private boliger</li><li>Offentlige bygg</li><li>Næringsbygg</li><li>Industri</li></ul>
@@ -701,10 +710,10 @@ def undersider():
         'Ventilasjonsanlegg i Ørsta og på Sunnmøre | Boska Ventilasjon',
         'Levering og montering av ventilasjonsanlegg til boliger, offentlige bygg, næringsbygg og industri på Sunnmøre. Gratis befaring og tydelig tilbud.',
         'Levering og montering av ventilasjons&shy;anlegg',
-        'Vi leverer og monterer nye ventilasjonsanlegg på hele Sunnmøre. Til private boliger, offentlige bygg, næringsbygg og industri.',
+        'Jeg leverer og monterer nye ventilasjonsanlegg på hele Sunnmøre. Til private boliger, offentlige bygg, næringsbygg og industri.',
         'prosjekt-08',
         [punkter('Dette får du', 'Tett oppfølging fra første befaring til ferdig anlegg.', [
-            'Gratis befaring før vi gir pris',
+            'Gratis befaring før jeg gir pris',
             'Et tydelig tilbud uten overraskelser',
             'Montering av aggregat og kanaler',
             'Innregulering av luftmengdene og test av anlegget',
@@ -712,11 +721,11 @@ def undersider():
             'Tett, personlig oppfølging hele veien']),
          tekstdel('Hvorfor et godt ventilasjonsanlegg?', [
             'Et godt ventilasjonsanlegg gir bedre inneklima, lavere energibruk og mer komfort i hverdagen.',
-            'Et balansert anlegg trekker brukt luft ut og tilfører frisk luft inn. Hvilket anlegg som passer, kommer an på bygget og hvordan det brukes. Det finner vi ut sammen med deg på befaringen.'], flate=True),
+            'Et balansert anlegg trekker brukt luft ut og tilfører frisk luft inn. Hvilket anlegg som passer, kommer an på bygget og hvordan det brukes. Det finner jeg ut sammen med deg på befaringen.'], flate=True),
          befaring_del('prosjekt-10')],
-        [('Hva koster et nytt ventilasjonsanlegg?', 'Det kommer an på bygget og hva du trenger. Derfor gir vi pris etter en gratis og uforpliktende befaring. Du får et tydelig tilbud uten overraskelser.'),
-         ('Monterer dere i næringsbygg og industri?', 'Ja. Vi leverer til private boliger, offentlige bygg, næringsbygg og industri.'),
-         ('Hvor på Sunnmøre leverer dere?', 'Vi holder til i Ørsta og leverer på hele Sunnmøre.')],
+        [('Hva koster et nytt ventilasjonsanlegg?', 'Det kommer an på bygget og hva du trenger. Derfor gir jeg pris etter en gratis og uforpliktende befaring. Du får et tydelig tilbud uten overraskelser.'),
+         ('Monterer du i næringsbygg og industri?', 'Ja. Jeg leverer til private boliger, offentlige bygg, næringsbygg og industri.'),
+         ('Hvor på Sunnmøre leverer du?', 'Jeg holder til i Ørsta og leverer på hele Sunnmøre.')],
         'Levering og montering av ventilasjonsanlegg')
 
     tjenesteside(
@@ -724,7 +733,7 @@ def undersider():
         'Oppgradering og utskifting av ventilasjonsanlegg | Boska Ventilasjon',
         'Har du et eldre ventilasjonsanlegg som ikke gjør jobben? Boska Ventilasjon oppgraderer eller bytter det ut, i Ørsta og på hele Sunnmøre.',
         'Oppgradering og utskifting av ventilasjons&shy;anlegg',
-        'Har du et eldre anlegg som ikke gjør jobben lenger? Vi oppgraderer det eller bytter det ut.',
+        'Har du et eldre anlegg som ikke gjør jobben lenger? Jeg oppgraderer det eller bytter det ut.',
         'prosjekt-05',
         [punkter('Tegn på at anlegget bør ses på', 'Ser du noe av dette, er det lurt å få anlegget sjekket.', [
             'Luften føles tung eller innestengt',
@@ -734,10 +743,10 @@ def undersider():
             'Du vet ikke når anlegget sist ble sjekket']),
          tekstdel('Oppgradere eller bytte ut?', [
             'Noen ganger holder det å oppgradere anlegget du har. Andre ganger er det bedre å bytte det ut.',
-            'Det finner vi ut på befaringen. Vi sier fra om hva du trenger, og hva du ikke trenger. Så får du et tydelig tilbud uten overraskelser.'], flate=True),
+            'Det finner jeg ut på befaringen. Jeg sier fra om hva du trenger, og hva du ikke trenger. Så får du et tydelig tilbud uten overraskelser.'], flate=True),
          befaring_del('prosjekt-03')],
-        [('Hva koster det å oppgradere eller bytte anlegget?', 'Det kommer an på anlegget og bygget. Vi gir pris etter en gratis og uforpliktende befaring.'),
-         ('Kan dere ta service i stedet?', 'Ja. Er anlegget i grei stand, kan service, vedlikehold og feilsøking være nok. Det får du et ærlig svar på.')],
+        [('Hva koster det å oppgradere eller bytte anlegget?', 'Det kommer an på anlegget og bygget. Jeg gir pris etter en gratis og uforpliktende befaring.'),
+         ('Kan du ta service i stedet?', 'Ja. Er anlegget i grei stand, kan service, vedlikehold og feilsøking være nok. Det får du et ærlig svar på.')],
         'Oppgradering og utskifting av ventilasjonsanlegg')
 
     tjenesteside(
@@ -745,20 +754,20 @@ def undersider():
         'Service på ventilasjonsanlegg i Ørsta og på Sunnmøre | Boska Ventilasjon',
         'Service, vedlikehold og feilsøking på ventilasjonsanlegg, filterbytte og filteravtale. Boska Ventilasjon i Ørsta, hele Sunnmøre.',
         'Service, vedlikehold og feilsøking',
-        'Vi holder ventilasjonsanlegget i god stand, og finner feilen når noe ikke virker som det skal.',
+        'Jeg holder ventilasjonsanlegget i god stand, og finner feilen når noe ikke virker som det skal.',
         'prosjekt-01',
-        [punkter('Dette gjør vi', '', [
+        [punkter('Dette gjør jeg', '', [
             'Service og vedlikehold av ventilasjonsanlegg',
             'Feilsøking når noe ikke virker som det skal',
             'Filterbytte',
             'Kontroll av aggregatet',
             'Måling og dokumentasjon']),
-         prisliste([('Filteravtale', 'Vi minner deg på når det er tid for filterbytte, bytter filteret og gjør en enkel funksjonskontroll av aggregatet. Du trenger bare å åpne døra.', '990 kr', 'filter i tillegg')],
+         prisliste([('Filteravtale', 'Jeg minner deg på når det er tid for filterbytte, bytter filteret og gjør en enkel funksjonskontroll av aggregatet. Du trenger bare å åpne døra.', '990 kr', 'filter i tillegg')],
                    'Filteravtale', 'Med en fast filteravtale slipper du å tenke på filterbyttet.'),
          befaring_del('prosjekt-07')],
-        [('Hva koster service?', 'Det står ingen fast pris på vanlig service ennå. Ring, så gir vi pris på telefon eller etter en befaring.'),
-         ('Hva er en filteravtale?', 'Vi minner deg på når det er tid for filterbytte, bytter filteret og gjør en enkel funksjonskontroll av aggregatet. Avtalen koster 990 kr inkl. mva. Filteret kommer i tillegg.'),
-         ('Anlegget har stoppet. Hva gjør jeg?', f'Ring oss på <a href="{TEL}">{TLF}</a>, mandag til fredag 07.00 til 16.00.')],
+        [('Hva koster service?', 'Det står ingen fast pris på vanlig service ennå. Ring, så gir jeg pris på telefon eller etter en befaring.'),
+         ('Hva er en filteravtale?', 'Jeg minner deg på når det er tid for filterbytte, bytter filteret og gjør en enkel funksjonskontroll av aggregatet. Avtalen koster 990 kr inkl. mva. Filteret kommer i tillegg.'),
+         ('Anlegget har stoppet. Hva gjør jeg?', f'Ring meg på <a href="{TEL}">{TLF}</a>, mandag til fredag 07.00 til 16.00.')],
         'Service, vedlikehold og feilsøking av ventilasjonsanlegg')
 
     tjenesteside(
@@ -766,7 +775,7 @@ def undersider():
         'Kanalrens i Ørsta og på Sunnmøre, 3 990 kr | Boska Ventilasjon',
         'Kanalrens med innregulering: rens av kanaler og ventiler, kontroll av aggregat, før- og etterbilder og rapport. 3 990 kr per bolig. Ørsta og hele Sunnmøre.',
         'Kanalrens med innregulering',
-        'Vi renser kanaler og ventiler, kontrollerer aggregatet og regulerer inn luftmengdene. Du får før- og etterbilder og en rapport.',
+        'Jeg renser kanaler og ventiler, kontrollerer aggregatet og regulerer inn luftmengdene. Du får før- og etterbilder og en rapport.',
         'for-etter',
         [punkter('Dette er med', 'Alt dette er med i prisen.', [
             'Rengjøring av avtrekkskanaler',
@@ -781,29 +790,29 @@ def undersider():
          befaring_del('prosjekt-04')],
         [('Hva koster kanalrens?', 'Kanalrens med innregulering koster 3 990 kr per bolig inkl. mva. I borettslag og sameier er prisen 3 490 kr per bolig når flere bestiller sammen.'),
          ('Hva får jeg etterpå?', 'Du får før- og etterbilder av kanalrensen og en rapport.'),
-         ('Er filterbytte med?', 'Filterbytte står ikke i listen over det som er med. Spør oss når du bestiller, så finner vi ut av det.'),
+         ('Er filterbytte med?', 'Filterbytte står ikke i listen over det som er med. Spør meg når du bestiller, så finner vi ut av det.'),
          ('Kommer det tillegg?', 'Ved ferje eller reisevei over 30 minutter kommer 490 kr i tillegg.')],
         'Kanalrens med innregulering')
 
     tjenesteside(
         'befaring', 'Gratis befaring',
         'Gratis befaring av ventilasjon i Ørsta og på Sunnmøre | Boska Ventilasjon',
-        'Bestill gratis og uforpliktende befaring. Vi ser på bygget og anlegget og gir deg et tydelig tilbud uten overraskelser. Hele Sunnmøre.',
+        'Bestill gratis og uforpliktende befaring. Jeg ser på bygget og anlegget og gir deg et tydelig tilbud uten overraskelser. Hele Sunnmøre.',
         'Gratis og uforpliktende befaring',
-        'Vi kommer ut og ser på jobben. Du får en ærlig vurdering og et tydelig tilbud uten overraskelser. Det koster ingenting.',
+        'Jeg kommer ut og ser på jobben. Du får en ærlig vurdering og et tydelig tilbud uten overraskelser. Det koster ingenting.',
         'prosjekt-02',
         [punkter('Slik foregår det', '', [
             'Du tar kontakt på telefon, e-post eller skjemaet',
-            'Vi finner en tid som passer deg',
-            'Vi ser på bygget og anlegget, og hører hva du trenger',
+            'Jeg finner en tid som passer deg',
+            'Jeg ser på bygget og anlegget, og hører hva du trenger',
             'Du får et tydelig tilbud uten skjulte kostnader',
-            'Sier du ja, følger vi deg fra start til ferdig arbeid']),
+            'Sier du ja, er det jeg som gjør jobben, fra start til ferdig arbeid']),
          tekstdel('Hvorfor befaring først?', [
-            'Ingen bygg er like. Ved å se på jobben først kan vi gi deg en riktig pris, ikke et anslag.',
-            'Vi sier fra om hva du trenger, og hva du ikke trenger. Du bestemmer selv om du vil gå videre.'], flate=True)],
+            'Ingen bygg er like. Ved å se på jobben først kan jeg gi deg en riktig pris, ikke et anslag.',
+            'Jeg sier fra om hva du trenger, og hva du ikke trenger. Du bestemmer selv om du vil gå videre.'], flate=True)],
         [('Koster befaringen noe?', 'Nei. Befaringen er gratis og uforpliktende.'),
-         ('Hvor kommer dere?', 'Vi holder til i Ørsta og leverer på hele Sunnmøre.'),
-         ('Hvor raskt svarer dere?', f'Vi svarer som regel samme dag. Haster det, ring <a href="{TEL}">{TLF}</a>.')],
+         ('Hvor kommer du?', 'Jeg holder til i Ørsta og leverer på hele Sunnmøre.'),
+         ('Hvor raskt svarer du?', f'Jeg svarer som regel samme dag. Haster det, ring <a href="{TEL}">{TLF}</a>.')],
         'Gratis befaring av ventilasjon')
 
     # Prosjekter
@@ -813,7 +822,7 @@ def undersider():
       <div class="ramme">
         <nav class="sti" aria-label="Brødsmuler"><a href="/">Forside</a><span aria-hidden="true">/</span><span aria-current="page">Prosjekter</span></nav>
         <h1>Prosjekter</h1>
-        <p class="ingress">Et utvalg av jobber vi har gjort. Trykk på et bilde for å se det større.</p>
+        <p class="ingress">Et utvalg av jobber jeg har gjort. Trykk på et bilde for å se det større.</p>
       </div>
     </section>
     <section class="prosjekter-alle">
@@ -829,21 +838,21 @@ def undersider():
     SIDER.append(('/prosjekter', '0.7'))
 
     # Om oss
-    main = '\n  <main id="innhold">' + side_topp('Om oss', 'Om Boska Ventilasjon',
+    main = '\n  <main id="innhold">' + side_topp('Om meg', 'Om Boska Ventilasjon',
         'Boska Ventilasjon holder til i Ørsta og leverer ventilasjon på hele Sunnmøre. Firmaet drives av Tommy Boska.', TOMMY_BILDE) + \
-        punkter('Det vi står for', 'Kvalitet, trygghet og forutsigbarhet.', [
-            '<strong>Tydelig tilbud.</strong> Du vet hva jobben koster før vi starter. Ingen overraskelser.',
+        punkter('Det jeg står for', 'Kvalitet, trygghet og forutsigbarhet.', [
+            '<strong>Tydelig tilbud.</strong> Du vet hva jobben koster før jeg starter. Ingen overraskelser.',
             '<strong>God kommunikasjon.</strong> Du vet hele tiden hva som skjer.',
-            '<strong>Personlig oppfølging.</strong> Tett oppfølging fra første befaring til ferdig arbeid.',
-            '<strong>Punktlighet.</strong> Vi møter opp til avtalt tid. Blir noe forsinket, sier vi fra i god tid.',
+            '<strong>Samme person hele veien.</strong> Du snakker med meg fra første befaring til ferdig arbeid. Du får tilbudet fra meg, og det er jeg som gjør jobben.',
+            '<strong>Punktlighet.</strong> Jeg møter opp til avtalt tid. Blir noe forsinket, sier jeg fra i god tid.',
             '<strong>Dokumentert arbeid.</strong> Du får dokumentasjon på utført arbeid.']) + \
         tekstdel('Tommy Boska', [
             'Tommy har lang erfaring fra byggebransjen og flere år innen ventilasjon og tekniske installasjoner. Han er kjent for å være punktlig, nøyaktig og opptatt av kvalitet.',
             'Boska Ventilasjon driver bare med ventilasjon.',
             'Det viktigste for Tommy er at du er fornøyd med både resultatet og opplevelsen.'], flate=True) + \
         anmeldelser() + kontakt_del() + '\n  </main>\n'
-    skriv('om-oss.html', hode('Om oss | Boska Ventilasjon i Ørsta', 'Boska Ventilasjon i Ørsta drives av Tommy Boska. Kvalitet, trygghet og forutsigbarhet, med tydelig tilbud og tett oppfølging.', '/om-oss',
-                              ld_side('/om-oss', 'Om oss')) + topp('om-oss') + main + bunn())
+    skriv('om-oss.html', hode('Om meg | Boska Ventilasjon i Ørsta', 'Boska Ventilasjon i Ørsta drives av Tommy Boska. Kvalitet, trygghet og forutsigbarhet, med tydelig tilbud og tett oppfølging.', '/om-oss',
+                              ld_side('/om-oss', 'Om meg')) + topp('om-oss') + main + bunn())
     SIDER.append(('/om-oss', '0.7'))
 
     # Kontakt
@@ -869,9 +878,9 @@ def kundesider():
         'Ventilasjon for private boliger i Ørsta og på Sunnmøre | Boska Ventilasjon',
         'Nytt ventilasjonsanlegg, oppgradering, service, filteravtale og kanalrens for eneboliger og leiligheter på Sunnmøre. Gratis befaring.',
         'Ventilasjon for private boliger',
-        'Vi hjelper deg med ventilasjonen hjemme. Fra nytt anlegg til service, filterbytte og kanalrens. Vi holder til i Ørsta og leverer på hele Sunnmøre.',
+        'Jeg hjelper deg med ventilasjonen hjemme. Fra nytt anlegg til service, filterbytte og kanalrens. Jeg holder til i Ørsta og leverer på hele Sunnmøre.',
         'prosjekt-07',
-        [punkter('Dette kan vi hjelpe deg med', '', [
+        [punkter('Dette kan jeg hjelpe deg med', '', [
             '<a href="/ventilasjonsanlegg" class="tekst-lenke">Nytt ventilasjonsanlegg</a> i boligen',
             '<a href="/oppgradering" class="tekst-lenke">Oppgradering eller utskifting</a> av et eldre anlegg',
             '<a href="/service" class="tekst-lenke">Service, vedlikehold og feilsøking</a>',
@@ -879,12 +888,12 @@ def kundesider():
             '<a href="/kanalrens" class="tekst-lenke">Kanalrens med innregulering</a>']),
          prisliste([('Kanalrens med innregulering', 'Rens av kanaler og ventiler, kontroll av aggregat, innregulering, før- og etterbilder og rapport', '3 990 kr', 'per bolig'),
                     ('Filteravtale', 'Påminnelse, filterbytte og enkel funksjonskontroll av aggregatet', '990 kr', 'filter i tillegg'),
-                    ('Befaring', 'Vi ser på jobben og gir deg et tydelig tilbud', 'Gratis', '')],
-                   'Priser for boliger', 'Kanalrens og filteravtale har fast pris. Nye anlegg og oppgradering gir vi pris på etter en gratis befaring.'),
+                    ('Befaring', 'Jeg ser på jobben og gir deg et tydelig tilbud', 'Gratis', '')],
+                   'Priser for boliger', 'Kanalrens og filteravtale har fast pris. Nye anlegg og oppgradering gir jeg pris på etter en gratis befaring.'),
          sitat_del(0)],
         [('Hva koster kanalrens i en bolig?', 'Kanalrens med innregulering koster 3 990 kr per bolig inkl. mva.'),
-         ('Kan dere montere nytt anlegg i en eldre bolig?', 'Ta kontakt, så ser vi på boligen på en gratis befaring og gir deg et tydelig tilbud.'),
-         ('Hvor på Sunnmøre kommer dere?', 'Vi holder til i Ørsta og leverer på hele Sunnmøre.')],
+         ('Kan du montere nytt anlegg i en eldre bolig?', 'Ta kontakt, så ser jeg på boligen på en gratis befaring og gir deg et tydelig tilbud.'),
+         ('Hvor på Sunnmøre kommer du?', 'Jeg holder til i Ørsta og leverer på hele Sunnmøre.')],
         'Ventilasjon for private boliger')
 
     tjenesteside(
@@ -906,10 +915,10 @@ def kundesider():
             'Rapport']),
          tekstdel('Slik går dere fram', [
             'Styret eller noen av beboerne tar kontakt på telefon, e-post eller skjemaet. Fortell hvor mange boliger det gjelder og hvor dere holder til.',
-            'Så får dere et samlet tilbud, og vi avtaler tider som passer. Hver bolig får før- og etterbilder og en rapport.'], flate=True)],
+            'Så får dere et samlet tilbud fra meg, og vi avtaler tider som passer. Hver bolig får før- og etterbilder og en rapport.'], flate=True)],
         [('Hvor mange må bestille for å få 3 490 kr?', 'Prisen gjelder når flere i samme borettslag eller sameie bestiller sammen. Ta kontakt, så får dere et samlet tilbud.'),
          ('Hva får hver beboer etterpå?', 'Før- og etterbilder av kanalrensen og en rapport.'),
-         ('Gjør dere mer enn kanalrens?', 'Ja. Vi tar også service, vedlikehold og feilsøking, og vi oppgraderer og bytter ut ventilasjonsanlegg.')],
+         ('Gjør du mer enn kanalrens?', 'Ja. Jeg tar også service, vedlikehold og feilsøking, og jeg oppgraderer og bytter ut ventilasjonsanlegg.')],
         'Kanalrens for borettslag og sameier')
 
     tjenesteside(
@@ -917,9 +926,9 @@ def kundesider():
         'Ventilasjon for næringsbygg, offentlige bygg og industri | Boska Ventilasjon',
         'Levering, montering, oppgradering og service av ventilasjonsanlegg i næringsbygg, offentlige bygg og industri på Sunnmøre. Gratis befaring.',
         'Ventilasjon for næringsbygg, offentlige bygg og industri',
-        'Vi leverer og monterer ventilasjonsanlegg, oppgraderer gamle anlegg og tar service og feilsøking i næringsbygg, offentlige bygg og industri på hele Sunnmøre.',
+        'Jeg leverer og monterer ventilasjonsanlegg, oppgraderer gamle anlegg og tar service og feilsøking i næringsbygg, offentlige bygg og industri på hele Sunnmøre.',
         'prosjekt-04',
-        [punkter('Dette gjør vi', 'Pris gir vi etter en gratis og uforpliktende befaring.', [
+        [punkter('Dette gjør jeg', 'Pris gir jeg etter en gratis og uforpliktende befaring.', [
             '<a href="/ventilasjonsanlegg" class="tekst-lenke">Levering og montering</a> av ventilasjonsanlegg',
             '<a href="/oppgradering" class="tekst-lenke">Oppgradering og utskifting</a> av eksisterende anlegg',
             '<a href="/service" class="tekst-lenke">Service, vedlikehold og feilsøking</a>',
@@ -929,9 +938,9 @@ def kundesider():
             'Du får et tydelig tilbud uten overraskelser, god kommunikasjon og tett, personlig oppfølging fra første befaring til ferdig arbeid.',
             'Når jobben er ferdig, får du ryddig dokumentasjon på arbeidet.'], flate=True),
          befaring_del('prosjekt-02')],
-        [('Hva koster ventilasjon i et næringsbygg?', 'Det kommer an på bygget og hva dere trenger. Vi gir pris etter en gratis og uforpliktende befaring.'),
-         ('Tar dere oppdrag i offentlige bygg?', 'Ja. Vi leverer til private boliger, offentlige bygg, næringsbygg og industri.'),
-         ('Hvor raskt svarer dere?', f'Vi svarer som regel samme dag. Haster det, ring <a href="{TEL}">{TLF}</a>.')],
+        [('Hva koster ventilasjon i et næringsbygg?', 'Det kommer an på bygget og hva dere trenger. Jeg gir pris etter en gratis og uforpliktende befaring.'),
+         ('Tar du oppdrag i offentlige bygg?', 'Ja. Jeg leverer til private boliger, offentlige bygg, næringsbygg og industri.'),
+         ('Hvor raskt svarer du?', f'Jeg svarer som regel samme dag. Haster det, ring <a href="{TEL}">{TLF}</a>.')],
         'Ventilasjon for næringsbygg, offentlige bygg og industri')
 
 
@@ -950,36 +959,36 @@ def sitat_del(i):
 ARTIKKELTEKST = {
     'hva-bor-et-tilbud-pa-ventilasjon-inneholde': ('Et godt tilbud skal ikke gi deg overraskelser når regningen kommer. Her er det du bør se etter før du sier ja til en ventilasjonsjobb.', [
         ('Hva jobben omfatter', '<p>Tilbudet bør si tydelig hva som skal gjøres. Gjelder det et nytt anlegg, en oppgradering, service eller kanalrens? Står det hva som er med, er det lettere å sammenligne, og lettere å se hva som ikke er med.</p>'),
-        ('Prisen, og hva som er med i den', '<p>Se etter én pris for jobben, og en liste over hva den dekker. Hos oss har kanalrens med innregulering fast pris, 3 990 kr per bolig inkl. mva., og listen over hva som er med står på <a href="/kanalrens">siden om kanalrens</a>. Andre jobber gir vi pris på etter en gratis befaring.</p>'),
-        ('Tillegg som kan komme', '<p>Spør om noe kan komme i tillegg. Hos oss er det bare reisen: ved ferje eller reisevei over 30 minutter kommer 490 kr i tillegg. Det står i tilbudet før du sier ja.</p>'),
+        ('Prisen, og hva som er med i den', '<p>Se etter én pris for jobben, og en liste over hva den dekker. Hos meg har kanalrens med innregulering fast pris, 3 990 kr per bolig inkl. mva., og listen over hva som er med står på <a href="/kanalrens">siden om kanalrens</a>. Andre jobber gir jeg pris på etter en gratis befaring.</p>'),
+        ('Tillegg som kan komme', '<p>Spør om noe kan komme i tillegg. Hos meg er det bare reisen: ved ferje eller reisevei over 30 minutter kommer 490 kr i tillegg. Det står i tilbudet før du sier ja.</p>'),
         ('Dokumentasjon når jobben er ferdig', '<p>Du bør få dokumentasjon på det som er gjort. Etter kanalrens får du før- og etterbilder og en rapport. Etter andre jobber får du ryddig dokumentasjon på arbeidet.</p>'),
-        ('Hvem du har kontakt med', '<p>Et tilbud er også en avtale med folk. Spør hvem du kan ringe underveis. Hos oss får du tett, personlig oppfølging fra første befaring til ferdig arbeid.</p>'),
-        ('Slik gjør vi det', '<p>Vi kommer på en gratis og uforpliktende befaring, ser på bygget og anlegget, og sier fra om hva du trenger, og hva du ikke trenger. Så får du et tydelig tilbud uten overraskelser, og du bestemmer selv. <a href="/artikler/slik-foregar-en-befaring">Les hvordan befaringen foregår</a>.</p>'),
+        ('Hvem du har kontakt med', '<p>Et tilbud er også en avtale med folk. Spør hvem du kan ringe underveis. Hos meg snakker du med samme person fra første befaring til ferdig arbeid.</p>'),
+        ('Slik gjør jeg det', '<p>Jeg kommer på en gratis og uforpliktende befaring, ser på bygget og anlegget, og sier fra om hva du trenger, og hva du ikke trenger. Så får du et tydelig tilbud uten overraskelser, og du bestemmer selv. <a href="/artikler/slik-foregar-en-befaring">Les hvordan befaringen foregår</a>.</p>'),
     ]),
     'trenger-jeg-a-bytte-ventilasjonsanlegget': ('Kort svar: ikke alltid. Mange anlegg blir gode igjen med service eller en oppgradering. Andre ganger er det bedre å bytte. Slik finner du ut hva som gjelder for deg.', [
         ('Tegn på at anlegget ikke gjør jobben', '<p>Tung eller innestengt luft, dugg på vinduene, lukt som blir hengende igjen og et anlegg som bråker mer enn før, er alle tegn på at noe bør ses på. <a href="/artikler/tegn-pa-at-ventilasjonen-trenger-service">Les mer om tegnene</a>.</p>'),
         ('Når service kan være nok', '<p>Er anlegget i grei stand, kan det holde med service, filterbytte og kanalrens med innregulering. Da får anlegget riktige luftmengder igjen, og du får dokumentasjon på hva som er gjort.</p>'),
         ('Når en oppgradering kan være riktig', '<p>Noen ganger er det enkelte deler som ikke lenger gjør jobben. Da kan det være nok å oppgradere anlegget i stedet for å bytte alt.</p>'),
         ('Når det kan lønne seg å bytte', '<p>Har du bygget om, tatt i bruk flere rom eller endret hvordan bygget brukes, er det ikke sikkert anlegget klarer behovet lenger. Er anlegget gammelt og slitt, kan det også være bedre å bytte det ut enn å fortsette å reparere.</p>'),
-        ('Slik finner du ut', '<p>Det enkleste er å få noen til å se på det. På en gratis befaring ser vi på bygget og anlegget, og sier fra om hva du trenger, og hva du ikke trenger. Så får du et tydelig tilbud, og du bestemmer selv. <a href="/oppgradering">Les mer om oppgradering og utskifting</a>.</p>'),
+        ('Slik finner du ut', '<p>Det enkleste er å få noen til å se på det. På en gratis befaring ser jeg på bygget og anlegget, og sier fra om hva du trenger, og hva du ikke trenger. Så får du et tydelig tilbud, og du bestemmer selv. <a href="/oppgradering">Les mer om oppgradering og utskifting</a>.</p>'),
     ]),
     'hvordan-finner-jeg-ut-om-ventilasjonen-fungerer': ('Mye kan du merke selv, uten å åpne noe. Men for å vite om anlegget gir riktige luftmengder, må det måles.', [
         ('Det du kan merke selv', '<ul><li>Føles luften frisk, eller tung og innestengt?</li><li>Blir det dugg på innsiden av vinduene?</li><li>Blir lukt hengende igjen etter matlaging eller dusjing?</li><li>Bråker anlegget mer enn før?</li><li>Vet du når filteret sist ble byttet?</li></ul>'),
         ('Det du ikke ser', '<p>Om anlegget trekker riktig mengde luft inn og ut i hvert rom, kan du ikke se. Over tid samler støv og smuss seg i kanalene, og filtrene tettes. Det skjer gradvis, og derfor merker mange det ikke før det har gått en stund.</p>'),
-        ('Få det målt', '<p>Når vi tar kanalrens med innregulering, kontrollerer vi aggregatet og måler og regulerer inn luftmengdene. Du får før- og etterbilder og en rapport, så du vet hvordan anlegget står til. <a href="/kanalrens">Les mer om kanalrens</a>.</p>'),
-        ('Åpne aggregatet selv?', '<p>Vi anbefaler ikke å åpne aggregatet eller gjøre tekniske endringer selv. Ring oss heller, så ser vi på det.</p>'),
+        ('Få det målt', '<p>Når jeg tar kanalrens med innregulering, kontrollerer jeg aggregatet og måler og regulerer inn luftmengdene. Du får før- og etterbilder og en rapport, så du vet hvordan anlegget står til. <a href="/kanalrens">Les mer om kanalrens</a>.</p>'),
+        ('Åpne aggregatet selv?', '<p>Jeg anbefaler ikke å åpne aggregatet eller gjøre tekniske endringer selv. Ring meg heller, så ser jeg på det.</p>'),
     ]),
     'hvorfor-rense-ventilasjonskanalene': ('Et ventilasjonsanlegg flytter mye luft. Over tid følger støv og smuss med, og noe av det blir liggende i kanalene.', [
         ('Det som skjer i kanalene', '<p>Støv og smuss samler seg gradvis på innsiden av kanalene og i ventilene. Bildet over er fra et kjøkkenavtrekk før rens. Da må anlegget jobbe hardere for å få luften gjennom, og luften du puster inn blir dårligere.</p>'),
         ('Hva en kanalrens gjør', '<ul><li>Rengjøring av avtrekkskanaler</li><li>Rengjøring av ventiler</li><li>Rengjøring og kontroll av ventilasjonsaggregat</li><li>Kontroll og innregulering av luftmengder</li><li>Før- og etterbilder av kanalrensen</li><li>Rapport</li></ul>'),
-        ('Hvorfor innregulering', '<p>Etter rensen regulerer vi inn luftmengdene, så anlegget gir riktig mengde luft i rommene. Et anlegg som er riktig regulert, gir bedre inneklima og trenger ikke jobbe hardere enn det må.</p>'),
+        ('Hvorfor innregulering', '<p>Etter rensen regulerer jeg inn luftmengdene, så anlegget gir riktig mengde luft i rommene. Et anlegg som er riktig regulert, gir bedre inneklima og trenger ikke jobbe hardere enn det må.</p>'),
         ('Hva det koster', '<p>Kanalrens med innregulering koster 3 990 kr per bolig inkl. mva. I borettslag og sameier er prisen 3 490 kr per bolig når flere bestiller sammen. <a href="/artikler/hva-koster-kanalrens">Les mer om prisen</a>.</p>'),
     ]),
     'hva-er-balansert-ventilasjon': ('Et balansert ventilasjonsanlegg tar brukt luft ut av boligen og tilfører frisk luft inn, i like store mengder.', [
         ('Slik virker det', '<p>Anlegget har ett kanalnett som trekker luft ut fra rom som bad, vaskerom og kjøkken, og ett som blåser frisk luft inn i rom som stue og soverom. Et aggregat styrer luften.</p>'),
         ('Varmen tas vare på', '<p>De fleste balanserte anlegg har en varmegjenvinner. Den bruker varmen fra luften som går ut til å varme opp den friske luften som kommer inn. Derfor kan et godt anlegg gi bedre inneklima og lavere energibruk samtidig.</p>'),
-        ('Filtrene', '<p>Lufta som kommer inn går gjennom et filter. Filteret må byttes jevnlig for at anlegget skal fungere som det skal. Med en <a href="/artikler/hva-er-en-filteravtale">filteravtale</a> minner vi deg på det og bytter filteret for deg.</p>'),
-        ('Vurderer du balansert ventilasjon?', '<p>Vi leverer og monterer ventilasjonsanlegg på hele Sunnmøre. Hvilket anlegg som passer, kommer an på bygget og hvordan det brukes. Det finner vi ut sammen med deg på en gratis befaring. <a href="/ventilasjonsanlegg">Les mer om levering og montering</a>.</p>'),
+        ('Filtrene', '<p>Lufta som kommer inn går gjennom et filter. Filteret må byttes jevnlig for at anlegget skal fungere som det skal. Med en <a href="/artikler/hva-er-en-filteravtale">filteravtale</a> minner jeg deg på det og bytter filteret for deg.</p>'),
+        ('Vurderer du balansert ventilasjon?', '<p>Jeg leverer og monterer ventilasjonsanlegg på hele Sunnmøre. Hvilket anlegg som passer, kommer an på bygget og hvordan det brukes. Det finner jeg ut sammen med deg på en gratis befaring. <a href="/ventilasjonsanlegg">Les mer om levering og montering</a>.</p>'),
     ]),
     'hva-er-en-filteravtale': ('Filteret i ventilasjonsanlegget må byttes jevnlig. Med en filteravtale slipper du å huske det.', [
         ('Dette er med', '<ul><li>Påminnelse når det er tid for filterbytte</li><li>Filterbytte</li><li>Enkel funksjonskontroll av aggregatet</li></ul><p>Du trenger bare å åpne døra.</p>'),
@@ -991,7 +1000,7 @@ ARTIKKELTEKST = {
         ('Dette er med i prisen', '<p>Prisen er fast, og dette er med:</p><ul><li>Rengjøring av avtrekkskanaler</li><li>Rengjøring av ventiler</li><li>Rengjøring og kontroll av ventilasjonsaggregat</li><li>Kontroll og innregulering av luftmengder</li><li>Før- og etterbilder av kanalrensen</li><li>Rapport</li></ul>'),
         ('Borettslag og sameier', '<p>Når flere i samme borettslag eller sameie bestiller sammen, koster kanalrensen 3 490 kr per bolig. Styret eller flere naboer kan ta kontakt, så får dere et samlet tilbud. <a href="/borettslag">Les mer om kanalrens for borettslag og sameier</a>.</p>'),
         ('Kommer det tillegg?', '<p>Alle priser er inkl. mva. Ved ferje eller reisevei over 30 minutter kommer 490 kr i tillegg.</p>'),
-        ('Hvorfor fast pris?', '<p>Du skal vite hva jobben koster før vi starter. Det er en del av det Boska Ventilasjon står for: et tydelig tilbud uten overraskelser.</p>'),
+        ('Hvorfor fast pris?', '<p>Du skal vite hva jobben koster før jeg starter. Det er en del av det Boska Ventilasjon står for: et tydelig tilbud uten overraskelser.</p>'),
     ]),
     'tegn-pa-at-ventilasjonen-trenger-service': ('Et ventilasjonsanlegg sier sjelden ifra med en gang. Her er fem tegn det er lurt å se etter, og hva du kan gjøre.', [
         ('1. Luften føles tung eller innestengt', '<p>Får du ikke nok frisk luft inn, merker du det ofte først som tung luft, særlig om morgenen eller når det er mange i rommet.</p>'),
@@ -999,13 +1008,13 @@ ARTIKKELTEKST = {
         ('3. Anlegget bråker mer enn før', '<p>Nye lyder eller mer støy enn vanlig er et tegn på at noe bør ses på.</p>'),
         ('4. Det lukter i rommene', '<p>Lukt som blir hengende igjen, kan bety at avtrekket ikke gjør jobben.</p>'),
         ('5. Du vet ikke når anlegget sist ble sjekket', '<p>Over tid samler støv og smuss seg i kanalene, og filtrene tettes. Da må anlegget jobbe hardere. Vet du ikke når det sist ble gjort noe, er det lurt å få det sjekket.</p>'),
-        ('Hva kan du gjøre?', '<p>Vi tar <a href="/service">service, vedlikehold og feilsøking</a>, og <a href="/kanalrens">kanalrens med innregulering</a>. Med en filteravtale minner vi deg på når det er tid for filterbytte. Er anlegget gammelt, ser vi på om det bør <a href="/oppgradering">oppgraderes eller byttes ut</a>.</p>'),
+        ('Hva kan du gjøre?', '<p>Jeg tar <a href="/service">service, vedlikehold og feilsøking</a>, og <a href="/kanalrens">kanalrens med innregulering</a>. Med en filteravtale minner jeg deg på når det er tid for filterbytte. Er anlegget gammelt, ser jeg på om det bør <a href="/oppgradering">oppgraderes eller byttes ut</a>.</p>'),
     ]),
-    'slik-foregar-en-befaring': ('Før vi gir pris på et nytt anlegg, en oppgradering eller en større jobb, kommer vi på befaring. Den er gratis og uforpliktende.', [
-        ('Du tar kontakt', '<p>Ring, send e-post eller bruk skjemaet. Fortell kort hva det gjelder og hvor jobben er. Vi finner en tid som passer deg.</p>'),
-        ('Vi ser på bygget og anlegget', '<p>På befaringen ser vi på bygget og anlegget, og hører hva du trenger. Vi sier fra om hva du trenger, og hva du ikke trenger.</p>'),
+    'slik-foregar-en-befaring': ('Før jeg gir pris på et nytt anlegg, en oppgradering eller en større jobb, kommer jeg på befaring. Den er gratis og uforpliktende.', [
+        ('Du tar kontakt', '<p>Ring, send e-post eller bruk skjemaet. Fortell kort hva det gjelder og hvor jobben er. Jeg finner en tid som passer deg.</p>'),
+        ('Jeg ser på bygget og anlegget', '<p>På befaringen ser jeg på bygget og anlegget, og hører hva du trenger. Jeg sier fra om hva du trenger, og hva du ikke trenger.</p>'),
         ('Du får et tydelig tilbud', '<p>Etterpå får du et tydelig tilbud uten skjulte kostnader. Så bestemmer du selv om du vil gå videre.</p>'),
-        ('Sier du ja', '<p>Da følger vi deg fra start til ferdig arbeid, med god kommunikasjon underveis og ryddig dokumentasjon når jobben er ferdig.</p>'),
+        ('Sier du ja', '<p>Da er det jeg som gjør jobben, fra start til ferdig arbeid. Du snakker med meg hele veien, og får ryddig dokumentasjon når jobben er ferdig.</p>'),
     ]),
 }
 
@@ -1014,9 +1023,9 @@ def artikler_sider():
     for slug, tittel, utdrag, bildenavn in ARTIKLER:
         ingress, deler = ARTIKKELTEKST[slug]
         if bildenavn.startswith('prosjekt-'):
-            bh = bilde(bildenavn, '', '(max-width: 860px) 92vw, 820px', straks=True)
+            bh = bilde(bildenavn, '', '(max-width: 860px) 92vw, 820px', straks=True, fokus=FOKUS.get(bildenavn))
         else:
-            bh = f'<img src="/bilder/{bildenavn}.webp" width="680" height="510" alt="" fetchpriority="high" decoding="async">'
+            bh = f'<img src="/bilder/{bildenavn}.webp" width="680" height="510" alt="" fetchpriority="high" decoding="async" style="object-position:{FOKUS.get(bildenavn, "50% 50%")}">'
         tekst = ''.join(f'<h2>{h}</h2>{fast(t)}' for h, t in deler)
         sti = f'/artikler/{slug}'
         main = f"""
@@ -1028,7 +1037,7 @@ def artikler_sider():
         <p class="ingress">{fast(ingress)}</p>
         <div class="artikkel-bilde">{bh}<span class="bilde-merke"><img src="/bilder/logo-topp.webp" alt="" width="304" height="108" decoding="async"></span></div>
         {tekst}
-        <div class="artikkel-kort"><p><strong>Vil du ha hjelp?</strong> Ring <a href="{TEL}">{TLF}</a> eller <a href="/kontakt">bestill en gratis befaring</a>. Vi holder til i Ørsta og leverer på hele Sunnmøre.</p></div>
+        <div class="artikkel-kort"><p><strong>Vil du ha hjelp?</strong> Ring <a href="{TEL}">{TLF}</a> eller <a href="/kontakt">bestill en gratis befaring</a>. Jeg holder til i Ørsta og leverer på hele Sunnmøre.</p></div>
       </div>
     </article>
 {andre_artikler(slug)}
@@ -1063,7 +1072,7 @@ def artikler_sider():
       <div class="ramme">
         <nav class="sti" aria-label="Brødsmuler"><a href="/">Forside</a><span aria-hidden="true">/</span><span aria-current="page">Artikler</span></nav>
         <h1>Artikler og råd om ventilasjon</h1>
-        <p class="ingress">Korte svar på det folk spør oss om. Finner du ikke svaret, ring <a href="{TEL}">{TLF}</a>.</p>
+        <p class="ingress">Korte svar på det folk spør meg om. Finner du ikke svaret, ring <a href="{TEL}">{TLF}</a>.</p>
       </div>
     </section>
     <section class="artikler" style="background:#fff;padding-top:48px">
@@ -1087,12 +1096,32 @@ def andre_artikler(unntatt):
       </div>
     </section>"""
 
+PERSONVERN_JEG = [
+    ('Opplysningene sendes som e-post til Tommy via tjenesten Web3Forms. Vi bruker dem bare', 'Opplysningene sendes som e-post til meg via tjenesten Web3Forms. Jeg bruker dem bare'),
+    ('sendes via vår server hos Cloudflare', 'sendes via serveren til nettsiden hos Cloudflare'),
+    ('Vi lagrer ikke samtalene selv.', 'Jeg lagrer ikke samtalene selv.'),
+    ('sender chatboten dette som e-post til Tommy via Web3Forms', 'sender chatboten dette som e-post til meg via Web3Forms'),
+    ('Trenger du hjelp med noe slikt, ring oss heller.', 'Trenger du hjelp med noe slikt, ring meg heller.'),
+    ('Vi bruker sessionStorage i nettleseren din til to ting', 'Jeg bruker sessionStorage i nettleseren din til to ting'),
+    ('Skrifttypene ligger på vår egen server', 'Skrifttypene ligger på nettsidens egen server'),
+    ('Hvor lenge vi tar vare på opplysningene', 'Hvor lenge jeg tar vare på opplysningene'),
+    ('chatboten tar vi vare på så lenge', 'chatboten tar jeg vare på så lenge'),
+    ('som vi er pålagt å ta vare på', 'som jeg er pålagt å ta vare på'),
+    ('innsyn i hva vi har lagret om deg', 'innsyn i hva jeg har lagret om deg'),
+    ('når vi ikke lenger trenger dem', 'når jeg ikke lenger trenger dem'),
+    ('så ordner vi det. Mener du at vi behandler', 'så ordner jeg det. Mener du at jeg behandler'),
+    ('Endrer vi måten vi behandler personopplysninger på, oppdaterer vi denne siden.', 'Endrer jeg måten jeg behandler personopplysninger på, oppdaterer jeg denne siden.'),
+]
+
+
 def personvern_og_404():
     pv = open(os.path.join(ROT, 'personvern.html'), encoding='utf-8').read()
     m = re.search(r'<div class="juridisk">(.*?)<p style="margin-top:2.5rem">', pv, re.S)
     innhold = m.group(1) if m else ''
     innhold = innhold.replace(' Kartet på kontaktsiden hentes fra Google bare når du trykker «Vis kart». Da kan Google lagre informasjonskapsler og få IP-adressen din.', '')
-    innhold = innhold.replace('Vi bruker sessionStorage i nettleseren din til én ting: å ta vare på chatsamtalen til du lukker fanen.', 'Vi bruker sessionStorage i nettleseren din til to ting: å huske at du har sett introen på forsiden, så den ikke vises igjen, og å ta vare på chatsamtalen. Begge deler slettes når du lukker fanen.')
+    innhold = innhold.replace('Jeg bruker sessionStorage i nettleseren din til én ting: å ta vare på chatsamtalen til du lukker fanen.', 'Jeg bruker sessionStorage i nettleseren din til to ting: å huske at du har sett introen på forsiden, så den ikke vises igjen, og å ta vare på chatsamtalen. Begge deler slettes når du lukker fanen.')
+    for a, b in PERSONVERN_JEG:
+        innhold = innhold.replace(a, b)
     if 'Google Maps' not in innhold:
         innhold = innhold.replace('Nettsiden bruker ingen informasjonskapsler (cookies) og ingen sporingsverktøy for annonser eller analyse.',
                               'Nettsiden bruker ingen informasjonskapsler (cookies) og ingen sporingsverktøy for annonser eller analyse. Kartet over Ørsta på nettsiden hentes fra Google Maps. Når kartet vises, kan Google lagre informasjonskapsler og få IP-adressen din.')
@@ -1101,8 +1130,8 @@ def personvern_og_404():
     <section class="side-topp side-topp-enkel">
       <div class="ramme">
         <nav class="sti" aria-label="Brødsmuler"><a href="/">Forside</a><span aria-hidden="true">/</span><span aria-current="page">Personvern</span></nav>
-        <h1>Slik tar vi vare på opplysningene dine</h1>
-        <p class="ingress">Kort og ærlig om hva vi samler inn på nettsiden, hvorfor, og hvilke rettigheter du har. Sist oppdatert 28. november 2026.</p>
+        <h1>Slik tar jeg vare på opplysningene dine</h1>
+        <p class="ingress">Kort og ærlig om hva jeg samler inn på nettsiden, hvorfor, og hvilke rettigheter du har. Sist oppdatert 28. november 2026.</p>
         <div class="juridisk">{innhold}<p style="margin-top:2.5rem"><a href="/kontakt" class="knapp knapp-mork">Ta kontakt</a></p>
         </div>
       </div>
@@ -1117,7 +1146,7 @@ def personvern_og_404():
     <section class="side-topp side-topp-enkel">
       <div class="ramme">
         <h1>Denne siden finnes ikke</h1>
-        <p class="ingress">Lenken kan være gammel eller skrevet feil. Gå til <a href="/">forsiden</a>, eller ring oss på <a href="{TEL}">{TLF}</a>.</p>
+        <p class="ingress">Lenken kan være gammel eller skrevet feil. Gå til <a href="/">forsiden</a>, eller ring meg på <a href="{TEL}">{TLF}</a>.</p>
         <p style="margin-top:2rem"><a href="/" class="knapp knapp-mork">Til forsiden</a></p>
       </div>
     </section>
@@ -1138,7 +1167,7 @@ def sitemap_og_llms():
 ## Tjenester
 
 {tj}
-- [Gratis befaring]({DOMENE}/befaring): vi ser på jobben og gir et tydelig tilbud uten overraskelser
+- [Gratis befaring]({DOMENE}/befaring): Tommy ser på jobben og gir et tydelig tilbud uten overraskelser
 
 ## Priser (inkl. mva.)
 
@@ -1151,7 +1180,7 @@ def sitemap_og_llms():
 ## Sider
 
 - [Prosjekter]({DOMENE}/prosjekter)
-- [Om oss]({DOMENE}/om-oss)
+- [Om meg]({DOMENE}/om-oss)
 - [Kontakt]({DOMENE}/kontakt)
 - [Personvern]({DOMENE}/personvern)
 
