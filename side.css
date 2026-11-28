@@ -554,21 +554,16 @@ h1, h2, h3 { overflow-wrap: break-word; }
 }
 .artikler { background: #fff; }
 
-/* Anmeldelsene: rullebånd som går i loop */
-.anmeldelser { background: var(--navy); border-top: 0; overflow: hidden; }
+/* Anmeldelsene: tre hvite kort på mørk blå, står stille */
+.anmeldelser { background: var(--navy); border-top: 0; }
 .anmeldelser h2 { color: #fff; }
-.anm-band { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.anm-spor { display: flex; gap: 20px; width: max-content; animation: anmRull 60s linear infinite; }
-.anm-band:hover .anm-spor, .anm-band:focus-within .anm-spor { animation-play-state: paused; }
-@keyframes anmRull { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 10px)); } }
-.anm-band .anm { width: 400px; flex: none; margin: 0; padding: 2rem 2rem 1.75rem; border: 0; border-radius: 16px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; gap: 1.75rem; transition: transform .4s var(--mykt); }
-.anm-band .anm:first-child { padding: 2rem 2rem 1.75rem; }
-.anm-band .anm::before { content: '«'; font: 400 54px/0.6 var(--sitat); color: var(--aksent); height: 22px; }
-.anm-band .anm blockquote { font-size: 1.3rem; }
-.anm-band .anm figcaption { padding-top: 1rem; border-top: 1px solid var(--linje); }
-@media (hover: hover) { .anm-band .anm:hover { transform: translateY(-4px); } }
-@media (max-width: 600px) { .anm-band .anm { width: 300px; padding: 1.6rem 1.5rem 1.4rem; } .anm-band .anm blockquote { font-size: 1.15rem; } }
-@media (prefers-reduced-motion: reduce) { .anm-spor { animation: none; } .anm-band { overflow-x: auto; } }
+.anmeldelser .anm-rad { gap: 20px; }
+.anmeldelser .anm, .anmeldelser .anm:first-child { padding: 2rem 2rem 1.75rem; border: 0; border-radius: 16px; background: #fff; transition: transform .45s var(--mykt), box-shadow .45s var(--mykt); }
+.anmeldelser .anm::before { content: '«'; font: 400 54px/0.6 var(--sitat); color: var(--aksent); height: 22px; }
+.anmeldelser .anm blockquote { font-size: clamp(1.2rem, 1.6vw, 1.35rem); }
+.anmeldelser .anm figcaption { padding-top: 1rem; border-top: 1px solid var(--linje); }
+@media (hover: hover) { .anmeldelser .anm:hover { transform: translateY(-4px); box-shadow: 0 24px 44px -28px rgba(0,0,0,.6); } }
+@media (max-width: 900px) { .anmeldelser .anm, .anmeldelser .anm:first-child { padding: 1.75rem 1.5rem 1.5rem; border-top: 0; } }
 .sitat-del { padding: 104px 0; background: var(--bla-lys); }
 .sitat-del blockquote { margin: 0; font: 400 clamp(1.5rem, 2.6vw, 2.1rem)/1.35 var(--sitat); color: var(--navy); }
 .sitat-del figure { margin: 0; }
@@ -598,3 +593,6 @@ html:not(.uten-intro) .helt-tekst > :nth-child(2) { animation-delay: 1.07s; }
 html:not(.uten-intro) .helt-tekst > :nth-child(3) { animation-delay: 1.14s; }
 html:not(.uten-intro) .helt-tekst > :nth-child(4) { animation-delay: 1.21s; }
 @keyframes heltInn { from { opacity: 0; transform: translateY(18px); } }
+.anmeldelser .anm { justify-content: flex-start; gap: 1rem; }
+.anmeldelser .anm figcaption { margin-top: auto; }
+.anmeldelser .anm blockquote { margin-bottom: 1rem; }

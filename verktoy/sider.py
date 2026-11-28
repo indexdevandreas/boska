@@ -411,20 +411,15 @@ ANMELDELSER = [
 
 
 def anmeldelser():
-    """Rullebånd som går i loop. Anmeldelsene legges inn to ganger per halvdel, så båndet alltid er
-    bredere enn skjermen, og halvdelen gjentas (aria-hidden) så overgangen ikke synes."""
-    def kort(skjult):
-        ah = ' aria-hidden="true"' if skjult else ''
-        return ''.join(f'<figure class="anm"{ah}><blockquote>{t}</blockquote><figcaption>{n}<span>Google-anmeldelse</span></figcaption></figure>'
-                       for t, n in ANMELDELSER)
-    halv = kort(False) + kort(True)
+    """De tre Google-anmeldelsene, stille ved siden av hverandre. Ikke rullebånd:
+    med bare tre anmeldelser ser det ut som vi later som det er flere (Andreas 28. nov)."""
+    kort = ''.join(f'<figure class="anm"><blockquote>{t}</blockquote><figcaption>{n}<span>Google-anmeldelse</span></figcaption></figure>'
+                   for t, n in ANMELDELSER)
     return f"""
     <section class="anmeldelser" aria-labelledby="anm-tittel">
       <div class="ramme">
         <h2 id="anm-tittel">Hva kundene sier</h2>
-      </div>
-      <div class="anm-band" tabindex="0" aria-label="Kundeanmeldelser fra Google, ruller av seg selv. Hold over for å stoppe.">
-        <div class="anm-spor">{halv}{kort(True)}{kort(True)}</div>
+        <div class="anm-rad">{kort}</div>
       </div>
     </section>"""
 
