@@ -1,4 +1,4 @@
-/* ── Chat-widget for Boska Rør og Ventilasjon ────────────────
+/* ── Chat-widget for Boska Ventilasjon ──────────────────────
    Alt har prefikset br- så ingenting kolliderer med style.css.
    Fargane er sidas eigne variablar (med fallback til same verdiar)
    så widgeten følgjer sida om paletten blir endra. Boble, header og
@@ -381,7 +381,7 @@
 }
 #br-footnote a:hover { color: var(--c-primary, #1f5fbf); }
 
-/* ── Redusert rørsle ───────────────────────────────────────── */
+/* ── Redusert bevegelse ────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   #br-window, #br-bubble, .br-msg, .br-dot,
   #br-bubble .br-icon-chat, #br-bubble .br-icon-close {

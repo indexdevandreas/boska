@@ -1,4 +1,4 @@
-/* BOSKA RØR OG VENTILASJON */
+/* BOSKA VENTILASJON */
 
 // === SCROLL REVEAL ===
 const io = new IntersectionObserver((entries) => {
@@ -11,7 +11,7 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
 // Hero reveals immediately
 setTimeout(() => {
-  document.querySelectorAll('.hero .reveal, .page-hero .reveal, .rorlegger-hero .reveal, .ventilasjon-hero .reveal, .utleie-hero .reveal, .kontakt-hero .reveal').forEach((el, i) => {
+  document.querySelectorAll('.hero .reveal, .page-hero .reveal').forEach((el, i) => {
     setTimeout(() => el.classList.add('in'), i * 90);
   });
 }, 60);
@@ -29,7 +29,7 @@ setTimeout(() => {
   }, { passive: true });
 })();
 
-// === HERO CANVAS PARTICLES (startar etter at sida er lasta) ===
+// === HERO CANVAS PARTICLES (starter etter at siden er lastet) ===
 const heroParticles = () => {
   const hero = document.querySelector('.hero');
   if (!hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -118,7 +118,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 });
 
 // === ACTIVE NAV LINK (anchor-based single page) ===
-const sections = ['tenester','om','prisar','kontakt'];
+const sections = ['tjenester','om','priser','kontakt'];
 const navLinks = document.querySelectorAll('.nav-links a, .mobile-nav a');
 const sectionObserver = new IntersectionObserver((entries) => {
   entries.forEach(e => {
@@ -138,7 +138,7 @@ sections.forEach(id => {
 });
 
 // === CONTACT FORMS (Web3Forms) ===
-// Gå til web3forms.com, skriv inn tommy@boskaror.no og lim inn nøkkelen her:
+// Nøkkelen fra web3forms.com. Skjemaet går til e-posten som er registrert på nøkkelen.
 const W3F_KEY = '81f9b353-00c0-407b-8bd6-ff39ca14903a';
 
 function handleForm(formId, successSel) {
@@ -179,7 +179,7 @@ function handleForm(formId, successSel) {
 handleForm('contact-form', '.form-success');
 handleForm('homepage-contact-form', '.hc-success');
 
-// === OMTALAR: karusell med pil venstre/høgre, går i loop ===
+// === ANMELDELSER: karusell med pil venstre/høyre, går i loop ===
 (() => {
   const root = document.querySelector('.t-carousel');
   if (!root) return;

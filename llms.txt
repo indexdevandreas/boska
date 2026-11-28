@@ -1,26 +1,27 @@
-# Boska Rør og Ventilasjon
+# Boska Ventilasjon
 
-> Rørleggar og ventilasjon i Ørsta, Møre og Romsdal. Driven av Tommy Boska. Kanalrens med innregulering, filteravtale, service på balansert ventilasjon og rørleggararbeid for heim og bedrift i Ørsta og omegn på Sunnmøre. Gratis og uforpliktande befaring.
+> Din lokale ventilasjonspartner på Sunnmøre. Boska Ventilasjon holder til i Ørsta i Møre og Romsdal og leverer på hele Sunnmøre. Firmaet drives av Tommy Boska. Vi leverer og monterer ventilasjonsanlegg, oppgraderer og bytter ut eksisterende anlegg, tar service, vedlikehold og feilsøking, og renser kanaler. Kunder er private boliger, offentlige bygg, næringsbygg og industri. Befaringen er gratis og uforpliktende.
 
-## Tenester
+## Tjenester
 
-- [Ventilasjon](https://boskaror.no/#tenester): installasjon, service, filterbyte og kanalrens av balanserte ventilasjonsanlegg
-- [Rørlegging](https://boskaror.no/#tenester): fagmessig rørleggararbeid for heim og bedrift
-- [Filteravtale](https://boskaror.no/#prisar): fast filterservice for jamleg vedlikehald
+- [Nye anlegg](https://boskaror.no/#tjenester): levering og montering av ventilasjonsanlegg, oppgradering og utskifting av eksisterende anlegg
+- [Service og kanalrens](https://boskaror.no/#tjenester): service, vedlikehold, feilsøking, kanalrens med innregulering og filterbytte
+- [Filteravtale](https://boskaror.no/#priser): fast filterservice med påminnelse og filterbytte
+- [Gratis befaring](https://boskaror.no/#kontakt): gratis og uforpliktende
 
-## Prisar (inkl. mva.)
+## Priser (inkl. mva.)
 
-- Kanalrens med innregulering: 3 990 kr per bustad
-- Burettslag og sameige: 3 490 kr per bustad når fleire bestiller saman
-- Filteravtale: 990 kr, pris på filter kjem i tillegg
-- Ferjeutgifter og reiseveg over 30 minutt: 490 kr i tillegg
-- Fleire prisar kjem. Ta kontakt for andre oppdrag.
+- Kanalrens med innregulering: 3 990 kr per bolig
+- Borettslag og sameier: 3 490 kr per bolig når flere bestiller sammen
+- Filteravtale: 990 kr, pris på filter kommer i tillegg
+- Ferje og reisevei over 30 minutter: 490 kr i tillegg
+- Flere priser kommer. Ta kontakt for andre oppdrag.
 
 ## Kontakt
 
-- Telefon: +47 941 68 653 (måndag–fredag 07:00–16:00)
-- E-post: tommy@boskaror.no
-- Stad: Ørsta, Møre og Romsdal
+- Telefon: +47 941 68 653 (mandag til fredag 07.00 til 16.00)
+- E-post: post@boskavent.no
+- Sted: Ørsta, Møre og Romsdal. Leverer på hele Sunnmøre.
 - Org.nr.: 934 122 615
 - [Kontaktskjema](https://boskaror.no/#kontakt)
 - [Bestill befaring (agent-skill)](https://boskaror.no/.well-known/agent-skills/bestill-befaring/SKILL.md)

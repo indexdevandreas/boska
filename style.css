@@ -1,6 +1,6 @@
-/* BOSKA RØR OG VENTILASJON */
+/* BOSKA VENTILASJON */
 
-/* Fontane ligg på boskaror.no (same filer som Google Fonts, latin + latin-ext) */
+/* Fontene ligger på eget domene (samme filer som Google Fonts, latin + latin-ext) */
 /* latin-ext */
 @font-face {
   font-family: 'DM Serif Display';
@@ -223,7 +223,7 @@ h1,h2,h3,h4 {
 }
 .reveal.in { opacity: 1; transform: none; }
 
-/* Heroen kjem inn med CSS i staden for å vente på main.js (same rørsle, men
+/* Heroen kjem inn med CSS i staden for å vente på main.js (samme bevegelse, men
    tittelen blir teikna med ein gong, så LCP ikkje ventar på JavaScript). */
 .hero .reveal { animation: heroReveal .9s cubic-bezier(.22,1,.36,1) calc(var(--delay) + 60ms) both; }
 .hero .hero-tagline.reveal { animation-delay: calc(var(--delay) + 150ms); }
@@ -396,7 +396,6 @@ main > *:not(.hero) {
 main > .steps-section,
 main > .page-hero,
 main > .cta-section,
-main > .rorlegger-hero,
 main > .utleie-hero,
 main > .kontakt-hero,
 main > .utleie-process-section {
@@ -1521,111 +1520,6 @@ a.hc-item-val:hover { color: var(--c-primary); }
   color: rgba(255,255,255,.28);
 }
 
-/* ─── RORLEGGER HERO ─── */
-.rorlegger-hero {
-  background: var(--c-ink);
-  padding-top: 64px;
-  position: relative;
-  overflow: hidden;
-  min-height: 100svh;
-  display: grid;
-}
-.rorlegger-hero-inner {
-  display: grid;
-  grid-template-columns: 55% 1fr;
-  min-height: calc(100svh - 64px);
-}
-.rorlegger-hero-text {
-  padding: 5.5rem 4rem 5.5rem max(2rem, calc((100vw - var(--max-w)) / 2 + 2rem));
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  position: relative;
-  z-index: 1;
-}
-.rorlegger-hero-lines {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-}
-.rorlegger-hero-lines::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  opacity: .035;
-  background-image: repeating-linear-gradient(
-    -55deg,
-    rgba(255,255,255,1) 0px,
-    rgba(255,255,255,1) 1px,
-    transparent 1px,
-    transparent 72px
-  );
-}
-.rorlegger-hero .section-label { color: rgba(255,255,255,.3); }
-.rorlegger-hero h1 {
-  font-family: 'Montserrat', var(--font), sans-serif;
-  font-size: clamp(3rem, 5vw, 6rem);
-  font-weight: 800;
-  letter-spacing: -.045em;
-  line-height: .95;
-  color: #fff;
-  margin: 1.125rem 0 2rem;
-}
-.rorlegger-hero > .rorlegger-hero-inner > .rorlegger-hero-text p {
-  font-size: .975rem;
-  color: rgba(255,255,255,.48);
-  max-width: 400px;
-  line-height: 1.78;
-  margin-bottom: 2.5rem;
-}
-.rorlegger-hero-img {
-  position: relative;
-  overflow: hidden;
-}
-.rorlegger-hero-img::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to right, var(--c-ink) 0%, rgba(11,18,32,.08) 35%, transparent 60%);
-  z-index: 1;
-  pointer-events: none;
-}
-.rorlegger-hero-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  display: block;
-  transition: transform 1s ease;
-}
-.rorlegger-hero-img:hover img { transform: scale(1.03); }
-.rorlegger-hero-bottom {
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  border-top: 1px solid rgba(255,255,255,.08);
-  z-index: 2;
-}
-.rorlegger-hero-bottom .container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 1rem;
-  padding-bottom: 1rem;
-}
-.rorlegger-hero-bottom-label {
-  font-size: .6rem;
-  font-weight: 600;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,.28);
-}
-.rorlegger-hero-bottom-cta {
-  display: flex;
-  align-items: center;
-  gap: .875rem;
-}
-
 /* ─── VENTILASJON HERO ─── */
 .ventilasjon-hero {
   background: #060f1f;
@@ -2238,9 +2132,6 @@ a.hc-item-val:hover { color: var(--c-primary); }
   .service-cards { grid-template-columns: 1fr; }
   /* Kontakt hero responsive */
   .kontakt-hero-actions { grid-template-columns: 1fr 1fr; }
-  /* Rorlegger hero responsive */
-  .rorlegger-hero-inner { grid-template-columns: 1fr 40%; }
-  .rorlegger-hero-text { padding: 4rem 2.5rem 4rem 2rem; }
   /* Utleie hero responsive */
   .utleie-hero-columns { grid-template-columns: 1fr 38%; gap: 3rem; }
   /* Ventilasjon hero responsive */
@@ -2377,15 +2268,6 @@ a.hc-item-val:hover { color: var(--c-primary); }
 
   /* ─── HERO SECTIONS (subpages) ─── */
 
-  /* Rorlegger hero */
-  .rorlegger-hero { display: flex; flex-direction: column; min-height: 0; }
-  .rorlegger-hero-inner { display: block; flex: 1; min-height: 0; }
-  .rorlegger-hero-img { display: none; }
-  .rorlegger-hero-text { padding: 3rem 1.25rem 2rem; justify-content: flex-start; min-height: 0; }
-  .rorlegger-hero h1 { font-size: clamp(2.5rem, 10vw, 3.75rem); margin-top: 1rem; }
-  .rorlegger-hero > .rorlegger-hero-inner > .rorlegger-hero-text p { max-width: 100%; }
-  .rorlegger-hero-bottom { position: relative; width: 100%; }
-  .rorlegger-hero-bottom .container { padding: 1rem 1.25rem; }
 
   /* Ventilasjon hero */
   .ventilasjon-hero { align-items: flex-start; min-height: 0; }

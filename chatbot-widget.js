@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  /* ── Chat for Boska Rør og Ventilasjon ─────────────────────
+  /* ── Chat for Boska Ventilasjon ────────────────────────────
      Widgeten snakkar med /api/chat (Cloudflare Pages Function)
      som proxyar til Anthropic-API-et og streamar svaret som SSE.
      API-nøkkelen finst berre på tenarsida.
@@ -17,22 +17,22 @@
   const REQUEST_TIMEOUT_MS = 60000;
   const PHONE_DISPLAY = '+47 941 68 653';
   const PHONE_TEL = '+4794168653';
-  const EMAIL = 'tommy@boskaror.no';
+  const EMAIL = 'post@boskavent.no';
   /* Web3Forms: same offentlege nøkkel som kontaktskjemaet i main.js.
      E-posten går til adressa som er registrert på nøkkelen (Tommy). */
   const W3F_KEY = '81f9b353-00c0-407b-8bd6-ff39ca14903a';
   const W3F_URL = 'https://api.web3forms.com/submit';
 
   const WELCOME =
-    'Hei! Spør meg om prisar, tenester, område eller befaring, ' +
-    'så svarar eg med ein gong.';
+    'Hei! Spør meg om priser, tjenester, område eller befaring, ' +
+    'så svarer jeg med en gang.';
   const STARTERS = [
-    'Kva kostar det?',
-    'Kva område dekkjer de?',
-    'Kan eg bestille befaring?',
+    'Hva koster det?',
+    'Hvilke områder dekker dere?',
+    'Kan jeg bestille befaring?',
   ];
   const ERROR_MSG =
-    'Orsak, eg fekk ikkje kontakt med tenaren akkurat no. ' +
+    'Beklager, jeg fikk ikke kontakt med serveren akkurat nå. ' +
     'Prøv igjen om litt, eller ring oss på ' +
     '<a href="tel:' + PHONE_TEL + '">' + PHONE_DISPLAY + '</a> ' +
     'eller send e-post til <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.';
@@ -92,7 +92,7 @@
     const bubble = document.createElement('button');
     bubble.id = 'br-bubble';
     bubble.type = 'button';
-    bubble.setAttribute('aria-label', 'Opne chat');
+    bubble.setAttribute('aria-label', 'Åpne chat');
     bubble.setAttribute('aria-expanded', 'false');
     bubble.setAttribute('aria-controls', 'br-window');
     bubble.innerHTML = `
@@ -105,16 +105,16 @@
     const win = document.createElement('div');
     win.id = 'br-window';
     win.setAttribute('role', 'dialog');
-    win.setAttribute('aria-label', 'Chat med Boska Rør og Ventilasjon');
+    win.setAttribute('aria-label', 'Chat med Boska Ventilasjon');
     win.setAttribute('aria-modal', 'false');
     win.innerHTML = `
       <div id="br-header">
         <div class="br-mark">${LOGO_SVG}</div>
         <div class="br-header-info">
-          <span class="br-header-name">Boska Rør og Ventilasjon</span>
+          <span class="br-header-name">Boska Ventilasjon</span>
           <span class="br-header-status">
             <span class="br-status-dot"></span>
-            Svarar med ein gong
+            Svarer med en gang
           </span>
         </div>
         <button id="br-close" type="button" aria-label="Lukk chat">
@@ -127,14 +127,14 @@
       <div id="br-buttons"></div>
       <form id="br-inputrow" autocomplete="off">
         <input id="br-input" type="text" maxlength="1000"
-               placeholder="Skriv eit spørsmål …" aria-label="Skriv ei melding">
+               placeholder="Skriv et spørsmål …" aria-label="Skriv en melding">
         <button id="br-send" type="submit" aria-label="Send">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M5 12h14M13 6l6 6-6 6"/>
           </svg>
         </button>
       </form>
-      <div id="br-footnote">KI-assistent. Samtalen blir sletta når du lukkar fana. <a href="/personvern">Personvern</a></div>`;
+      <div id="br-footnote">KI-assistent. Samtalen slettes når du lukker fanen. <a href="/personvern">Personvern</a></div>`;
 
     document.body.appendChild(win);
     document.body.appendChild(bubble);
@@ -161,7 +161,7 @@
       'bot'
     );
     bub.classList.add('br-typing');
-    bub.setAttribute('aria-label', 'Skriv …');
+    bub.setAttribute('aria-label', 'Skriver …');
     return bub;
   }
 
@@ -223,8 +223,8 @@
           );
         } catch {
           onText(ok
-            ? 'Beskjeden er sendt til Tommy. Han tek kontakt så snart han kan.'
-            : 'Det gjekk dessverre ikkje å sende beskjeden no. Ring oss på ' + PHONE_DISPLAY + ' eller send e-post til ' + EMAIL + '.');
+            ? 'Beskjeden er sendt til Tommy. Han tar kontakt så snart han kan.'
+            : 'Beskjeden ble dessverre ikke sendt. Ring oss på ' + PHONE_DISPLAY + ' eller send e-post til ' + EMAIL + '.');
         }
       }
 
@@ -296,12 +296,12 @@
   async function sendLead(lead) {
     const data = new FormData();
     data.append('access_key', W3F_KEY);
-    data.append('subject', 'Kunde vil bli ringt opp – frå chatboten på boskaror.no');
-    data.append('from_name', 'Chatboten på boskaror.no');
-    data.append('Namn', lead.namn);
+    data.append('subject', 'Kunde vil bli ringt opp (fra chatboten på nettsiden)');
+    data.append('from_name', 'Chatboten til Boska Ventilasjon');
+    data.append('Navn', lead.namn);
     data.append('Telefon', lead.telefon);
-    data.append('Kva det gjeld', lead.melding);
-    data.append('Utdrag frå samtalen', lead.transcript || '');
+    data.append('Hva det gjelder', lead.melding);
+    data.append('Utdrag fra samtalen', lead.transcript || '');
     try {
       const res = await fetch(W3F_URL, { method: 'POST', body: data });
       const json = await res.json();
