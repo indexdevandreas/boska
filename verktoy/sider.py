@@ -92,7 +92,6 @@ def hode(tittel, beskrivelse, sti, ld, forlast='', robots='index, follow'):
   <meta property="og:site_name" content="Boska Ventilasjon">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(',', ':'))}</script>
-  <link rel="preload" href="/fonter/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonter/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
 {forlast}  <link rel="stylesheet" href="/side.css">
   <link rel="stylesheet" href="/chatbot-widget.css" media="print" onload="this.media='all'">
@@ -506,8 +505,8 @@ def artikkelkort(slug, tittel, utdrag, bildenavn):
 INTRO = """
   <div class="intro" aria-hidden="true">
     <div class="intro-logo">
-      <img class="intro-navn" src="/bilder/logo-navn.webp" alt="" width="640" height="231" decoding="async">
-      <img class="intro-vifte" src="/bilder/vifte.webp" alt="" width="560" height="560" decoding="async">
+      <img class="intro-navn" src="/bilder/logo-navn.webp" alt="" width="640" height="231" decoding="async" fetchpriority="low">
+      <img class="intro-vifte" src="/bilder/vifte.webp" alt="" width="560" height="560" decoding="async" fetchpriority="low">
     </div>
   </div>
 """
@@ -554,7 +553,7 @@ def forside():
           faq_ld(FAQ_FORSIDE, '/')]}
     forlast = ('  <link rel="preload" as="image" type="image/avif" imagesrcset="/bilder/fjell-900.avif 900w, /bilder/fjell-1600.avif 1600w, '
                '/bilder/fjell-2400.avif 2400w" imagesizes="100vw" fetchpriority="high">\n')
-    forlast += ('  <script>(function(){var d=document.documentElement;try{if(sessionStorage.getItem("bv-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("uten-intro")}else{sessionStorage.setItem("bv-intro","1");["/bilder/vifte.webp","/bilder/logo-navn.webp"].forEach(function(h){var l=document.createElement("link");l.rel="preload";l.as="image";l.href=h;document.head.appendChild(l)})}}catch(e){d.classList.add("uten-intro")}})();</script>\n')
+    forlast += ('  <script>(function(){var d=document.documentElement;try{if(sessionStorage.getItem("bv-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("uten-intro")}else{sessionStorage.setItem("bv-intro","1")}}catch(e){d.classList.add("uten-intro")}})();</script>\n')
     kort = []
     for s, kn, ln, b, t in TJENESTER:
         if b:
