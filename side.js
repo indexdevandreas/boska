@@ -16,38 +16,59 @@
     meny.addEventListener('click', (e) => { if (e.target.closest('a')) sett(false); });
   }
 
-  /* Inntoning: kort, bilder og overskrifter toner inn når de kommer i bildet */
+  /* Inntoning: det som ikke er på skjermen ved lasting, toner inn når det kommer fram */
   const inn = document.querySelectorAll(
-    '.seksjon-topp, .tj-kort, .befaring-tekst, .befaring-bilde, .om-bilde, .om-tekst, .anm, .prisliste > div, .priser-tekst, .sporsmal h2, .sp-liste, .kontakt-info, .skjema, .anmeldelser h2, .leverer-liste li'
+    '.seksjon-topp, .tj-kort, .innledning-rad > *, .inneklima-tekst, .inneklima-bilder, .utsagn-tekst, .utsagn-ingress, .utsagn-bunn, ' +
+    '.befaring-tekst, .befaring-bilde, .om-bilde, .om-tekst, .anm, .art-kort, .sporsmal h2, .sp-liste, .kontakt-info, .skjema, ' +
+    '.punkter-rad > *, .tekstdel .ramme, .priser-rad > *, .liten-tj, .anmeldelser h2'
   );
   if ('IntersectionObserver' in window) {
     const grupper = new Map();
-    const synligNa = (el) => el.getBoundingClientRect().top < window.innerHeight;
     inn.forEach((el) => {
-      if (synligNa(el)) return; /* allerede på skjermen: ikke skjul og ton inn (blinker) */
+      if (el.getBoundingClientRect().top < window.innerHeight) return; /* allerede synlig: ikke skjul (blinker) */
       el.setAttribute('data-inn', '');
-      const forelder = el.parentElement;
-      const n = grupper.get(forelder) || 0;
-      grupper.set(forelder, n + 1);
+      const n = grupper.get(el.parentElement) || 0;
+      grupper.set(el.parentElement, n + 1);
       if (n) el.style.setProperty('--d', Math.min(n, 4) * 0.08 + 's');
     });
     const io = new IntersectionObserver((rader) => {
       rader.forEach((r) => { if (r.isIntersecting) { r.target.classList.add('inne'); io.unobserve(r.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
     document.querySelectorAll('[data-inn]').forEach((el) => io.observe(el));
   }
 
-  /* Ring/befaring nederst på mobil, når toppen er passert */
+  /* Ring og befaring nederst på mobil når man har rullet forbi toppen, men ikke ved kontaktskjemaet */
   const linje = document.querySelector('.mobillinje');
-  const helt = document.querySelector('.helt');
-  const kontakt = document.getElementById('kontakt');
-  if (linje && helt && 'IntersectionObserver' in window) {
-    let forbiToppen = false;
+  if (linje) {
+    const kontakt = document.getElementById('kontakt');
     let iKontakt = false;
-    const oppdater = () => linje.classList.toggle('vis', forbiToppen && !iKontakt);
-    new IntersectionObserver(([r]) => { forbiToppen = !r.isIntersecting && r.boundingClientRect.top < 0; oppdater(); }).observe(helt);
-    if (kontakt) new IntersectionObserver(([r]) => { iKontakt = r.isIntersecting; oppdater(); }, { threshold: 0.15 }).observe(kontakt);
+    const oppdater = () => linje.classList.toggle('vis', window.scrollY > 520 && !iKontakt);
+    window.addEventListener('scroll', oppdater, { passive: true });
+    if (kontakt && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([r]) => { iKontakt = r.isIntersecting; oppdater(); }, { threshold: 0.1 }).observe(kontakt);
+    }
+    oppdater();
   }
+
+  /* Prosjektraden på forsiden: pilene blar én skjermbredde */
+  const rad = document.querySelector('.galleri-rad');
+  document.querySelectorAll('.rad-pil').forEach((p) => p.addEventListener('click', () => {
+    if (rad) rad.scrollBy({ left: Number(p.dataset.rad) * rad.clientWidth * 0.8, behavior: 'smooth' });
+  }));
+
+  /* Kartet hentes fra Google først når man trykker (ellers ingen informasjonskapsler fra Google) */
+  document.querySelectorAll('.kart').forEach((k) => {
+    const b = k.querySelector('.kart-knapp');
+    if (!b) return;
+    b.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = k.dataset.kart;
+      f.title = 'Kart over Ørsta';
+      f.loading = 'lazy';
+      f.referrerPolicy = 'no-referrer-when-downgrade';
+      k.replaceChildren(f);
+    });
+  });
 
   /* Lysboks for prosjektbildene */
   const boks = document.querySelector('.lysboks');

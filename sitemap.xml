@@ -1,15 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://boskaror.no/</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://boskaror.no/personvern</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
+  <url><loc>https://boskaror.no/</loc><lastmod>2026-11-28</lastmod><priority>1.0</priority></url>
+  <url><loc>https://boskaror.no/ventilasjonsanlegg</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://boskaror.no/oppgradering</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://boskaror.no/service</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://boskaror.no/kanalrens</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://boskaror.no/befaring</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://boskaror.no/prosjekter</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
+  <url><loc>https://boskaror.no/om-oss</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
+  <url><loc>https://boskaror.no/kontakt</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
+  <url><loc>https://boskaror.no/privat</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://boskaror.no/borettslag</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://boskaror.no/naering</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://boskaror.no/artikler/trenger-jeg-a-bytte-ventilasjonsanlegget</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://boskaror.no/artikler/hvordan-finner-jeg-ut-om-ventilasjonen-fungerer</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://boskaror.no/artikler/hvorfor-rense-ventilasjonskanalene</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://boskaror.no/artikler/hva-er-balansert-ventilasjon</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://boskaror.no/artikler/hva-er-en-filteravtale</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://boskaror.no/artikler/hva-koster-kanalrens</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://boskaror.no/artikler/tegn-pa-at-ventilasjonen-trenger-service</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://boskaror.no/artikler/slik-foregar-en-befaring</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://boskaror.no/artikler</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://boskaror.no/personvern</loc><lastmod>2026-11-28</lastmod><priority>0.3</priority></url>
 </urlset>

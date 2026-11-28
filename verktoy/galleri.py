@@ -10,7 +10,8 @@ og Cloudflare publiserer resultatet. Du kan også kjøre det selv:
 Skriptet
 - lager små (600 px) og store (1600 px) WebP-utgaver i bilder/galleri/,
   rettvendt og uten metadata (GPS og kameradata blir ikke med),
-- skriver galleriet inn i index.html mellom GALLERI:START og GALLERI:SLUTT,
+- skriver galleriet inn i index.html og prosjekter.html mellom GALLERI:START og
+  GALLERI:SLUTT (antall=8 i START-merket gir bare de åtte nyeste),
 - sletter utgaver av bilder som er fjernet fra prosjekter/.
 
 Nyeste bilde først (etter når det kom inn i git). Filnavnet blir bildeteksten
@@ -34,7 +35,7 @@ except ImportError:
 ROT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KILDE = os.path.join(ROT, 'prosjekter')
 UT = os.path.join(ROT, 'bilder', 'galleri')
-SIDE = os.path.join(ROT, 'index.html')
+SIDER = ('index.html', 'prosjekter.html')  # sidene som har et galleri
 TYPER = ('.jpg', '.jpeg', '.png', '.webp', '.heic', '.heif')
 BREDDER = (('liten', 600), ('stor', 1600))
 START = '<!-- GALLERI:START'
@@ -133,18 +134,24 @@ def main():
             f'<img src="/bilder/galleri/{os.path.basename(lf)}" width="{lb}" height="{lh}" alt="{alt}" '
             f'loading="lazy" decoding="async"></a>')
 
-    side = open(SIDE, encoding='utf-8').read()
-    a = side.find(START)
-    b = side.find(SLUTT)
-    if a < 0 or b < 0:
-        sys.exit('Fant ikke GALLERI:START / GALLERI:SLUTT i index.html')
-    a_slutt = side.index('-->', a) + 3
-    ny = side[:a_slutt] + '\n' + '\n'.join(linjer) + '\n        ' + side[b:]
-    if ny != side:
-        open(SIDE, 'w', encoding='utf-8').write(ny)
-        print(f'Galleriet oppdatert: {len(bilder)} bilder.')
-    else:
-        print(f'Galleriet er uendret: {len(bilder)} bilder.')
+    for fil in SIDER:
+        sti = os.path.join(ROT, fil)
+        if not os.path.exists(sti):
+            continue
+        side = open(sti, encoding='utf-8').read()
+        m = re.search(r'<!-- GALLERI:START([^>]*)-->', side)
+        b = side.find(SLUTT)
+        if not m or b < 0:
+            print(f'Fant ikke GALLERI:START / GALLERI:SLUTT i {fil}, hopper over.')
+            continue
+        antall = re.search(r'antall=(\d+)', m.group(1))
+        valgte = linjer[:int(antall.group(1))] if antall else linjer
+        ny = side[:m.end()] + '\n' + '\n'.join(valgte) + '\n        ' + side[b:]
+        if ny != side:
+            open(sti, 'w', encoding='utf-8').write(ny)
+            print(f'{fil}: galleriet oppdatert ({len(valgte)} av {len(bilder)} bilder).')
+        else:
+            print(f'{fil}: uendret ({len(valgte)} bilder).')
 
 
 if __name__ == '__main__':
