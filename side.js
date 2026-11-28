@@ -3,6 +3,16 @@
   'use strict';
   document.documentElement.classList.add('js');
 
+  /* Introen: trykk eller tast for å hoppe over, og fjern den helt når den er ferdig */
+  const intro = document.querySelector('.intro');
+  if (intro) {
+    const ferdig = () => intro.remove();
+    intro.addEventListener('animationend', (e) => { if (e.animationName === 'introUt') ferdig(); });
+    const hopp = () => { intro.classList.add('ferdig'); document.querySelectorAll('.helt-tekst > *').forEach((el) => { el.style.animationDelay = '0s'; }); };
+    intro.addEventListener('click', hopp);
+    window.addEventListener('keydown', hopp, { once: true });
+  }
+
   /* Meny på mobil */
   const knapp = document.querySelector('.meny-knapp');
   const meny = document.getElementById('mobilmeny');

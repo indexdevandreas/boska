@@ -171,7 +171,7 @@ section[id] { scroll-margin-top: 24px; }
 .utsagn-ingress { font-size: clamp(19px, 1.7vw, 22px); color: var(--dempet); max-width: 720px; margin-top: 1.5rem; }
 .utsagn-bunn { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid #d9dce0; }
 .utsagn-navn { display: flex; align-items: center; gap: 1rem; font-weight: 600; color: var(--blekk); }
-.utsagn-navn img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; }
+.utsagn-navn img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
 .utsagn-navn em { display: block; font-style: normal; font-weight: 400; font-size: 16px; color: var(--dempet); }
 .leverer { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 0; font-weight: 600; color: var(--blekk); }
 .leverer::before { content: 'Vi leverer til'; font-weight: 400; color: var(--dempet); margin-right: 1.1rem; }
@@ -237,7 +237,7 @@ section[id] { scroll-margin-top: 24px; }
 .om { padding: 128px 0; }
 .om-rad { display: grid; grid-template-columns: 5fr 6fr; gap: 6rem; align-items: center; }
 .om-bilde { border-radius: var(--rund); overflow: hidden; aspect-ratio: 5 / 6; }
-.om-bilde img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; transition: transform 1.2s var(--mykt); }
+.om-bilde img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform 1.2s var(--mykt); }
 @media (hover: hover) { .om-bilde:hover img { transform: scale(1.03); } }
 .om-tekst p { max-width: 560px; margin-top: 1.15rem; }
 .om-tekst .knapp { margin-top: 2rem; }
@@ -577,3 +577,24 @@ h1, h2, h3 { overflow-wrap: break-word; }
 
 /* Kartet vises alltid */
 .kart { height: 280px; background: var(--bla-lys); display: block; box-shadow: inset 0 0 0 1px #d3dff3; }
+
+/* ---------- Introen på forsiden: logoen på svart, lufta glir under, siden kommer fram ----------
+   Bare første gang i fanen (sessionStorage) og aldri med redusert bevegelse. Toppbildet tegnes
+   under introen med en gang, så den gjør ikke siden tregere. Trykk for å hoppe over. */
+.intro { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; background: #000; cursor: pointer;
+  animation: introUt .55s cubic-bezier(.65,0,.35,1) 1.45s forwards; }
+.intro-innhold { display: grid; justify-items: center; gap: 18px; width: min(78vw, 460px); }
+.intro img { width: 100%; opacity: 0; transform: scale(.94); animation: introLogo .7s cubic-bezier(.22,1,.36,1) .15s forwards; }
+.intro-strek { display: block; width: 70%; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #2f8cff, #8a5cff 50%, #ff6a1f);
+  transform: scaleX(0); transform-origin: left; animation: introStrek .8s cubic-bezier(.65,0,.35,1) .55s forwards; }
+@keyframes introLogo { to { opacity: 1; transform: none; } }
+@keyframes introStrek { to { transform: scaleX(1); } }
+@keyframes introUt { to { opacity: 0; visibility: hidden; } }
+.intro.ferdig { animation: introUt .3s ease forwards; }
+html.uten-intro .intro { display: none; }
+html:not(.uten-intro) .helt-tekst > * { animation: heltInn .8s cubic-bezier(.22,1,.36,1) both; }
+html:not(.uten-intro) .helt-tekst > :nth-child(1) { animation-delay: 1.6s; }
+html:not(.uten-intro) .helt-tekst > :nth-child(2) { animation-delay: 1.68s; }
+html:not(.uten-intro) .helt-tekst > :nth-child(3) { animation-delay: 1.76s; }
+html:not(.uten-intro) .helt-tekst > :nth-child(4) { animation-delay: 1.84s; }
+@keyframes heltInn { from { opacity: 0; transform: translateY(18px); } }

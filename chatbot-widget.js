@@ -44,7 +44,7 @@
     kalender: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M8 3.5v4M16 3.5v4M4 10h16"/></svg>',
     lapp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z"/><path d="M14 3.5V8h4M10 12h5M10 15.5h5"/></svg>',
   };
-  const TOMMY = '<img src="/bilder/tommy.webp" alt="" width="600" height="880">';
+  const TOMMY = '<img src="/bilder/tommy-ansikt.webp" alt="" width="240" height="240">';
 
   let history = [];
   let busy = false;

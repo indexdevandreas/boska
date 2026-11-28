@@ -24,12 +24,20 @@
   <link rel="preload" href="/fonter/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonter/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/avif" imagesrcset="/bilder/fjell-900.avif 900w, /bilder/fjell-1600.avif 1600w, /bilder/fjell-2400.avif 2400w" imagesizes="100vw" fetchpriority="high">
+  <script>(function(){var d=document.documentElement;try{if(sessionStorage.getItem("bv-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("uten-intro")}else{sessionStorage.setItem("bv-intro","1")}}catch(e){d.classList.add("uten-intro")}})();</script>
   <link rel="stylesheet" href="/side.css">
   <link rel="stylesheet" href="/chatbot-widget.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="/chatbot-widget.css"></noscript>
 </head>
 <body>
 <!--email_off-->
+
+  <div class="intro" aria-hidden="true">
+    <div class="intro-innhold">
+      <img src="/bilder/logo-svart.webp" alt="" width="640" height="231" decoding="async">
+      <span class="intro-strek"></span>
+    </div>
+  </div>
 
   <div class="infolinje">
     <div class="ramme infolinje-rad">
@@ -167,7 +175,7 @@
         <h2 id="utsagn-tittel" class="utsagn-tekst">Kvalitet, trygghet og forutsigbarhet.</h2>
         <p class="utsagn-ingress">Du får et tydelig tilbud uten overraskelser, god kommunikasjon og tett, personlig oppfølging fra første befaring til ferdig arbeid. Det viktigste for Tommy er at du er fornøyd med både resultatet og opplevelsen.</p>
         <div class="utsagn-bunn">
-          <p class="utsagn-navn"><picture><source srcset="/bilder/tommy.avif" type="image/avif"><img src="/bilder/tommy.webp" width="600" height="880" alt="" loading="lazy" decoding="async"></picture><span>Tommy Boska<em>Daglig leder</em></span></p>
+          <p class="utsagn-navn"><img src="/bilder/tommy-ansikt.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><span>Tommy Boska<em>Daglig leder</em></span></p>
           <ul class="leverer"><li>Private boliger</li><li>Offentlige bygg</li><li>Næringsbygg</li><li>Industri</li></ul>
         </div>
       </div>

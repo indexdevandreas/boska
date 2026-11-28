@@ -400,6 +400,9 @@ def prisliste(rader, tittel='Faste priser', intro='', merk='Alle priser er inkl.
     </section>'''
 
 
+TOMMY_BILDE = ('<picture><source srcset="/bilder/tommy.avif" type="image/avif"><img src="/bilder/tommy.webp" width="560" height="700" '
+               'alt="Tommy Boska, daglig leder i Boska Ventilasjon" fetchpriority="high" decoding="async"></picture>')
+
 ANMELDELSER = [
     ('Veldig fornøgde med installasjon av balansert ventilasjonsanlegg, samt god service og oppfølging. Ein veldig godt utført jobb av Tommy Boska. Anbefalast!', 'Ingvild Klokk'),
     ('Er veldig fornøyd med detaljene og kvaliteten som legges i arbeidet.', 'Edvard Leira'),
@@ -501,12 +504,23 @@ def artikkelkort(slug, tittel, utdrag, bildenavn):
             f'<strong>{del_ord(tittel)}</strong><span class="art-utdrag">{utdrag}</span><em>Les artikkelen {PIL}</em></a>')
 
 
+INTRO = """
+  <div class="intro" aria-hidden="true">
+    <div class="intro-innhold">
+      <img src="/bilder/logo-svart.webp" alt="" width="640" height="231" decoding="async">
+      <span class="intro-strek"></span>
+    </div>
+  </div>
+"""
+
+
 def forside():
     ld = {'@context': 'https://schema.org', '@graph': [ORG,
           {'@type': 'WebSite', '@id': DOMENE + '/#nettsted', 'url': DOMENE + '/', 'name': 'Boska Ventilasjon', 'inLanguage': 'nb-NO', 'publisher': {'@id': DOMENE + '/#bedrift'}},
           faq_ld(FAQ_FORSIDE, '/')]}
     forlast = ('  <link rel="preload" as="image" type="image/avif" imagesrcset="/bilder/fjell-900.avif 900w, /bilder/fjell-1600.avif 1600w, '
                '/bilder/fjell-2400.avif 2400w" imagesizes="100vw" fetchpriority="high">\n')
+    forlast += ('  <script>(function(){var d=document.documentElement;try{if(sessionStorage.getItem("bv-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("uten-intro")}else{sessionStorage.setItem("bv-intro","1")}}catch(e){d.classList.add("uten-intro")}})();</script>\n')
     kort = []
     for s, kn, ln, b, t in TJENESTER:
         if b:
@@ -585,7 +599,7 @@ def forside():
         <h2 id="utsagn-tittel" class="utsagn-tekst">Kvalitet, trygghet og forutsigbarhet.</h2>
         <p class="utsagn-ingress">Du får et tydelig tilbud uten overraskelser, god kommunikasjon og tett, personlig oppfølging fra første befaring til ferdig arbeid. Det viktigste for Tommy er at du er fornøyd med både resultatet og opplevelsen.</p>
         <div class="utsagn-bunn">
-          <p class="utsagn-navn"><picture><source srcset="/bilder/tommy.avif" type="image/avif"><img src="/bilder/tommy.webp" width="600" height="880" alt="" loading="lazy" decoding="async"></picture><span>Tommy Boska<em>Daglig leder</em></span></p>
+          <p class="utsagn-navn"><img src="/bilder/tommy-ansikt.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><span>Tommy Boska<em>Daglig leder</em></span></p>
           <ul class="leverer"><li>Private boliger</li><li>Offentlige bygg</li><li>Næringsbygg</li><li>Industri</li></ul>
         </div>
       </div>
@@ -621,7 +635,7 @@ def forside():
 """
     skriv('index.html', hode('Ventilasjon i Ørsta og på Sunnmøre | Boska Ventilasjon',
                              'Boska Ventilasjon i Ørsta leverer og monterer ventilasjonsanlegg, oppgraderer gamle anlegg og tar service og kanalrens på hele Sunnmøre. Gratis befaring. Ring 941 68 653.',
-                             '/', ld, forlast) + topp() + main + bunn(lysboks=True))
+                             '/', ld, forlast) + INTRO + topp() + main + bunn(lysboks=True))
     SIDER.append(('/', '1.0'))
 
 
@@ -632,7 +646,7 @@ def tjenesteside(slug, sti_navn, tittel, beskrivelse, h1, ingress, toppbilde, de
         bh = ('<span class="for-etter stor"><span><img src="/bilder/for-kjokken.webp" width="680" height="510" alt="Kanal før rens" fetchpriority="high" decoding="async"><em>Før</em></span>'
               '<span><img src="/bilder/etter-kjokken.webp" width="680" height="510" alt="Samme kanal etter rens" decoding="async"><em>Etter</em></span></span>')
     elif toppbilde == 'tommy':
-        bh = '<picture><source srcset="/bilder/tommy.avif" type="image/avif"><img src="/bilder/tommy.webp" width="600" height="880" alt="Tommy Boska, daglig leder i Boska Ventilasjon" fetchpriority="high" decoding="async"></picture>'
+        bh = '<picture><source srcset="/bilder/tommy.avif" type="image/avif"><img src="/bilder/tommy.webp" width="560" height="700" alt="Tommy Boska, daglig leder i Boska Ventilasjon" fetchpriority="high" decoding="async"></picture>'
     else:
         bh = bilde(toppbilde, 'Ventilasjonsarbeid utført av Boska Ventilasjon', '(max-width: 900px) 92vw, 520px', straks=True)
     main = '\n  <main id="innhold">' + side_topp(sti_navn, h1, ingress, bh) + ''.join(deler)
@@ -781,7 +795,7 @@ def undersider():
 
     # Om oss
     main = '\n  <main id="innhold">' + side_topp('Om oss', 'Om Boska Ventilasjon',
-        'Boska Ventilasjon holder til i Ørsta og leverer ventilasjon på hele Sunnmøre. Firmaet drives av Tommy Boska.', 'tommy') + \
+        'Boska Ventilasjon holder til i Ørsta og leverer ventilasjon på hele Sunnmøre. Firmaet drives av Tommy Boska.', TOMMY_BILDE) + \
         punkter('Det vi står for', 'Kvalitet, trygghet og forutsigbarhet.', [
             '<strong>Tydelig tilbud.</strong> Du vet hva jobben koster før vi starter. Ingen overraskelser.',
             '<strong>God kommunikasjon.</strong> Du vet hele tiden hva som skjer.',
@@ -1043,6 +1057,7 @@ def personvern_og_404():
     m = re.search(r'<div class="juridisk">(.*?)<p style="margin-top:2.5rem">', pv, re.S)
     innhold = m.group(1) if m else ''
     innhold = innhold.replace(' Kartet på kontaktsiden hentes fra Google bare når du trykker «Vis kart». Da kan Google lagre informasjonskapsler og få IP-adressen din.', '')
+    innhold = innhold.replace('Vi bruker sessionStorage i nettleseren din til én ting: å ta vare på chatsamtalen til du lukker fanen.', 'Vi bruker sessionStorage i nettleseren din til to ting: å huske at du har sett introen på forsiden, så den ikke vises igjen, og å ta vare på chatsamtalen. Begge deler slettes når du lukker fanen.')
     if 'Google Maps' not in innhold:
         innhold = innhold.replace('Nettsiden bruker ingen informasjonskapsler (cookies) og ingen sporingsverktøy for annonser eller analyse.',
                               'Nettsiden bruker ingen informasjonskapsler (cookies) og ingen sporingsverktøy for annonser eller analyse. Kartet over Ørsta på nettsiden hentes fra Google Maps. Når kartet vises, kan Google lagre informasjonskapsler og få IP-adressen din.')

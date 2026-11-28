@@ -41,7 +41,7 @@
 @keyframes bvInn { from { opacity: 0; transform: translateY(6px); } }
 
 .bv-ansikt { display: inline-block; flex: none; width: 34px; height: 34px; border-radius: 50%; overflow: hidden; background: #ddd; }
-.bv-ansikt img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; }
+.bv-ansikt img { width: 100%; height: 100%; object-fit: cover; }
 .bv-ansikt-stor { width: 54px; height: 54px; box-shadow: 0 0 0 2px #101317, 0 0 0 3.5px rgba(255,255,255,.35); }
 .bv-ansikt-liten { width: 24px; height: 24px; }
 .bv-ansikt-hode { width: 34px; height: 34px; }
