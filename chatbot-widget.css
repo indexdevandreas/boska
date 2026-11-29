@@ -210,3 +210,7 @@
 
 /* Ingen neonstrek øverst i vinduet */
 .bv-luftstrek { display: none; }
+
+/* Uten knappelinja nederst (forsiden) står boblen nede i hjørnet */
+@media (max-width: 760px) { body:not(:has(.mobillinje)) #bv-boble { bottom: calc(18px + env(safe-area-inset-bottom)); } }
+@media (min-width: 481px) and (max-width: 760px) { body:not(:has(.mobillinje)) #bv-vindu { bottom: 88px; height: min(620px, calc(100svh - 112px)); } }

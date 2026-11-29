@@ -151,7 +151,13 @@ def topp(aktiv=''):
 '''
 
 
-def bunn(lysboks=False):
+def bunn(lysboks=False, mobillinje=True):
+    """mobillinje: Ring og Bestill befaring fast nederst på mobil. Ikke på forsiden (Andreas 29. nov: «irriterende»)."""
+    linje = f'''
+  <div class="mobillinje">
+    <a href="{TEL}">{RING}<span>Ring</span></a>
+    <a href="/kontakt">Bestill befaring</a>
+  </div>''' if mobillinje else ''
     tj = '\n'.join(f'          <a href="/{s}">{n}</a>' for s, n in MENY)
     kunder = '\n'.join(f'        <a href="/{s}">{n}</a>' for s, n in KUNDER)
     boks = '''
@@ -199,11 +205,7 @@ def bunn(lysboks=False):
       </div>
     </div>
   </footer>
-
-  <div class="mobillinje">
-    <a href="{TEL}">{RING}<span>Ring</span></a>
-    <a href="/kontakt">Bestill befaring</a>
-  </div>
+{linje}
 {boks}
   <script src="/side.js" defer></script>
   <script src="/chatbot-widget.js" defer></script>
@@ -681,7 +683,7 @@ def forside():
 """
     skriv('index.html', hode('Ventilasjon i Ørsta og på Sunnmøre | Boska Ventilasjon',
                              'Boska Ventilasjon i Ørsta leverer og monterer ventilasjonsanlegg, oppgraderer gamle anlegg og tar service og kanalrens på hele Sunnmøre. Gratis befaring. Ring 941 68 653.',
-                             '/', ld, forlast) + INTRO + topp() + main + bunn(lysboks=True))
+                             '/', ld, forlast) + INTRO + topp() + main + bunn(lysboks=True, mobillinje=False))
     SIDER.append(('/', '1.0'))
 
 
