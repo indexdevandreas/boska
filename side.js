@@ -17,13 +17,21 @@
   const knapp = document.querySelector('.meny-knapp');
   const meny = document.getElementById('mobilmeny');
   if (knapp && meny) {
+    const topp = document.querySelector('.topp');
     const sett = (apen) => {
+      if (apen && topp) meny.style.setProperty('--mm-topp', Math.max(0, Math.round(topp.getBoundingClientRect().bottom)) + 'px');
       knapp.setAttribute('aria-expanded', String(apen));
       knapp.setAttribute('aria-label', apen ? 'Lukk meny' : 'Åpne meny');
       meny.classList.toggle('apen', apen);
+      document.documentElement.classList.toggle('meny-apen', apen);
     };
     knapp.addEventListener('click', () => sett(knapp.getAttribute('aria-expanded') !== 'true'));
     meny.addEventListener('click', (e) => { if (e.target.closest('a')) sett(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && meny.classList.contains('apen')) { sett(false); knapp.focus(); } });
+    matchMedia('(min-width: 1121px)').addEventListener('change', (e) => { if (e.matches) sett(false); });
+    /* Bare én gruppe åpen om gangen */
+    const grupper = [...meny.querySelectorAll('.mm-gruppe')];
+    grupper.forEach((g) => g.addEventListener('toggle', () => { if (g.open) grupper.forEach((x) => { if (x !== g) x.open = false; }); }));
   }
 
   /* Inntoning: det som ikke er på skjermen ved lasting, toner inn når det kommer fram */
@@ -122,15 +130,40 @@
     sett();
   });
 
-  /* Luftsjekken på forsiden */
+  /* Luftsjekken på forsiden: ett spørsmål om gangen (laget for mobil) */
   const ls = document.getElementById('luftsjekk');
   if (ls) {
-    const rader = [...ls.querySelectorAll('.ls-liste li')];
+    const sp = [...ls.querySelectorAll('.ls-sp')];
+    const streker = [...ls.querySelectorAll('.ls-fremdrift i')];
     const res = ls.querySelector('.ls-resultat');
-    const oppdater = () => {
-      const svar = rader.map((li) => { const v = li.querySelector('[aria-pressed="true"]'); return v ? v.dataset.svar : null; });
-      if (svar.includes(null)) { res.hidden = true; return; }
+    const tilbake = ls.querySelector('.ls-tilbake');
+    const svar = sp.map(() => null);
+    let her = 0;
+    let venter = 0;
+
+    const vis = (n, fokus) => {
+      her = n;
+      sp.forEach((li, i) => {
+        li.classList.toggle('her', i === n);
+        li.classList.toggle('forbi', i < n);
+        li.setAttribute('aria-hidden', String(i !== n));
+        li.querySelectorAll('button').forEach((b) => { b.tabIndex = i === n ? 0 : -1; });
+      });
+      streker.forEach((s, i) => {
+        s.classList.toggle('ferdig', svar[i] !== null && i < n);
+        s.classList.toggle('ja', svar[i] === 'ja');
+        s.classList.toggle('her', i === n);
+      });
+      tilbake.hidden = n === 0;
+      if (fokus) {
+        const b = sp[n] && sp[n].querySelector('button[aria-pressed="true"]') || (sp[n] && sp[n].querySelector('button'));
+        if (b) b.focus({ preventScroll: true });
+      }
+    };
+
+    const resultat = () => {
       const ja = svar.filter((x) => x === 'ja').length;
+      streker.forEach((s, i) => { s.classList.add('ferdig'); s.classList.toggle('ja', svar[i] === 'ja'); s.classList.remove('her'); });
       const [dom, tekst] = ja === 0
         ? ['Det høres bra ut.', 'Ingen av tegnene passet. Husk at filteret må byttes jevnlig. Med en filteravtale minner jeg deg på det.']
         : ja <= 2
@@ -138,14 +171,49 @@
           : ['Anlegget bør ses på.', 'Du svarte ja på ' + ja + ' av 5. Bestill en gratis befaring, så får du et ærlig svar på hva som trengs, og et tydelig tilbud.'];
       res.querySelector('.ls-dom').textContent = dom;
       res.querySelector('.ls-tekst').textContent = tekst;
+      const funn = res.querySelector('.ls-funn');
+      funn.replaceChildren(...sp.filter((_, i) => svar[i] === 'ja').map((li) => {
+        const el = document.createElement('li');
+        el.append(li.querySelector('.ls-ikon').cloneNode(true));
+        const navn = document.createElement('b');
+        navn.textContent = li.dataset.navn;
+        const hva = document.createElement('span');
+        hva.textContent = li.dataset.hva;
+        el.append(navn, hva);
+        return el;
+      }));
+      funn.hidden = ja === 0;
+      /* Måleren: 0 ja = midt i «bra», 1–2 = «bør sjekkes», 3–5 = «bør ses på» */
+      const pos = [10, 40, 56, 74, 86, 94][ja];
+      res.style.setProperty('--pos', '0%');
+      ls.classList.add('ferdig');
+      tilbake.hidden = true;
       res.hidden = false;
-      const valgte = rader.filter((_, i) => svar[i] === 'ja').map((li) => li.firstElementChild.textContent.replace('?', '').toLowerCase());
-      res.dataset.melding = 'Luftsjekken: ja på ' + ja + ' av 5' + (valgte.length ? ': ' + valgte.join('; ') : '') + '. Jeg vil gjerne ha en gratis befaring.';
+      requestAnimationFrame(() => requestAnimationFrame(() => res.querySelector('.ls-merke').style.setProperty('--pos', pos + '%')));
+      const valgte = sp.filter((_, i) => svar[i] === 'ja').map((li) => li.dataset.navn.toLowerCase());
+      res.dataset.melding = 'Luftsjekken: ja på ' + ja + ' av 5' + (valgte.length ? ' (' + valgte.join(', ') + ')' : '') + '. Jeg vil gjerne ha en gratis befaring.';
+      res.focus({ preventScroll: true });
+      const r = ls.getBoundingClientRect();
+      if (r.top < 0 || r.top > window.innerHeight * 0.4) window.scrollBy({ top: r.top - 90, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     };
-    rader.forEach((li) => li.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+
+    sp.forEach((li, i) => li.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
       li.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      oppdater();
+      svar[i] = b.dataset.svar;
+      if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) { /* ikke støttet */ } }
+      clearTimeout(venter);
+      venter = setTimeout(() => (i + 1 < sp.length ? vis(i + 1, true) : resultat()), 280);
     })));
+    tilbake.addEventListener('click', () => { clearTimeout(venter); if (her > 0) vis(her - 1, true); });
+    ls.querySelector('.ls-igjen').addEventListener('click', () => {
+      svar.fill(null);
+      sp.forEach((li) => li.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', 'false')));
+      res.hidden = true;
+      res.querySelector('.ls-merke').style.setProperty('--pos', '0%');
+      ls.classList.remove('ferdig');
+      streker.forEach((s) => s.classList.remove('ferdig', 'ja'));
+      vis(0, true);
+    });
     ls.querySelector('.ls-befaring').addEventListener('click', () => {
       const f = document.getElementById('skjema');
       if (f && res.dataset.melding) {
@@ -153,6 +221,7 @@
         if (f.tjeneste) f.tjeneste.value = 'Befaring';
       }
     });
+    vis(0, false);
   }
 
   /* Kontaktskjema (Web3Forms). Henvendelsen går til e-posten som er registrert på nøkkelen. */
@@ -160,6 +229,8 @@
   const skjema = document.getElementById('skjema');
   if (skjema) {
     const status = skjema.querySelector('.skjema-status');
+    const takk = skjema.parentElement.querySelector('.skjema-takk');
+    if (takk) takk.querySelector('.takk-ny').addEventListener('click', () => { takk.hidden = true; skjema.hidden = false; skjema.navn.focus(); });
     const send = skjema.querySelector('button[type="submit"]');
     skjema.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -182,9 +253,20 @@
         const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
         const json = await res.json();
         if (!json.success) throw new Error(json.message);
+        const fornavn = navn.split(/\s+/)[0];
         skjema.reset();
-        status.textContent = 'Takk! Jeg tar kontakt så snart jeg kan, vanligvis samme dag.';
-        status.classList.add('ok');
+        status.textContent = '';
+        if (takk) {
+          takk.querySelector('.takk-tittel').textContent = 'Takk for henvendelsen, ' + fornavn + '!';
+          skjema.hidden = true;
+          takk.hidden = false;
+          takk.focus({ preventScroll: true });
+          const r = takk.getBoundingClientRect();
+          if (r.top < 0 || r.top > window.innerHeight * 0.5) window.scrollBy({ top: r.top - 90, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        } else {
+          status.textContent = 'Takk! Jeg tar kontakt så snart jeg kan, vanligvis samme dag.';
+          status.classList.add('ok');
+        }
       } catch (err) {
         status.textContent = 'Noe gikk galt. Ring meg på 941 68 653, eller send e-post til post@boskavent.no.';
         status.classList.add('feil');

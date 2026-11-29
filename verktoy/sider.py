@@ -109,7 +109,9 @@ def topp(aktiv=''):
         return f'<a href="{sti}"{k}{cur}>{navn}</a>'
     under = '\n'.join(f'            {a("/" + s, n)}' for s, n in MENY) + '\n            <span class="meny-skille"></span>\n' + \
         '\n'.join(f'            {a("/" + s, n)}' for s, n in KUNDER)
-    mob = '\n'.join(f'      {a("/" + s, n)}' for s, n in MENY + KUNDER)
+    mm_tj = '\n'.join(f'          {a("/" + s, n)}' for s, n in MENY)
+    mm_ku = '\n'.join(f'          {a("/" + s, n)}' for s, n in KUNDER)
+    apen_tj = apen_ku = ''  # alltid lukket: seks valg og knappene synlige (gruppen man er i, er oransje)
     tj_aktiv = ' aria-current="true"' if aktiv in [s for s, _ in MENY + KUNDER] else ''
     art_aktiv = ' aria-current="page"' if aktiv.startswith('artikler') else ''
     return f'''
@@ -140,12 +142,29 @@ def topp(aktiv=''):
       <button type="button" class="meny-knapp" aria-expanded="false" aria-controls="mobilmeny" aria-label="Åpne meny"><span></span><span></span></button>
     </div>
     <nav class="mobilmeny" id="mobilmeny" aria-label="Meny">
-{mob}
-      {a("/prosjekter", "Prosjekter")}
-      <a href="/artikler"{art_aktiv}>Artikler</a>
-      {a("/om-oss", "Om meg")}
-      {a("/kontakt", "Kontakt")}
-      <a href="{TEL}" class="mobilmeny-tlf">Ring {TLF}</a>
+      <div class="mm-innhold">
+        <details class="mm-gruppe"{apen_tj}>
+          <summary>Tjenester {NED}</summary>
+          <div class="mm-under">
+{mm_tj}
+          </div>
+        </details>
+        <details class="mm-gruppe"{apen_ku}>
+          <summary>Jeg leverer til {NED}</summary>
+          <div class="mm-under">
+{mm_ku}
+          </div>
+        </details>
+        {a("/prosjekter", "Prosjekter", "mm-lenke")}
+        <a href="/artikler" class="mm-lenke"{art_aktiv}>Artikler</a>
+        {a("/om-oss", "Om meg", "mm-lenke")}
+        {a("/kontakt", "Kontakt", "mm-lenke")}
+        <div class="mm-knapper">
+          <a href="/kontakt" class="knapp knapp-mork">Bestill gratis befaring {PIL}</a>
+          <a href="{TEL}" class="knapp knapp-kant">{RING}Ring {TLF}</a>
+        </div>
+        <p class="mm-info">Ørsta · leverer på hele Sunnmøre<br><a href="mailto:{EPOST}">{EPOST}</a></p>
+      </div>
     </nav>
   </header>
 '''
@@ -318,6 +337,14 @@ def kontakt_del(tittel='Bestill gratis befaring', h='h2'):
           <p class="skjema-status" role="status" aria-live="polite"></p>
           <p class="skjema-merk">Jeg bruker opplysningene bare til å svare deg. Les mer i <a href="/personvern">personvernerklæringen</a>.</p>
         </form>
+        <div class="skjema-takk" hidden tabindex="-1" role="status">
+          <img src="/bilder/tommy-ansikt.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
+          <h3 class="takk-tittel">Takk for henvendelsen!</h3>
+          <p>Jeg har fått meldingen din, og tar kontakt så snart jeg kan. Vanligvis samme dag.</p>
+          <p class="takk-haster">Haster det? Ring meg på <a href="{TEL}">941&nbsp;68&nbsp;653</a>.</p>
+          <p class="takk-hilsen">Tommy Boska</p>
+          <button type="button" class="knapp knapp-kant takk-ny">Send en ny henvendelse</button>
+        </div>
       </div>
     </section>'''
 
@@ -529,24 +556,56 @@ def for_etter_glider(klasse='', straks=False):
 
 
 LUFT_SPORSMAL = [
-    'Føles luften tung eller innestengt?',
-    'Blir det dugg på innsiden av vinduene?',
-    'Blir lukt hengende igjen etter matlaging eller dusjing?',
-    'Bråker anlegget mer enn før?',
-    'Er du usikker på når filteret sist ble byttet?',
+    # (spørsmål, kort navn i resultatet, hva et ja kan bety: fra artikkelen «Fem tegn», ikonsti)
+    ('Føles luften tung eller innestengt?', 'Tung luft',
+     'Kan bety at du ikke får nok frisk luft inn.',
+     'M3 8h10a3 3 0 1 0-3-3M3 12h14a3 3 0 1 1-3 3M3 16h7'),
+    ('Blir det dugg på innsiden av vinduene?', 'Dugg på vinduene',
+     'Kan bety at fuktig luft ikke kommer seg ut slik den skal.',
+     'M12 3c3.6 4.6 6 7.7 6 11a6 6 0 0 1-12 0c0-3.3 2.4-6.4 6-11z'),
+    ('Blir lukt hengende igjen etter matlaging eller dusjing?', 'Lukt som blir hengende',
+     'Kan bety at avtrekket ikke gjør jobben.',
+     'M8 3.5c-1.3 1.6 1.3 2.6 0 4.2M12 3.5c-1.3 1.6 1.3 2.6 0 4.2M16 3.5c-1.3 1.6 1.3 2.6 0 4.2M4 11h16M6 11v5a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4v-5'),
+    ('Bråker anlegget mer enn før?', 'Mer støy enn før',
+     'Nye lyder eller mer støy enn vanlig er et tegn på at noe bør ses på.',
+     'M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4'),
+    ('Er du usikker på når filteret sist ble byttet?', 'Usikker på filteret',
+     'Filtrene tettes over tid, og da må anlegget jobbe hardere. Med en filteravtale minner jeg deg på det.',
+     'M4 4h16v16H4zM4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16'),
 ]
 
 
 def luftsjekk():
-    rader = ''.join(f'<li><span>{q}</span><span class="ls-valg"><button type="button" data-svar="ja" aria-pressed="false">Ja</button><button type="button" data-svar="nei" aria-pressed="false">Nei</button></span></li>' for q in LUFT_SPORSMAL)
+    """Mobil først: ett spørsmål om gangen, store knapper, fremdrift og et resultat med måler (side.js).
+    Uten JavaScript står alle spørsmålene i en liste."""
+    n = len(LUFT_SPORSMAL)
+    rader = ''.join(
+        f'<li class="ls-sp" data-navn="{navn}" data-hva="{hva}">'
+        f'<span class="ls-ikon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="{ikon}"/></svg></span>'
+        f'<p class="ls-q"><span class="skjult">Spørsmål {i} av {n}: </span>{q}</p>'
+        f'<span class="ls-valg"><button type="button" data-svar="ja" aria-pressed="false">Ja</button>'
+        f'<button type="button" data-svar="nei" aria-pressed="false">Nei</button></span></li>'
+        for i, (q, navn, hva, ikon) in enumerate(LUFT_SPORSMAL, 1))
+    strek = '<i></i>' * n
     return f"""<div class="luftsjekk" id="luftsjekk">
-          <p class="ls-tittel">Luftsjekken</p>
-          <p class="ls-ingress">Fem raske spørsmål om ventilasjonen der du bor eller jobber.</p>
-          <ol class="ls-liste">{rader}</ol>
-          <div class="ls-resultat" hidden aria-live="polite">
+          <div class="ls-hode">
+            <p class="ls-tittel">Luftsjekken</p>
+            <button type="button" class="ls-tilbake" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Forrige</button>
+          </div>
+          <p class="ls-ingress">Fem raske spørsmål om ventilasjonen der du bor eller jobber. Trykk ja eller nei.</p>
+          <div class="ls-fremdrift" aria-hidden="true">{strek}</div>
+          <ol class="ls-liste" aria-live="polite">{rader}</ol>
+          <div class="ls-resultat" hidden tabindex="-1">
+            <div class="ls-maler" aria-hidden="true"><span class="ls-skala"><i></i><i></i><i></i></span><span class="ls-merke"></span></div>
+            <p class="ls-soner" aria-hidden="true"><span>Bra</span><span>Bør sjekkes</span><span>Bør ses på</span></p>
             <p class="ls-dom"></p>
             <p class="ls-tekst"></p>
-            <a href="#kontakt" class="knapp knapp-mork ls-befaring">Bestill gratis befaring {PIL}</a>
+            <ul class="ls-funn"></ul>
+            <div class="ls-knapper">
+              <a href="#kontakt" class="knapp knapp-mork ls-befaring">Bestill gratis befaring {PIL}</a>
+              <a href="{TEL}" class="knapp ls-ring">{RING}Ring 941 68 653</a>
+            </div>
+            <button type="button" class="ls-igjen">Ta sjekken på nytt</button>
           </div>
         </div>"""
 

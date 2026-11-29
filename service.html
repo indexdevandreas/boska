@@ -64,19 +64,35 @@
       <button type="button" class="meny-knapp" aria-expanded="false" aria-controls="mobilmeny" aria-label="Åpne meny"><span></span><span></span></button>
     </div>
     <nav class="mobilmeny" id="mobilmeny" aria-label="Meny">
-      <a href="/ventilasjonsanlegg">Levering og montering</a>
-      <a href="/oppgradering">Oppgradering og utskifting</a>
-      <a href="/service" aria-current="page">Service og feilsøking</a>
-      <a href="/kanalrens">Kanalrens</a>
-      <a href="/befaring">Gratis befaring</a>
-      <a href="/privat">Private boliger</a>
-      <a href="/borettslag">Borettslag og sameier</a>
-      <a href="/naering">Næring, offentlig og industri</a>
-      <a href="/prosjekter">Prosjekter</a>
-      <a href="/artikler">Artikler</a>
-      <a href="/om-oss">Om meg</a>
-      <a href="/kontakt">Kontakt</a>
-      <a href="tel:+4794168653" class="mobilmeny-tlf">Ring 941&nbsp;68&nbsp;653</a>
+      <div class="mm-innhold">
+        <details class="mm-gruppe">
+          <summary>Tjenester <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="mm-under">
+          <a href="/ventilasjonsanlegg">Levering og montering</a>
+          <a href="/oppgradering">Oppgradering og utskifting</a>
+          <a href="/service" aria-current="page">Service og feilsøking</a>
+          <a href="/kanalrens">Kanalrens</a>
+          <a href="/befaring">Gratis befaring</a>
+          </div>
+        </details>
+        <details class="mm-gruppe">
+          <summary>Jeg leverer til <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="mm-under">
+          <a href="/privat">Private boliger</a>
+          <a href="/borettslag">Borettslag og sameier</a>
+          <a href="/naering">Næring, offentlig og industri</a>
+          </div>
+        </details>
+        <a href="/prosjekter" class="mm-lenke">Prosjekter</a>
+        <a href="/artikler" class="mm-lenke">Artikler</a>
+        <a href="/om-oss" class="mm-lenke">Om meg</a>
+        <a href="/kontakt" class="mm-lenke">Kontakt</a>
+        <div class="mm-knapper">
+          <a href="/kontakt" class="knapp knapp-mork">Bestill gratis befaring <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="tel:+4794168653" class="knapp knapp-kant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Ring 941&nbsp;68&nbsp;653</a>
+        </div>
+        <p class="mm-info">Ørsta · leverer på hele Sunnmøre<br><a href="mailto:post@boskavent.no">post@boskavent.no</a></p>
+      </div>
     </nav>
   </header>
 
@@ -199,6 +215,14 @@
           <p class="skjema-status" role="status" aria-live="polite"></p>
           <p class="skjema-merk">Jeg bruker opplysningene bare til å svare deg. Les mer i <a href="/personvern">personvernerklæringen</a>.</p>
         </form>
+        <div class="skjema-takk" hidden tabindex="-1" role="status">
+          <img src="/bilder/tommy-ansikt.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
+          <h3 class="takk-tittel">Takk for henvendelsen!</h3>
+          <p>Jeg har fått meldingen din, og tar kontakt så snart jeg kan. Vanligvis samme dag.</p>
+          <p class="takk-haster">Haster det? Ring meg på <a href="tel:+4794168653">941&nbsp;68&nbsp;653</a>.</p>
+          <p class="takk-hilsen">Tommy Boska</p>
+          <button type="button" class="knapp knapp-kant takk-ny">Send en ny henvendelse</button>
+        </div>
       </div>
     </section>
   </main>
