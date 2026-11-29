@@ -619,7 +619,7 @@ def forside():
     <section class="tjenester" id="tjenester" aria-labelledby="tjenester-tittel">
       <div class="ramme">
         <div class="seksjon-topp">
-          <h2 id="tjenester-tittel">Det jeg gjør</h2>
+          <h2 id="tjenester-tittel">Det jeg kan hjelpe med</h2>
           <p>Fra nytt anlegg til service på det du har.</p>
         </div>
         <div class="tj-rutenett">{''.join(kort)}
