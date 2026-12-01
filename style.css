@@ -2517,18 +2517,11 @@ a.hc-item-val:hover { color: var(--c-primary); }
 }
 .legal-body p a { color: var(--c-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 
-/* === Tommys ønsker (des. 2026): vifta som bakgrunn i toppen sammen med logoen, logofargene, større logo === */
+/* === Tommys ønsker (des. 2026): logofargene, større logo, prosjektbilde i toppen (enkel topp: versjon 1 skal ikke konkurrere med versjon 2) === */
 .nav-header .container { height: 76px; }
 .nav-logo-img { height: 42px; }
-.hero { background: #000; padding-top: 76px; }
-.hero-bg { overflow: hidden; }
-.hero-vifte { position: absolute; top: calc(50% + 44px); right: -4vw; width: min(54vw, calc(100svh - 230px), 860px); aspect-ratio: 1; transform: translateY(-50%); }
-.hero-vifte img { width: 100%; height: 100%; transform: none; object-fit: contain; animation: vifteSnurr 70s linear infinite; }
-@keyframes vifteSnurr { to { transform: rotate(360deg); } }
-.hero::before { background: linear-gradient(to right, #000 0%, rgba(0,0,0,.9) 30%, rgba(0,0,0,.35) 58%, rgba(0,0,0,0) 80%); }
-.hero-logo { display: block; width: clamp(230px, 24vw, 360px); height: auto; margin: 0 0 2.25rem; }
-.hero-title { font-size: clamp(3.4rem, 7.2vw, 8.4rem); }
-.hero-title em { color: #f0561d; }
+.hero { padding-top: 76px; }
+.hero-bg img { transform: none; object-position: center 40%; }
 .footer-logo-img { width: 210px; }
 .floating-call { opacity: 0; pointer-events: none; transform: translateY(12px); transition: opacity .25s, transform .25s, box-shadow .2s; }
 .floating-call.vis { opacity: 1; pointer-events: auto; transform: none; }
@@ -2539,10 +2532,11 @@ a.hc-item-val:hover { color: var(--c-primary); }
   .nav-header .container { height: 68px; }
   .nav-logo-img { height: 38px; }
   .hero { padding-top: 68px; }
-  .hero-vifte { top: 72px; right: -30vw; width: 112vw; transform: none; }
-  .hero::before { background: linear-gradient(to bottom, rgba(0,0,0,.15) 0%, rgba(0,0,0,.5) 38%, rgba(0,0,0,.92) 62%, #000 80%); }
-  .hero-logo { width: min(68vw, 280px); margin-bottom: 1.5rem; }
-  .hero-title { font-size: clamp(3rem, 13.5vw, 4.75rem); }
+  .hero-bg img { object-position: 30% center; }
   .team-img-wrap { max-width: none; }
 }
-@media (prefers-reduced-motion: reduce) { .hero-vifte img { animation: none; } }
+/* Chatboblen lå oppå telefonknappen i toppen på mobil: vises når toppen er rullet forbi */
+@media (max-width: 768px) {
+  #br-bubble { transition: opacity .25s, transform .25s; }
+  body:not(.forbi-toppen) #br-bubble:not(.br-open) { opacity: 0; pointer-events: none; transform: translateY(12px); }
+}

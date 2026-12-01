@@ -225,7 +225,7 @@ handleForm('homepage-contact-form', '.hc-success');
 (() => {
   const k = document.querySelector('.floating-call');
   if (!k) return;
-  const sjekk = () => k.classList.toggle('vis', window.scrollY > window.innerHeight * 0.75);
+  const sjekk = () => { const forbi = window.scrollY > window.innerHeight * 0.75; k.classList.toggle('vis', forbi); document.body.classList.toggle('forbi-toppen', forbi); };
   window.addEventListener('scroll', sjekk, { passive: true });
   sjekk();
 })();
