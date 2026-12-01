@@ -14,8 +14,8 @@
   <meta property="og:title" content="Boska Ventilasjon | Din lokale ventilasjonspartner på Sunnmøre">
   <meta property="og:description" content="Ventilasjon for boliger, offentlige bygg, næringsbygg og industri. Vi holder til i Ørsta og leverer på hele Sunnmøre. Gratis befaring.">
   <meta property="og:image" content="https://boskaror.no/bilder/ventilasjon-web.jpg">
-  <meta property="og:image:width" content="1920">
-  <meta property="og:image:height" content="1440">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="600">
   <meta property="og:url" content="https://boskaror.no/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="nb_NO">
@@ -41,7 +41,7 @@
         "logo": "https://boskaror.no/bilder/logo.png",
         "image": [
           "https://boskaror.no/bilder/ventilasjon-web.jpg",
-          "https://boskaror.no/bilder/storr-hero.jpg"
+          "https://boskaror.no/bilder/tommy.webp"
         ],
         "identifier": {
           "@type": "PropertyValue",
@@ -130,17 +130,12 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-bg" aria-hidden="true">
-        <picture>
-        <source srcset="/bilder/storr-hero.avif" type="image/avif">
-        <img
-          src="/bilder/storr-hero.webp"
-          alt=""
-          width="1400" height="933"
-          loading="eager"
-          fetchpriority="high"
-          decoding="sync"
-        >
-        </picture>
+        <div class="hero-vifte">
+          <picture>
+            <source type="image/avif" srcset="/bilder/vifte-720.avif 720w, /bilder/vifte-1080.avif 1080w" sizes="(max-width: 768px) 120vw, 60vw">
+            <img src="/bilder/vifte-1080.webp" srcset="/bilder/vifte-720.webp 720w, /bilder/vifte-1080.webp 1080w" sizes="(max-width: 768px) 120vw, 60vw" alt="" width="1080" height="1080" fetchpriority="high" decoding="async">
+          </picture>
+        </div>
       </div>
       <div class="hero-meta-bar">
         <div class="container">
@@ -150,6 +145,7 @@
       </div>
       <div class="hero-content">
         <div class="hero-left">
+          <img src="/bilder/logo-ord.webp" alt="Boska Ventilasjon" class="hero-logo" width="551" height="120" decoding="async">
           <h1 class="hero-title">
             Ventilasjon<br>for hele<br><em>Sunnmøre.</em>
           </h1>
@@ -162,7 +158,7 @@
         <div class="container">
           <span class="hero-cta-label">Gratis og uforpliktende befaring</span>
           <div class="hero-cta-actions reveal" style="--delay:.2s">
-            <a href="#kontakt" class="btn-primary">Be om befaring →</a>
+            <a href="#kontakt" class="btn-primary">Bestill gratis befaring →</a>
             <a href="tel:+4794168653" class="btn-ghost">+47 941 68 653</a>
           </div>
         </div>
@@ -182,7 +178,7 @@
           </div>
           <div class="img-shadow-wrap reveal from-right" style="--delay:.12s">
             <div class="split-stats-img">
-              <img src="/bilder/firmabil.webp" alt="Boska firmabil i Ørsta" loading="lazy" width="750" height="742" decoding="async">
+              <img src="/bilder/prosjekt-09.webp" alt="Ventilasjonsanlegg montert av Boska Ventilasjon" loading="lazy" width="880" height="587" decoding="async">
             </div>
           </div>
         </div>
@@ -321,12 +317,10 @@
         <div class="team-inner">
           <div class="img-shadow-wrap reveal from-left">
             <div class="team-img-wrap">
-              <img
-                src="/bilder/bil2.avif"
-                alt="Tommy Boska ved firmabilen i Ørsta"
-                loading="lazy" width="1000" height="667"
-                decoding="async"
-              >
+              <picture>
+                <source srcset="/bilder/tommy.avif" type="image/avif">
+                <img src="/bilder/tommy.webp" alt="Tommy Boska, daglig leder i Boska Ventilasjon" loading="lazy" width="560" height="700" decoding="async">
+              </picture>
             </div>
           </div>
           <div class="team-text reveal from-right" style="--delay:.15s">
@@ -398,12 +392,12 @@
         <div class="filter-banner reveal scale-up">
           <div class="filter-banner-img" aria-hidden="true">
             <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="80" height="80">
-              <rect width="80" height="80" rx="40" fill="rgba(31,95,191,.12)"/>
-              <rect x="20" y="20" width="40" height="40" rx="6" stroke="rgba(31,95,191,.6)" stroke-width="1.5" fill="none"/>
-              <line x1="28" y1="30" x2="52" y2="30" stroke="rgba(31,95,191,.6)" stroke-width="1.5" stroke-linecap="round"/>
-              <line x1="28" y1="36" x2="52" y2="36" stroke="rgba(31,95,191,.6)" stroke-width="1.5" stroke-linecap="round"/>
-              <line x1="28" y1="42" x2="46" y2="42" stroke="rgba(31,95,191,.6)" stroke-width="1.5" stroke-linecap="round"/>
-              <line x1="28" y1="48" x2="40" y2="48" stroke="rgba(31,95,191,.6)" stroke-width="1.5" stroke-linecap="round"/>
+              <rect width="80" height="80" rx="40" fill="rgba(207,65,13,.12)"/>
+              <rect x="20" y="20" width="40" height="40" rx="6" stroke="rgba(207,65,13,.6)" stroke-width="1.5" fill="none"/>
+              <line x1="28" y1="30" x2="52" y2="30" stroke="rgba(207,65,13,.6)" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="28" y1="36" x2="52" y2="36" stroke="rgba(207,65,13,.6)" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="28" y1="42" x2="46" y2="42" stroke="rgba(207,65,13,.6)" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="28" y1="48" x2="40" y2="48" stroke="rgba(207,65,13,.6)" stroke-width="1.5" stroke-linecap="round"/>
               <circle cx="56" cy="56" r="10" fill="var(--c-primary)"/>
               <polyline points="51,56 55,60 61,52" stroke="#fff" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>

@@ -17,7 +17,7 @@
   height: 56px;
   padding: 0;
   border-radius: 50%;
-  background: var(--c-primary, #1f5fbf);
+  background: var(--c-primary, #cf410d);
   color: #fff;
   border: none;
   cursor: pointer;
@@ -28,7 +28,7 @@
   transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
 }
 #br-bubble:hover {
-  background: var(--c-primary-deep, #0e3d80);
+  background: var(--c-primary-deep, #a5330a);
   transform: translateY(-2px);
   box-shadow: 0 6px 28px rgba(31, 95, 191, .45);
 }
@@ -36,7 +36,7 @@
 #br-close:focus-visible,
 #br-send:focus-visible,
 .br-btn:focus-visible {
-  outline: 2px solid var(--c-primary, #1f5fbf);
+  outline: 2px solid var(--c-primary, #cf410d);
   outline-offset: 2px;
 }
 #br-bubble .br-icon-chat,
@@ -126,7 +126,7 @@
   align-items: center;
   gap: 12px;
   padding: 14px 16px;
-  background: var(--c-primary, #1f5fbf);
+  background: var(--c-primary, #cf410d);
   color: #fff;
   flex-shrink: 0;
 }
@@ -238,18 +238,18 @@
   overflow-wrap: anywhere;
 }
 .br-bubble-msg a {
-  color: var(--c-primary, #1f5fbf);
+  color: var(--c-primary, #cf410d);
   font-weight: 600;
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 2px;
 }
-.br-bubble-msg a:hover { color: var(--c-primary-deep, #0e3d80); }
+.br-bubble-msg a:hover { color: var(--c-primary-deep, #a5330a); }
 
 /* Brukarmeldingar: høgrestilte, lys tone av primærfargen */
 .br-msg.br-user { align-items: flex-end; }
 .br-msg.br-user .br-bubble-msg {
-  background: var(--c-primary-soft, #e8f0fc);
+  background: var(--c-primary-soft, #fdeee7);
   border-color: rgba(31, 95, 191, .22);
   border-bottom-left-radius: 12px;
   border-bottom-right-radius: 4px;
@@ -300,9 +300,9 @@
   transition: background .15s ease, border-color .15s ease, color .15s ease;
 }
 .br-btn:hover {
-  background: var(--c-primary-soft, #e8f0fc);
-  border-color: var(--c-primary, #1f5fbf);
-  color: var(--c-primary-deep, #0e3d80);
+  background: var(--c-primary-soft, #fdeee7);
+  border-color: var(--c-primary, #cf410d);
+  color: var(--c-primary-deep, #a5330a);
 }
 .br-btn:active { transform: scale(.98); }
 
@@ -333,7 +333,7 @@
 #br-input::placeholder { color: var(--c-muted, #5d6b80); }
 #br-input:focus {
   background: var(--c-surface, #fff);
-  border-color: var(--c-primary, #1f5fbf);
+  border-color: var(--c-primary, #cf410d);
   box-shadow: 0 0 0 3px rgba(31, 95, 191, .18);
 }
 #br-input:disabled { opacity: .55; }
@@ -343,7 +343,7 @@
   padding: 0;
   border-radius: var(--radius-sm, 10px);
   border: none;
-  background: var(--c-primary, #1f5fbf);
+  background: var(--c-primary, #cf410d);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -351,7 +351,7 @@
   flex-shrink: 0;
   transition: background .15s ease, transform .12s ease, opacity .15s ease;
 }
-#br-send:hover { background: var(--c-primary-deep, #0e3d80); }
+#br-send:hover { background: var(--c-primary-deep, #a5330a); }
 #br-send:active { transform: scale(.96); }
 #br-send:disabled { opacity: .55; cursor: default; transform: none; }
 #br-send svg {
@@ -379,7 +379,7 @@
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-#br-footnote a:hover { color: var(--c-primary, #1f5fbf); }
+#br-footnote a:hover { color: var(--c-primary, #cf410d); }
 
 /* ── Redusert bevegelse ────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {

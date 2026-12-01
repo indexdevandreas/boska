@@ -5,7 +5,7 @@ const io = new IntersectionObserver((entries) => {
   entries.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   });
-}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+}, { threshold: 0, rootMargin: '0px 0px -8% 0px' }); /* 0: høye seksjoner ble aldri synlige med 0.12 */
 
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
@@ -219,4 +219,13 @@ handleForm('homepage-contact-form', '.hc-success');
   }, { passive: true });
 
   show(0);
+})();
+
+// === RING NÅ-KNAPPEN: først når toppen er rullet forbi (lå oppå knappene i toppen på mobil) ===
+(() => {
+  const k = document.querySelector('.floating-call');
+  if (!k) return;
+  const sjekk = () => k.classList.toggle('vis', window.scrollY > window.innerHeight * 0.75);
+  window.addEventListener('scroll', sjekk, { passive: true });
+  sjekk();
 })();
