@@ -472,12 +472,35 @@ section[id] { scroll-margin-top: 24px; }
 #br-badge, .br-status-dot { display: none !important; }
 
 /* ---------- Inntoning når man ruller (bare når skriptet kjører) ---------- */
-.js [data-inn] { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--mykt), transform .9s var(--mykt); transition-delay: var(--d, 0s); }
-.js [data-inn].inne { opacity: 1; transform: none; }
+/* Fire typer, bare transform og opacity (raskt også på mobil). side.js fjerner data-inn når det er ferdig,
+   så hover-effektene virker som før. */
+.js [data-inn] { transition: opacity .6s var(--mykt), transform .75s var(--mykt); transition-delay: var(--d, 0s); }
+.js [data-inn]:not(.inne) { opacity: 0; }
+.js [data-inn="tekst"]:not(.inne) { transform: translateY(26px); }
+.js [data-inn="kort"]:not(.inne) { transform: translateY(40px) scale(.965); }
+.js [data-inn="rad"] { transition-duration: .45s, .55s; }
+.js [data-inn="rad"]:not(.inne) { transform: translateX(-18px); }
+.js [data-inn="bilde"] { transition-duration: .7s, .9s; }
+.js [data-inn="bilde"]:not(.inne) { transform: translateY(30px); }
+/* Bildet zoomer rolig på plass inni rammen */
+.js [data-inn="bilde"] img, .js [data-inn="kort"] img { transition: transform 1.1s var(--mykt); transition-delay: var(--d, 0s); }
+.js [data-inn="bilde"]:not(.inne) img, .js [data-inn="kort"]:not(.inne) .tj-bilde img, .js [data-inn="kort"]:not(.inne) .art-bilde img { transform: scale(1.12); }
+/* Salgspoenget kommer ord for ord */
+.js .ord-for-ord .ord { display: inline-block; transition: opacity .5s var(--mykt), transform .6s var(--mykt); transition-delay: calc(var(--i) * 45ms); }
+.js .ord-for-ord:not(.inne) .ord { opacity: 0; transform: translateY(.45em); }
+@media (max-width: 760px) {
+  .js [data-inn] { transition-duration: .45s, .55s; }
+  .js [data-inn="tekst"]:not(.inne) { transform: translateY(16px); }
+  .js [data-inn="kort"]:not(.inne) { transform: translateY(24px) scale(.98); }
+  .js [data-inn="rad"]:not(.inne) { transform: translateX(-10px); }
+  .js [data-inn="bilde"]:not(.inne) { transform: translateY(18px); }
+  .js [data-inn="bilde"]:not(.inne) img { transform: scale(1.07); }
+  .js .ord-for-ord .ord { transition-delay: calc(var(--i) * 30ms); }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-  .js [data-inn] { opacity: 1; transform: none; }
+  .js [data-inn], .js [data-inn] img, .js .ord-for-ord .ord { opacity: 1 !important; transform: none !important; }
 }
 
 /* Kolonner i rutenett skal aldri presses bredere enn skjermen av lange ord eller knapper */

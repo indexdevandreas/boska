@@ -34,25 +34,54 @@
     grupper.forEach((g) => g.addEventListener('toggle', () => { if (g.open) grupper.forEach((x) => { if (x !== g) x.open = false; }); }));
   }
 
-  /* Inntoning: det som ikke er på skjermen ved lasting, toner inn når det kommer fram */
-  const inn = document.querySelectorAll(
-    '.seksjon-topp, .tj-kort, .innledning-rad > *, .inneklima-tekst, .luftsjekk, .forskjell-tekst, .forskjell .glider, .utsagn-tekst, .utsagn-ingress, .utsagn-bunn, ' +
-    '.befaring-tekst, .befaring-bilde, .om-bilde, .om-tekst, .anm, .art-kort, .sporsmal h2, .sp-liste, .kontakt-info, .skjema, ' +
-    '.punkter-rad > *, .tekstdel .ramme, .priser-rad > *, .liten-tj, .anmeldelser h2'
-  );
+  /* Inntoning når man ruller: fire typer, og salgspoenget ord for ord. Bare det som ikke er på skjermen ved lasting. */
+  const TYPER = {
+    tekst: '.seksjon-topp, .innledning-rad > *, .inneklima-tekst, .forskjell-tekst, .utsagn-ingress, .utsagn-bunn, .befaring-tekst, .om-tekst, ' +
+           '.sporsmal h2, .kontakt-info, .tekstdel .ramme, .anmeldelser h2, .punkter-rad > :first-child, .priser-rad > :first-child, .andre h2',
+    bilde: '.forskjell .glider, .befaring-bilde, .om-bilde',
+    kort: '.tj-kort, .anm, .art-kort, .liten-tj, .luftsjekk, .skjema',
+    rad: '.sp-liste details, .hake-liste li, .steg li, .prisliste > div, .kontakt-liste > div',
+  };
+  const PAUSE = { tekst: 0.08, bilde: 0.1, kort: 0.08, rad: 0.05 };
+  const utsagn = document.querySelector('.utsagn-tekst');
+  if (utsagn && 'IntersectionObserver' in window) {
+    const ord = utsagn.textContent.trim().split(/\s+/);
+    utsagn.setAttribute('aria-label', utsagn.textContent.trim());
+    utsagn.replaceChildren(...ord.flatMap((w, i) => {
+      const s = document.createElement('span');
+      s.className = 'ord'; s.textContent = w; s.style.setProperty('--i', i); s.setAttribute('aria-hidden', 'true');
+      return i < ord.length - 1 ? [s, document.createTextNode(' ')] : [s];
+    }));
+    utsagn.classList.add('ord-for-ord');
+  }
   if ('IntersectionObserver' in window) {
     const grupper = new Map();
-    inn.forEach((el) => {
+    const ferdig = (el) => {
+      el.addEventListener('transitionend', function f(ev) {
+        if (ev.target !== el || ev.propertyName !== 'transform') return;
+        el.removeEventListener('transitionend', f);
+        el.removeAttribute('data-inn'); el.classList.remove('inne'); el.style.removeProperty('--d');
+      });
+    };
+    Object.entries(TYPER).forEach(([type, sel]) => document.querySelectorAll(sel).forEach((el) => {
+      if (el.hasAttribute('data-inn') || el.closest('[data-inn]')) return;
       if (el.getBoundingClientRect().top < window.innerHeight) return; /* allerede synlig: ikke skjul (blinker) */
-      el.setAttribute('data-inn', '');
+      el.setAttribute('data-inn', type);
       const n = grupper.get(el.parentElement) || 0;
       grupper.set(el.parentElement, n + 1);
-      if (n) el.style.setProperty('--d', Math.min(n, 4) * 0.08 + 's');
-    });
+      if (n) el.style.setProperty('--d', (Math.min(n, 6) * PAUSE[type]).toFixed(2) + 's');
+    }));
+    if (utsagn && utsagn.getBoundingClientRect().top >= window.innerHeight) utsagn.setAttribute('data-ord', '');
+    else if (utsagn) utsagn.classList.add('inne');
     const io = new IntersectionObserver((rader) => {
-      rader.forEach((r) => { if (r.isIntersecting) { r.target.classList.add('inne'); io.unobserve(r.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
-    document.querySelectorAll('[data-inn]').forEach((el) => io.observe(el));
+      rader.forEach((r) => {
+        if (!r.isIntersecting) return;
+        r.target.classList.add('inne');
+        io.unobserve(r.target);
+        if (r.target.hasAttribute('data-inn')) ferdig(r.target);
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
+    document.querySelectorAll('[data-inn], [data-ord]').forEach((el) => io.observe(el));
   }
 
   /* Ring og befaring nederst på mobil når man har rullet forbi toppen, men ikke ved kontaktskjemaet */
