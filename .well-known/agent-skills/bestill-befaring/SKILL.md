@@ -22,7 +22,7 @@ Boska Ventilasjon er et ventilasjonsfirma i Ørsta (Møre og Romsdal) som levere
 
 1. Ring 941 68 653 (+47 941 68 653), mandag til fredag 07.00 til 16.00.
 2. Eller send e-post til post@boskavent.no.
-3. Eller fyll ut kontaktskjemaet på https://boskaror.no/#kontakt (navn, telefon, e-post, hva det gjelder og en kort melding).
+3. Eller fyll ut kontaktskjemaet på https://www.boskavent.no/#kontakt (navn, telefon, e-post, hva det gjelder og en kort melding).
 
 Ta med hvor oppdraget er (sted), hva det gjelder (for eksempel nytt anlegg, service eller kanalrens) og når det passer.
 

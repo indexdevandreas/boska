@@ -14,7 +14,7 @@ import os
 import re
 
 ROT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DOMENE = 'https://boskaror.no'   # bytt til https://www.boskavent.no når domenet er flyttet
+DOMENE = 'https://www.boskavent.no'
 DATO = '2026-11-28'
 TLF = '941&nbsp;68&nbsp;653'
 TLF_RA = '941 68 653'

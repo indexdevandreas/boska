@@ -4,11 +4,11 @@
 
 ## Tjenester
 
-- [Levering og montering av ventilasjonsanlegg](https://boskaror.no/ventilasjonsanlegg): Nye ventilasjonsanlegg i boliger, offentlige bygg, næringsbygg og industri. Jeg ser på bygget sammen med deg før jeg gir pris.
-- [Oppgradering og utskifting av ventilasjonsanlegg](https://boskaror.no/oppgradering): Har du et eldre anlegg som ikke gjør jobben lenger? Jeg oppgraderer det eller bytter det ut.
-- [Service, vedlikehold og feilsøking](https://boskaror.no/service): Jeg holder anlegget i god stand, og finner feilen når noe ikke virker som det skal.
-- [Kanalrens med innregulering](https://boskaror.no/kanalrens): Jeg renser kanaler og ventiler og regulerer inn anlegget. Du får før- og etterbilder og en rapport.
-- [Gratis befaring](https://boskaror.no/befaring): Tommy ser på jobben og gir et tydelig tilbud uten overraskelser
+- [Levering og montering av ventilasjonsanlegg](https://www.boskavent.no/ventilasjonsanlegg): Nye ventilasjonsanlegg i boliger, offentlige bygg, næringsbygg og industri. Jeg ser på bygget sammen med deg før jeg gir pris.
+- [Oppgradering og utskifting av ventilasjonsanlegg](https://www.boskavent.no/oppgradering): Har du et eldre anlegg som ikke gjør jobben lenger? Jeg oppgraderer det eller bytter det ut.
+- [Service, vedlikehold og feilsøking](https://www.boskavent.no/service): Jeg holder anlegget i god stand, og finner feilen når noe ikke virker som det skal.
+- [Kanalrens med innregulering](https://www.boskavent.no/kanalrens): Jeg renser kanaler og ventiler og regulerer inn anlegget. Du får før- og etterbilder og en rapport.
+- [Gratis befaring](https://www.boskavent.no/befaring): Tommy ser på jobben og gir et tydelig tilbud uten overraskelser
 
 ## Priser (inkl. mva.)
 
@@ -20,10 +20,10 @@
 
 ## Sider
 
-- [Prosjekter](https://boskaror.no/prosjekter)
-- [Om meg](https://boskaror.no/om-oss)
-- [Kontakt](https://boskaror.no/kontakt)
-- [Personvern](https://boskaror.no/personvern)
+- [Prosjekter](https://www.boskavent.no/prosjekter)
+- [Om meg](https://www.boskavent.no/om-oss)
+- [Kontakt](https://www.boskavent.no/kontakt)
+- [Personvern](https://www.boskavent.no/personvern)
 
 ## Kontakt
 
@@ -31,4 +31,4 @@
 - E-post: post@boskavent.no
 - Sted: Ørsta, Møre og Romsdal. Leverer på hele Sunnmøre.
 - Org.nr.: 934 122 615
-- [Bestill befaring (agent-skill)](https://boskaror.no/.well-known/agent-skills/bestill-befaring/SKILL.md)
+- [Bestill befaring (agent-skill)](https://www.boskavent.no/.well-known/agent-skills/bestill-befaring/SKILL.md)
