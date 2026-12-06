@@ -4,10 +4,10 @@
 
 ## Tjenester
 
-- [Nye anlegg](https://boskaror.no/#tjenester): levering og montering av ventilasjonsanlegg, oppgradering og utskifting av eksisterende anlegg
-- [Service og kanalrens](https://boskaror.no/#tjenester): service, vedlikehold, feilsøking, kanalrens med innregulering og filterbytte
-- [Filteravtale](https://boskaror.no/#priser): fast filterservice med påminnelse og filterbytte
-- [Gratis befaring](https://boskaror.no/#kontakt): gratis og uforpliktende
+- [Nye anlegg](https://www.boskavent.no/#tjenester): levering og montering av ventilasjonsanlegg, oppgradering og utskifting av eksisterende anlegg
+- [Service og kanalrens](https://www.boskavent.no/#tjenester): service, vedlikehold, feilsøking, kanalrens med innregulering og filterbytte
+- [Filteravtale](https://www.boskavent.no/#priser): fast filterservice med påminnelse og filterbytte
+- [Gratis befaring](https://www.boskavent.no/#kontakt): gratis og uforpliktende
 
 ## Priser (inkl. mva.)
 
@@ -23,6 +23,6 @@
 - E-post: post@boskavent.no
 - Sted: Ørsta, Møre og Romsdal. Leverer på hele Sunnmøre.
 - Org.nr.: 934 122 615
-- [Kontaktskjema](https://boskaror.no/#kontakt)
-- [Bestill befaring (agent-skill)](https://boskaror.no/.well-known/agent-skills/bestill-befaring/SKILL.md)
-- [Personvern](https://boskaror.no/personvern)
+- [Kontaktskjema](https://www.boskavent.no/#kontakt)
+- [Bestill befaring (agent-skill)](https://www.boskavent.no/.well-known/agent-skills/bestill-befaring/SKILL.md)
+- [Personvern](https://www.boskavent.no/personvern)

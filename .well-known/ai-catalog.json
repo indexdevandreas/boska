@@ -2,15 +2,15 @@
   "specVersion": "1.0",
   "host": {
     "displayName": "Boska Ventilasjon",
-    "documentationUrl": "https://boskaror.no/llms.txt",
-    "logoUrl": "https://boskaror.no/bilder/logo.png"
+    "documentationUrl": "https://www.boskavent.no/llms.txt",
+    "logoUrl": "https://www.boskavent.no/bilder/logo.png"
   },
   "entries": [
     {
-      "identifier": "urn:air:boskaror.no:tenester:bestill-befaring",
+      "identifier": "urn:air:boskavent.no:tenester:bestill-befaring",
       "displayName": "Bestill befaring hos Boska Ventilasjon",
       "type": "text/markdown; profile=\"urn:air:agent-skills\"",
-      "url": "https://boskaror.no/.well-known/agent-skills/bestill-befaring/SKILL.md",
+      "url": "https://www.boskavent.no/.well-known/agent-skills/bestill-befaring/SKILL.md",
       "description": "Slik bestiller du gratis befaring, nytt ventilasjonsanlegg, service, kanalrens eller filteravtale på Sunnmøre, med priser og kontaktinformasjon.",
       "tags": [
         "ventilasjon",

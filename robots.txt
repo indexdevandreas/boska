@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://boskaror.no/sitemap.xml
+Sitemap: https://www.boskavent.no/sitemap.xml
