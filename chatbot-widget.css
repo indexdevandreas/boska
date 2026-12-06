@@ -1,216 +1,446 @@
-/* ── Chatvinduet til Boska Ventilasjon ──────────────────────
-   Samme oppbygning som Index-chatten: hjemmebilde med Tommy, to valg,
-   snarveier og faner. Svart og hvitt fra logoen. Det eneste fargegrepet
-   er den kalde og varme streken fra banneret (blå til oransje), som også
-   viser hvor langt man er kommet i Luftsjekken. Ingen statusprikker.
-   Alle klasser har prefikset bv-. */
+/* ── Chat-widget for Boska Ventilasjon ──────────────────────
+   Alt har prefikset br- så ingenting kolliderer med style.css.
+   Fargane er sidas eigne variablar (med fallback til same verdiar)
+   så widgeten følgjer sida om paletten blir endra. Boble, header og
+   send-knapp går i primærblå. Radius ligg på 10–14px, litt strammare
+   enn resten av sida, ingen gradientar eller glas-effektar.
+   Stilarket blir lasta med media="print" og bytt til all ved onload;
+   widgeten ventar på det før han legg seg inn i DOM-en. */
 
-#bv-boble {
-  position: fixed; right: 24px; bottom: 24px; z-index: 9000;
-  width: 58px; height: 58px; border: 0; border-radius: 50%; cursor: pointer;
-  background: #101317; color: #fff; display: grid; place-items: center;
-  box-shadow: 0 0 0 1.5px rgba(255,255,255,.7), 0 2px 6px rgba(16,19,23,.1), 0 14px 34px rgba(16,19,23,.2);
-  transition: transform .45s cubic-bezier(.22,1,.36,1), opacity .3s;
+/* ── Boble ─────────────────────────────────────────────────── */
+#br-bubble {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9000;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--c-primary, #cf410d);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(31, 95, 191, .35);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
 }
-#bv-boble:hover { transform: scale(1.05); }
-#bv-boble svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-#bv-boble span { grid-area: 1 / 1; display: grid; place-items: center; transition: transform .3s ease, opacity .2s ease; }
-#bv-boble .bv-ikon-lukk { opacity: 0; transform: rotate(-90deg) scale(.7); }
-#bv-boble.apen .bv-ikon-prat { opacity: 0; transform: rotate(90deg) scale(.7); }
-#bv-boble.apen .bv-ikon-lukk { opacity: 1; transform: none; }
-#bv-boble .bv-ikon-lukk svg { width: 22px; height: 22px; stroke-width: 2.4; }
-
-#bv-vindu {
-  position: fixed; right: 24px; bottom: 94px; z-index: 8999;
-  width: 390px; height: min(660px, calc(100svh - 120px));
-  display: grid; grid-template-rows: minmax(0, 1fr) auto;
-  background: #fff; color: #101317; border-radius: 22px; overflow: hidden;
-  font-family: 'Barlow', system-ui, sans-serif; font-size: 16px; line-height: 1.5;
-  box-shadow: 0 0 0 1px rgba(16,19,23,.06), 0 2px 6px rgba(16,19,23,.05), 0 30px 70px rgba(16,19,23,.24);
-  opacity: 0; transform: translateY(14px) scale(.98); transform-origin: bottom right; pointer-events: none;
-  transition: opacity .22s ease, transform .3s cubic-bezier(.22,1,.36,1);
+#br-bubble:hover {
+  background: var(--c-primary-deep, #a5330a);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(31, 95, 191, .45);
 }
-#bv-vindu.apen { opacity: 1; transform: none; pointer-events: all; }
-#bv-vindu svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-#bv-vindu button { font-family: inherit; }
-.bv-visning { display: none; min-height: 0; }
-#bv-vindu[data-visning="hjem"] .bv-hjem,
-#bv-vindu[data-visning="ki"] .bv-ki,
-#bv-vindu[data-visning="melding"] .bv-melding,
-#bv-vindu[data-visning="luft"] .bv-luft { display: flex; flex-direction: column; animation: bvInn .26s ease; }
-@keyframes bvInn { from { opacity: 0; transform: translateY(6px); } }
-
-.bv-ansikt { display: inline-block; flex: none; width: 34px; height: 34px; border-radius: 50%; overflow: hidden; background: #ddd; }
-.bv-ansikt img { width: 100%; height: 100%; object-fit: cover; }
-.bv-ansikt-stor { width: 54px; height: 54px; box-shadow: 0 0 0 2px #101317, 0 0 0 3.5px rgba(255,255,255,.35); }
-.bv-ansikt-liten { width: 24px; height: 24px; }
-.bv-ansikt-hode { width: 34px; height: 34px; }
-
-.bv-lukk, .bv-tilbake { width: 38px; height: 38px; flex: none; border: 0; border-radius: 10px; background: transparent; color: inherit; cursor: pointer; display: grid; place-items: center; transition: background .15s; }
-.bv-lukk svg, .bv-tilbake svg { width: 19px; height: 19px; }
-.bv-lukk:hover, .bv-tilbake:hover { background: rgba(16,19,23,.06); }
-
-/* Hjem */
-.bv-hjem { overflow-y: auto; background: #f4f5f6; }
-.bv-topp { position: relative; padding: 16px 16px 74px 22px; background: #101317; color: #fff; flex: none; }
-.bv-topp-rad { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
-.bv-merke { font-weight: 600; font-size: 16px; letter-spacing: -.01em; }
-.bv-topp .bv-lukk { color: #fff; }
-.bv-topp .bv-lukk:hover { background: rgba(255,255,255,.1); }
-.bv-hei { margin: 16px 0 4px; font-size: 28px; line-height: 1.1; font-weight: 600; letter-spacing: -.02em; }
-.bv-svartid { margin: 0; color: #b6bcc4; font-size: 15px; }
-.bv-luftstrek { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, #2f8cff, #8a5cff 50%, #ff6a1f); }
-.bv-kort-liste { position: relative; display: grid; gap: 10px; padding: 0 14px 16px; margin-top: -52px; }
-.bv-kort {
-  display: flex; align-items: center; gap: 14px; width: 100%; padding: 15px 15px 15px 18px; border: 0; border-radius: 16px;
-  background: #fff; color: inherit; text-align: left; cursor: pointer;
-  box-shadow: 0 0 0 1px rgba(16,19,23,.06), 0 4px 14px rgba(16,19,23,.06); transition: box-shadow .2s, transform .2s;
+#br-bubble:focus-visible,
+#br-close:focus-visible,
+#br-send:focus-visible,
+.br-btn:focus-visible {
+  outline: 2px solid var(--c-primary, #cf410d);
+  outline-offset: 2px;
 }
-.bv-kort:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(16,19,23,.1), 0 10px 24px rgba(16,19,23,.1); }
-.bv-kort-tekst { display: grid; gap: 2px; flex: 1; min-width: 0; }
-.bv-kort-tekst strong { font-size: 17px; font-weight: 600; }
-.bv-kort-tekst span { font-size: 14.5px; color: #646b74; line-height: 1.35; }
-.bv-kort-pil { width: 34px; height: 34px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #f1f2f4; transition: background .2s, color .2s; }
-.bv-kort-pil svg { width: 16px; height: 16px; transition: transform .3s cubic-bezier(.22,1,.36,1); }
-.bv-kort-hoved .bv-kort-pil, .bv-kort:hover .bv-kort-pil { background: #101317; color: #fff; }
-.bv-kort:hover .bv-kort-pil svg { transform: translateX(2px); }
-.bv-kort-ikon { width: 38px; height: 38px; flex: none; border-radius: 12px; display: grid; place-items: center; background: #f1f2f4; }
-.bv-kort-ikon svg { width: 21px; height: 21px; }
-.bv-kort-luft { position: relative; overflow: hidden; }
-.bv-kort-luft::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, #2f8cff, #8a5cff 50%, #ff6a1f); transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.22,1,.36,1); }
-.bv-kort-luft:hover::after { transform: scaleX(1); }
-.bv-snarveier { background: #fff; border-radius: 16px; box-shadow: 0 0 0 1px rgba(16,19,23,.06); overflow: hidden; }
-.bv-snarveier a { display: flex; align-items: center; gap: 12px; padding: 13px 16px 13px 18px; color: inherit; text-decoration: none; font-size: 16px; }
-.bv-snarveier a + a { border-top: 1px solid rgba(16,19,23,.07); }
-.bv-snarveier a span { flex: 1; }
-.bv-snarveier svg { width: 18px; height: 18px; color: #646b74; }
-.bv-snarveier a svg:last-child { width: 15px; height: 15px; transition: transform .2s; }
-.bv-snarveier a:hover svg:last-child { transform: translateX(3px); color: #101317; }
+#br-bubble .br-icon-chat,
+#br-bubble .br-icon-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .25s ease, opacity .2s ease;
+}
+#br-bubble .br-icon-chat svg {
+  width: 32px;
+  height: 32px;
+  display: block;
+}
+#br-bubble .br-icon-close {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  opacity: 0;
+  transform: rotate(-90deg) scale(.7);
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+#br-bubble.br-open .br-icon-chat {
+  opacity: 0;
+  transform: rotate(90deg) scale(.7);
+}
+#br-bubble.br-open .br-icon-close {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
 
-/* Topp i de andre visningene */
-.bv-hode { display: flex; align-items: center; gap: 10px; padding: 12px 10px 12px 8px; border-bottom: 1px solid rgba(16,19,23,.08); flex: none; }
-.bv-hode .bv-lukk { margin-left: auto; }
-.bv-hode-merke { width: 34px; height: 34px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #101317; color: #fff; }
-.bv-hode-merke svg { width: 18px; height: 18px; }
-.bv-hode-tekst { display: grid; min-width: 0; }
-.bv-hode-tekst strong { font-size: 16.5px; font-weight: 600; }
-.bv-hode-tekst span { font-size: 13.5px; color: #646b74; line-height: 1.3; }
+/* Ulesen-prikk: same grøne som statusprikken i headeren */
+#br-badge {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 13px;
+  height: 13px;
+  background: #2fbf71;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  transition: opacity .2s ease;
+}
+#br-badge.br-hidden { opacity: 0; pointer-events: none; }
 
-/* KI */
-.bv-ki { background: #fff; }
-#bv-meldinger { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 18px 10px; display: flex; flex-direction: column; gap: 12px; scrollbar-width: thin; }
-.bv-msg { display: flex; flex-direction: column; animation: bvInn .24s ease; }
-.bv-tekst { max-width: 90%; font-size: 16px; line-height: 1.55; text-wrap: pretty; }
-.bv-tekst a { color: inherit; text-decoration: underline; text-decoration-color: #c2410c; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
-.bv-msg.bv-bruker { align-items: flex-end; }
-.bv-msg.bv-bruker .bv-tekst { padding: 9px 14px; border-radius: 16px 4px 16px 16px; background: #f1f2f4; }
-.bv-skriver { display: inline-flex; gap: 5px; min-height: 22px; align-items: center; }
-.bv-prikk { width: 6px; height: 6px; border-radius: 50%; background: #8b929b; animation: bvPrikk 1.1s infinite ease-in-out; }
-.bv-prikk:nth-child(2) { animation-delay: .15s; } .bv-prikk:nth-child(3) { animation-delay: .3s; }
-@keyframes bvPrikk { 0%, 60%, 100% { opacity: .3; transform: none; } 30% { opacity: 1; transform: translateY(-2px); } }
-#bv-forslag { display: grid; padding: 0 14px 10px; }
-#bv-forslag:empty { display: none; }
-.bv-forslag-knapp { display: flex; justify-content: space-between; align-items: center; padding: 11px 4px; border: 0; border-top: 1px solid rgba(16,19,23,.08); background: none; color: inherit; font-size: 15.5px; text-align: left; cursor: pointer; transition: padding .3s cubic-bezier(.22,1,.36,1); }
-.bv-forslag-knapp::after { content: '→'; color: #646b74; }
-.bv-forslag-knapp:hover { padding-left: 10px; }
-.bv-menneske { display: flex; align-items: center; gap: 10px; margin: 0 14px 8px; padding: 9px 12px; border: 0; border-radius: 12px; background: #f4f5f6; color: #3b4149; font-size: 14.5px; text-align: left; cursor: pointer; }
-.bv-menneske:hover { background: #eceef1; color: #101317; }
-#bv-skriv { display: flex; align-items: center; gap: 8px; margin: 0 14px; padding: 6px 6px 6px 16px; border: 1px solid rgba(16,19,23,.15); border-radius: 999px; transition: border-color .15s, box-shadow .15s; }
-#bv-skriv:focus-within { border-color: #101317; box-shadow: 0 0 0 3px rgba(16,19,23,.08); }
-#bv-input { flex: 1; min-width: 0; padding: 8px 0; border: 0; background: transparent; color: inherit; font: inherit; font-size: 16px; outline: none; }
-#bv-input::placeholder { color: #8b929b; }
-#bv-send { width: 38px; height: 38px; flex: none; border: 0; border-radius: 50%; background: #101317; color: #fff; cursor: pointer; display: grid; place-items: center; transition: background .15s, transform .12s; }
-#bv-send svg { width: 17px; height: 17px; stroke-width: 2.2; }
-#bv-send:hover { background: #c2410c; }
-#bv-send:active { transform: scale(.95); }
-#bv-send:disabled { opacity: .4; cursor: default; }
-.bv-fot { margin: 8px 14px 10px; font-size: 12.5px; color: #8b929b; text-align: center; }
-.bv-fot a { color: inherit; }
+/* ── Vindauge ──────────────────────────────────────────────── */
+#br-window {
+  position: fixed;
+  bottom: 92px;
+  right: 24px;
+  z-index: 8999;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  max-height: min(600px, calc(100vh - 116px));
+  background: var(--c-surface, #fff);
+  color: var(--c-ink, #0b1220);
+  border: 1px solid var(--c-line, #e7ebf2);
+  border-radius: var(--radius-md, 14px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: var(--font, "Plus Jakarta Sans", system-ui, -apple-system, sans-serif);
+  box-shadow: 0 16px 48px rgba(11, 18, 32, .14);
 
-/* Melding */
-.bv-melding { background: #fff; overflow-y: auto; }
-.bv-skjema { display: grid; gap: 12px; padding: 18px 18px 6px; }
-.bv-skjema[hidden] { display: none; }
-.bv-skjema label { display: grid; gap: 5px; font-size: 14.5px; font-weight: 600; color: #3b4149; }
-.bv-skjema label em { font-style: normal; font-weight: 400; color: #8b929b; }
-.bv-skjema input:not([type="checkbox"]), .bv-skjema textarea { width: 100%; box-sizing: border-box; padding: 11px 13px; border: 1px solid rgba(16,19,23,.15); border-radius: 12px; background: #fff; color: #101317; font: inherit; font-size: 16px; font-weight: 400; outline: none; resize: vertical; transition: border-color .15s, box-shadow .15s; }
-.bv-skjema input:focus, .bv-skjema textarea:focus { border-color: #101317; box-shadow: 0 0 0 3px rgba(16,19,23,.08); }
-.bv-gjerde { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
-.bv-feil { margin: 0; padding: 10px 12px; border-radius: 10px; background: #fff1f0; color: #8a1c12; font-size: 14.5px; }
-.bv-feil a { color: inherit; }
-.bv-send-melding { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 14px; border: 0; border-radius: 999px; background: #101317 linear-gradient(#c2410c, #c2410c) no-repeat left / 0 100%; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; transition: background-size .45s cubic-bezier(.22,1,.36,1); }
-.bv-send-melding svg { width: 16px; height: 16px; }
-.bv-send-melding:hover { background-size: 100% 100%; }
-.bv-send-melding.sender { opacity: .6; cursor: progress; }
-.bv-takk { padding: 34px 22px; text-align: center; display: grid; justify-items: center; gap: 8px; }
-.bv-takk[hidden] { display: none; }
-.bv-takk h3 { margin: 12px 0 0; font-size: 22px; font-weight: 600; }
-.bv-takk p { margin: 0 0 14px; color: #646b74; }
-.bv-kort-enkel { box-shadow: 0 0 0 1px rgba(16,19,23,.08); }
+  /* gøymd tilstand */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity .2s ease, transform .24s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .24s;
+  transform-origin: bottom right;
+}
+#br-window.br-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition: opacity .2s ease, transform .24s cubic-bezier(.22, 1, .36, 1), visibility 0s;
+}
 
-/* Luftsjekken */
-.bv-luft { background: #fff; overflow-y: auto; }
-.bv-luft-fremdrift { height: 4px; background: #eceef1; flex: none; }
-.bv-luft-fremdrift span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #2f8cff, #8a5cff 50%, #ff6a1f); background-size: 390px 100%; transition: width .5s cubic-bezier(.22,1,.36,1); }
-.bv-luft-innhold { padding: 28px 22px; display: grid; gap: 10px; animation: bvInn .26s ease; }
-.bv-luft-teller { margin: 0; font-size: 14px; color: #646b74; }
-.bv-luft-sporsmal { margin: 0; font-size: 25px; line-height: 1.15; font-weight: 600; letter-spacing: -.015em; }
-.bv-luft-tekst { margin: 4px 0 0; color: #3b4149; }
-.bv-luft-valg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
-.bv-luft-valg button { padding: 16px; border: 0; border-radius: 14px; background: #f4f5f6; color: #101317; font-size: 18px; font-weight: 600; cursor: pointer; transition: background .2s, color .2s, transform .15s; }
-.bv-luft-valg button:hover { background: #101317; color: #fff; }
-.bv-luft-valg button:active { transform: scale(.97); }
-.bv-luft-handling { display: grid; gap: 12px; margin-top: 16px; justify-items: center; }
-.bv-luft-handling a, .bv-lenkeknapp { color: #101317; font-size: 15px; font-weight: 600; text-decoration: underline; text-decoration-color: #c2410c; text-decoration-thickness: 1.5px; text-underline-offset: 3px; background: none; border: 0; cursor: pointer; }
+/* ── Header (primærblå, kvit logo) ─────────────────────────── */
+#br-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--c-primary, #cf410d);
+  color: #fff;
+  flex-shrink: 0;
+}
+.br-mark {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.br-mark svg {
+  width: 34px;
+  height: 34px;
+  display: block;
+}
+.br-header-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.br-header-name {
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.br-header-status {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, .85);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.br-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2fbf71;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .25);
+  flex-shrink: 0;
+}
+#br-close {
+  margin-left: auto;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: var(--radius-sm, 10px);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background .15s ease, border-color .15s ease;
+}
+#br-close:hover { background: rgba(255, 255, 255, .15); border-color: rgba(255, 255, 255, .6); }
+#br-close svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
 
-/* Faner */
-.bv-faner { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(16,19,23,.08); background: #fff; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); }
-.bv-faner button { display: grid; justify-items: center; gap: 2px; padding: 8px 2px; border: 0; border-radius: 12px; background: none; color: #8b929b; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: color .15s, background .15s; }
-.bv-faner button svg { width: 21px; height: 21px; }
-.bv-faner button:hover { background: #f4f5f6; color: #3b4149; }
-.bv-faner button[aria-current="page"] { color: #101317; }
-#bv-vindu :focus-visible { outline: 2px solid #101317; outline-offset: 2px; }
-.bv-topp :focus-visible { outline-color: #fff !important; }
+/* ── Meldingar ─────────────────────────────────────────────── */
+#br-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 14px 10px;
+  background: var(--c-tint, #f5f7fb);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(11, 18, 32, .16) transparent;
+  overscroll-behavior: contain;
+}
+#br-messages::-webkit-scrollbar { width: 4px; }
+#br-messages::-webkit-scrollbar-track { background: transparent; }
+#br-messages::-webkit-scrollbar-thumb { background: rgba(11, 18, 32, .16); border-radius: 4px; }
 
-/* Mobil: hele skjermen */
+.br-msg {
+  display: flex;
+  flex-direction: column;
+  animation: brMsgIn .2s ease forwards;
+}
+@keyframes brMsgIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.br-bubble-msg {
+  max-width: 88%;
+  padding: 10px 13px;
+  border-radius: 12px;
+  border-bottom-left-radius: 4px;
+  background: var(--c-surface, #fff);
+  border: 1px solid var(--c-line, #e7ebf2);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--c-ink, #0b1220);
+  overflow-wrap: anywhere;
+}
+.br-bubble-msg a {
+  color: var(--c-primary, #cf410d);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+}
+.br-bubble-msg a:hover { color: var(--c-primary-deep, #a5330a); }
+
+/* Brukarmeldingar: høgrestilte, lys tone av primærfargen */
+.br-msg.br-user { align-items: flex-end; }
+.br-msg.br-user .br-bubble-msg {
+  background: var(--c-primary-soft, #fdeee7);
+  border-color: rgba(31, 95, 191, .22);
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 4px;
+}
+
+/* Skriveindikator: tre pulserande prikkar */
+.br-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 20px;
+}
+.br-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c-muted, #5d6b80);
+  animation: brDot 1.1s infinite ease-in-out;
+}
+.br-dot:nth-child(2) { animation-delay: .15s; }
+.br-dot:nth-child(3) { animation-delay: .3s; }
+@keyframes brDot {
+  0%, 60%, 100% { transform: translateY(0); opacity: .45; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* ── Startknappar ──────────────────────────────────────────── */
+#br-buttons {
+  padding: 4px 14px 14px;
+  background: var(--c-tint, #f5f7fb);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex-shrink: 0;
+}
+#br-buttons:empty { display: none; }
+.br-btn {
+  padding: 9px 14px;
+  border-radius: var(--radius-sm, 10px);
+  border: 1.5px solid var(--c-line, #e7ebf2);
+  background: var(--c-surface, #fff);
+  color: var(--c-ink, #0b1220);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.br-btn:hover {
+  background: var(--c-primary-soft, #fdeee7);
+  border-color: var(--c-primary, #cf410d);
+  color: var(--c-primary-deep, #a5330a);
+}
+.br-btn:active { transform: scale(.98); }
+
+/* ── Inputrad ──────────────────────────────────────────────── */
+#br-inputrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--c-line, #e7ebf2);
+  background: var(--c-surface, #fff);
+  flex-shrink: 0;
+}
+#br-input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm, 10px);
+  border: 1.5px solid var(--c-line, #e7ebf2);
+  background: var(--c-tint, #f5f7fb);
+  color: var(--c-ink, #0b1220);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+#br-input::placeholder { color: var(--c-muted, #5d6b80); }
+#br-input:focus {
+  background: var(--c-surface, #fff);
+  border-color: var(--c-primary, #cf410d);
+  box-shadow: 0 0 0 3px rgba(31, 95, 191, .18);
+}
+#br-input:disabled { opacity: .55; }
+#br-send {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: var(--radius-sm, 10px);
+  border: none;
+  background: var(--c-primary, #cf410d);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background .15s ease, transform .12s ease, opacity .15s ease;
+}
+#br-send:hover { background: var(--c-primary-deep, #a5330a); }
+#br-send:active { transform: scale(.96); }
+#br-send:disabled { opacity: .55; cursor: default; transform: none; }
+#br-send svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── Personvern-line under inputfeltet ─────────────────────── */
+#br-footnote {
+  padding: 0 14px 10px;
+  background: var(--c-surface, #fff);
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--c-muted, #5d6b80);
+  text-align: center;
+  flex-shrink: 0;
+}
+#br-footnote a {
+  color: var(--c-muted, #5d6b80);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+#br-footnote a:hover { color: var(--c-primary, #cf410d); }
+
+/* ── Redusert bevegelse ────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  #br-window, #br-bubble, .br-msg, .br-dot,
+  #br-bubble .br-icon-chat, #br-bubble .br-icon-close {
+    transition: none;
+    animation: none;
+  }
+  .br-dot { opacity: .7; }
+}
+
+/* ── Nettbrett og mobil ────────────────────────────────────── */
+@media (max-width: 768px) {
+  /* «Ring no»-knappen (.floating-call) ligg nede til høgre på ≤768px.
+     Bobla legg seg rett over han i staden for oppå. */
+  #br-bubble {
+    right: 20px;
+    bottom: 82px;
+  }
+  #br-window {
+    right: 20px;
+    bottom: 150px;
+    max-height: min(600px, calc(100vh - 170px));
+  }
+}
+
 @media (max-width: 480px) {
-  #bv-vindu { inset: 0; width: 100%; height: 100dvh; border-radius: 0; box-shadow: none; transform-origin: center bottom; }
-  #bv-boble { right: 14px; bottom: 86px; width: 52px; height: 52px; }
-  #bv-vindu.apen ~ #bv-boble { opacity: 0; pointer-events: none; }
-  .bv-topp { padding-top: calc(14px + env(safe-area-inset-top)); }
-  .bv-hode { padding-top: calc(10px + env(safe-area-inset-top)); }
-  .bv-lukk, .bv-tilbake { width: 44px; height: 44px; }
-  html.bv-apen, html.bv-apen body { overflow: hidden; }
+  /* Heile skjermen. Lukking skjer med knappen i headeren; bobla og
+     «Ring no» blir gøymde medan vindauget er ope. */
+  #br-window {
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    transform-origin: center bottom;
+  }
+  html.br-open #br-bubble,
+  html.br-open .floating-call {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  /* 16px er iOS-grensa: mindre skrift får Safari til å zoome inn heile
+     sida når feltet får fokus. */
+  #br-input { font-size: 16px; }
+  #br-close { width: 44px; height: 44px; }
+  #br-header { padding-top: calc(14px + env(safe-area-inset-top)); }
+  #br-inputrow { padding-bottom: 10px; }
+  #br-footnote { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+  /* Bakgrunnen skal ikkje rulle bak eit fullskjermsvindauge */
+  html.br-open, html.br-open body { overflow: hidden; }
+  /* Nav-en (.nav-header, z-index 100) og mobilmenyen blir gøymde medan
+     chatten er open, så ingenting ligg oppå eller bak headeren. */
+  html.br-open .nav-header,
+  html.br-open .mobile-nav {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
 }
-@media (min-width: 481px) and (max-width: 760px) { #bv-boble { bottom: 86px; } #bv-vindu { bottom: 156px; height: min(620px, calc(100svh - 180px)); } }
-@media (prefers-reduced-motion: reduce) { #bv-vindu, .bv-visning, .bv-msg { transition: none; animation: none !important; } }
-#bv-vindu input:focus-visible, #bv-vindu textarea:focus-visible { outline: none; }
-
-/* Startbildet skal få plass uten at man må rulle */
-.bv-topp { padding: 14px 14px 62px 20px; }
-.bv-topp-rad { margin-bottom: 12px; }
-.bv-ansikt-stor { width: 46px; height: 46px; }
-.bv-hei { margin: 10px 0 2px; font-size: 25px; }
-.bv-kort-liste { gap: 8px; margin-top: -46px; padding-bottom: 12px; }
-.bv-kort { padding: 12px 14px 12px 16px; }
-.bv-kort-tekst span { font-size: 14px; }
-.bv-snarveier a { padding: 11px 16px 11px 18px; }
-.bv-skjema { gap: 10px; padding-top: 14px; }
-@media (max-height: 600px), (min-width: 481px) and (max-height: 760px) {
-  .bv-topp { padding-bottom: 54px; }
-  .bv-ansikt-stor { display: none; }
-  .bv-hei { margin-top: 0; font-size: 23px; }
-  .bv-kort-tekst span { display: none; }
-  .bv-luft-innhold { padding: 20px 20px; }
-  .bv-skjema { gap: 8px; padding-top: 10px; }
-  .bv-skjema textarea { min-height: 58px; height: 58px; }
-  .bv-skjema .bv-fot { display: none; }
-  .bv-skjema input:not([type="checkbox"]) { padding-block: 9px; }
-}
-
-/* Ingen neonstrek øverst i vinduet */
-.bv-luftstrek { display: none; }
-
-/* Uten knappelinja nederst (forsiden) står boblen nede i hjørnet */
-@media (max-width: 760px) { body:not(:has(.mobillinje)) #bv-boble { bottom: calc(18px + env(safe-area-inset-bottom)); } }
-@media (min-width: 481px) and (max-width: 760px) { body:not(:has(.mobillinje)) #bv-vindu { bottom: 88px; height: min(620px, calc(100svh - 112px)); } }

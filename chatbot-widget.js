@@ -1,59 +1,60 @@
 (function () {
   'use strict';
 
-  /* ── Chatvinduet til Boska Ventilasjon ───────────────────────
-     Bygd etter mønsteret i Index-chatten: et hjemmebilde med Tommy og
-     svartiden, to valg (KI-assistenten eller melding til Tommy),
-     snarveier og faner nederst. Det som er Boskas eget: Luftsjekken,
-     fem raske spørsmål om ventilasjonen som ender i et råd.
-     KI-svarene kommer fra /api/chat (Cloudflare Pages Function).
-     Meldinger går via Web3Forms til adressen som er registrert på nøkkelen.
-     Alle id-er og klasser har prefikset bv- så ingenting kolliderer med side.css.
+  /* ── Chat for Boska Ventilasjon ────────────────────────────
+     Widgeten snakkar med /api/chat (Cloudflare Pages Function)
+     som proxyar til Anthropic-API-et og streamar svaret som SSE.
+     API-nøkkelen finst berre på tenarsida.
+     Historikken ligg i sessionStorage så samtalen overlever
+     sidebyte, men blir nullstilt når fana blir lukka.
+     Alle id-ar og klassar har prefikset br- så ingenting
+     kolliderer med style.css.
   ────────────────────────────────────────────────────────── */
 
   const API_URL = '/api/chat';
-  const STORE_KEY = 'bv-historikk-v1';
-  const VIEW_KEY = 'bv-visning-v1';
-  const MAX_HISTORY = 24;
+  const STORE_KEY = 'br-history-v1';
+  const MAX_HISTORY = 24;          /* same grense som tenaren */
   const REQUEST_TIMEOUT_MS = 60000;
-  const PHONE_DISPLAY = '941 68 653';
+  const PHONE_DISPLAY = '+47 941 68 653';
   const PHONE_TEL = '+4794168653';
   const EMAIL = 'post@boskavent.no';
+  /* Web3Forms: same offentlege nøkkel som kontaktskjemaet i main.js.
+     E-posten går til adressa som er registrert på nøkkelen (Tommy). */
   const W3F_KEY = '81f9b353-00c0-407b-8bd6-ff39ca14903a';
   const W3F_URL = 'https://api.web3forms.com/submit';
 
-  const STARTERS = ['Hva koster kanalrens?', 'Hvilke områder dekker dere?', 'Hva er en filteravtale?'];
-  const LUFT = [
-    'Føles luften tung eller innestengt?',
-    'Blir det dugg på innsiden av vinduene?',
-    'Blir lukt hengende igjen etter matlaging eller dusjing?',
-    'Bråker anlegget mer enn før?',
-    'Er du usikker på når filteret sist ble byttet?',
+  const WELCOME =
+    'Hei! Spør meg om priser, tjenester, område eller befaring, ' +
+    'så svarer jeg med en gang.';
+  const STARTERS = [
+    'Hva koster det?',
+    'Hvilke områder dekker dere?',
+    'Kan jeg bestille befaring?',
   ];
+  const ERROR_MSG =
+    'Beklager, jeg fikk ikke kontakt med serveren akkurat nå. ' +
+    'Prøv igjen om litt, eller ring oss på ' +
+    '<a href="tel:' + PHONE_TEL + '">' + PHONE_DISPLAY + '</a> ' +
+    'eller send e-post til <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.';
 
-  const I = {
-    lukk: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',
-    tilbake: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>',
-    pil: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
-    send: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
-    hjem: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg>',
-    prat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>',
-    brev: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7.5 7.5 6 7.5-6"/></svg>',
-    luft: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg>',
-    ring: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
-    kalender: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M8 3.5v4M16 3.5v4M4 10h16"/></svg>',
-    lapp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z"/><path d="M14 3.5V8h4M10 12h5M10 15.5h5"/></svg>',
-  };
-  const TOMMY = '<img src="/bilder/tommy-ansikt.webp" alt="" width="240" height="240">';
+  /* Logomerket (dråpe og B) er henta ordrett frå splash-en i index.html
+     og teikna med currentColor, så det blir kvitt på den blå bobla og i
+     headeren utan ekstra nettverkskall. */
+  /* Snakkeboble i boblen (det gamle dråpemerket fra Boska Rør er tatt bort) */
+  const LOGO_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4-.9L3 20l1.1-4.3A8.2 8.2 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg>';
+  const MERKE = '<img src="/bilder/vifte-96.webp" alt="" width="36" height="36" style="width:36px;height:36px;border-radius:50%;display:block">';
 
+  /* Samtalehistorikk i API-format: [{role, content}] */
   let history = [];
   let busy = false;
 
   function loadHistory() {
     try {
       const raw = sessionStorage.getItem(STORE_KEY);
-      const parsed = raw ? JSON.parse(raw) : [];
-      if (Array.isArray(parsed)) history = parsed.slice(-MAX_HISTORY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) history = parsed.slice(-MAX_HISTORY);
+      }
     } catch { history = []; }
   }
   function saveHistory() {
@@ -61,373 +62,371 @@
     try { sessionStorage.setItem(STORE_KEY, JSON.stringify(history)); } catch {}
   }
 
-  /* Modellsvar: alt escapes først, så enkel markdown og klikkbare lenker */
+  /* ── Formatering av modellsvar ─────────────────────────────
+     Alt blir escapa først (XSS-vern), deretter enkel markdown:
+     **feit**, [tekst](sti)-lenkjer, nakne ankerstiar, e-post og
+     telefonnummer blir lenkjer. */
   function escapeHtml(s) {
-    return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    return s.replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+    }[c]));
   }
   function formatMessage(text) {
     const bitar = [];
-    const gjem = (h) => { bitar.push(h); return '\u0000' + (bitar.length - 1) + '\u0000'; };
-    let h = escapeHtml(text);
-    h = h.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
-    h = h.replace(/\[([^\]\n]+)\]\(((?:https?:\/\/|\/|mailto:|tel:)[^\s)]+)\)/g, (_, t, href) =>
-      gjem('<a href="' + href + '"' + (/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : '') + '>' + t + '</a>'));
-    h = h.replace(/([a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,})/gi, (e) => gjem('<a href="mailto:' + e + '">' + e + '</a>'));
-    h = h.replace(/(\+47[\s ]?)?(\d{3})[\s ]?(\d{2})[\s ]?(\d{3})\b/g, (m, p, a, b, c) =>
-      gjem('<a href="tel:+47' + a + b + c + '">' + m + '</a>'));
-    h = h.replace(/\u0000(\d+)\u0000/g, (_, i) => bitar[+i]);
-    return h.replace(/\n/g, '<br>');
+    const gøym = (html) => { bitar.push(html); return '\u0000' + (bitar.length - 1) + '\u0000'; };
+    let html = escapeHtml(text);
+    html = html.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+    /* [tekst](sti): berre interne stiar, https, mailto og tel */
+    html = html.replace(/\[([^\]\n]+)\]\(((?:https?:\/\/|\/|mailto:|tel:)[^\s)]+)\)/g, (_, t, href) =>
+      gøym('<a href="' + href + '"' + (/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : '') + '>' + t + '</a>'));
+    /* Naken sti (/#kontakt, /personvern) som modellen likevel skulle skrive ut */
+    html = html.replace(/(^|[\s(])(\/(?:#[a-z0-9-]+|[a-z0-9-]+\.html(?:#[a-z0-9-]+)?))/g, (_, f, sti) => f + gøym('<a href="' + sti + '">klikk her</a>'));
+    html = html.replace(/([a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,})/gi, (e) => gøym('<a href="mailto:' + e + '">' + e + '</a>'));
+    /* +47 941 68 653 → klikkbar på mobil */
+    html = html.replace(/\+47[\s ]?(\d{3})[\s ]?(\d{2})[\s ]?(\d{3})\b/g, (m, a, b, c) =>
+      gøym('<a href="tel:+47' + a + b + c + '">' + m + '</a>'));
+    html = html.replace(/\u0000(\d+)\u0000/g, (_, i) => bitar[+i]);
+    return html.replace(/\n/g, '<br>');
   }
 
-  function bygg() {
+  /* ── Bygg DOM ───────────────────────────────────────────── */
+  function buildWidget() {
     const bubble = document.createElement('button');
-    bubble.id = 'bv-boble';
+    bubble.id = 'br-bubble';
     bubble.type = 'button';
     bubble.setAttribute('aria-label', 'Åpne chat');
     bubble.setAttribute('aria-expanded', 'false');
-    bubble.setAttribute('aria-controls', 'bv-vindu');
-    bubble.innerHTML = '<span class="bv-ikon-prat">' + I.prat + '</span><span class="bv-ikon-lukk">' + I.lukk + '</span>';
+    bubble.setAttribute('aria-controls', 'br-window');
+    bubble.innerHTML = `
+      <span class="br-icon-chat">${LOGO_SVG}</span>
+      <svg class="br-icon-close" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12"/>
+      </svg>
+      <span id="br-badge" class="br-hidden" aria-hidden="true"></span>`;
 
     const win = document.createElement('div');
-    win.id = 'bv-vindu';
+    win.id = 'br-window';
     win.setAttribute('role', 'dialog');
     win.setAttribute('aria-label', 'Chat med Boska Ventilasjon');
+    win.setAttribute('aria-modal', 'false');
     win.innerHTML = `
-      <div class="bv-visning bv-hjem" data-visning="hjem">
-        <div class="bv-topp">
-          <div class="bv-topp-rad">
-            <span class="bv-merke">Boska Ventilasjon</span>
-            <button type="button" class="bv-lukk" aria-label="Lukk chat">${I.lukk}</button>
-          </div>
-          <span class="bv-ansikt bv-ansikt-stor">${TOMMY}</span>
-          <p class="bv-hei">Hei! Hva kan jeg hjelpe deg med?</p>
-          <p class="bv-svartid">Tommy svarer som regel samme dag</p>
-          <span class="bv-luftstrek" aria-hidden="true"></span>
+      <div id="br-header">
+        <div class="br-mark">${MERKE}</div>
+        <div class="br-header-info">
+          <span class="br-header-name">Boska Ventilasjon</span>
+          <span class="br-header-status">
+            <span class="br-status-dot"></span>
+            Svarer med en gang
+          </span>
         </div>
-        <div class="bv-kort-liste">
-          <button type="button" class="bv-kort bv-kort-hoved" data-til="ki">
-            <span class="bv-kort-tekst"><strong>Spør assistenten</strong><span>Priser, tjenester og område. Svar med en gang.</span></span>
-            <span class="bv-kort-pil">${I.pil}</span>
-          </button>
-          <button type="button" class="bv-kort" data-til="melding">
-            <span class="bv-ansikt">${TOMMY}</span>
-            <span class="bv-kort-tekst"><strong>Send melding til Tommy</strong><span>Legg igjen nummeret, så ringer han deg.</span></span>
-            <span class="bv-kort-pil">${I.pil}</span>
-          </button>
-          <button type="button" class="bv-kort bv-kort-luft" data-til="luft">
-            <span class="bv-kort-ikon">${I.luft}</span>
-            <span class="bv-kort-tekst"><strong>Ta luftsjekken</strong><span>Fem raske spørsmål om ventilasjonen din.</span></span>
-            <span class="bv-kort-pil">${I.pil}</span>
-          </button>
-          <nav class="bv-snarveier" aria-label="Snarveier">
-            <a href="/kontakt">${I.kalender}<span>Bestill gratis befaring</span>${I.pil}</a>
-            <a href="tel:${PHONE_TEL}">${I.ring}<span>Ring ${PHONE_DISPLAY}</span>${I.pil}</a>
-          </nav>
-        </div>
+        <button id="br-close" type="button" aria-label="Lukk chat">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
       </div>
+      <div id="br-messages" aria-live="polite"></div>
+      <div id="br-buttons"></div>
+      <form id="br-inputrow" autocomplete="off">
+        <input id="br-input" type="text" maxlength="1000"
+               placeholder="Skriv et spørsmål …" aria-label="Skriv en melding">
+        <button id="br-send" type="submit" aria-label="Send">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </button>
+      </form>
+      <div id="br-footnote">KI-assistent. Samtalen slettes når du lukker fanen. <a href="/personvern">Personvern</a></div>`;
 
-      <div class="bv-visning bv-ki" data-visning="ki">
-        <div class="bv-hode">
-          <button type="button" class="bv-tilbake" data-til="hjem" aria-label="Tilbake">${I.tilbake}</button>
-          <span class="bv-hode-merke">${I.prat}</span>
-          <span class="bv-hode-tekst"><strong>Boska-assistenten</strong><span>KI. Svarer ut fra det som står på nettsiden.</span></span>
-          <button type="button" class="bv-lukk" aria-label="Lukk chat">${I.lukk}</button>
-        </div>
-        <div id="bv-meldinger" aria-live="polite"></div>
-        <div id="bv-forslag"></div>
-        <button type="button" class="bv-menneske" data-til="melding"><span class="bv-ansikt bv-ansikt-liten">${TOMMY}</span>Vil du heller snakke med Tommy?</button>
-        <form id="bv-skriv" autocomplete="off">
-          <input id="bv-input" type="text" maxlength="1000" placeholder="Skriv et spørsmål" aria-label="Skriv en melding">
-          <button id="bv-send" type="submit" aria-label="Send">${I.send}</button>
-        </form>
-        <p class="bv-fot">Samtalen slettes når du lukker fanen. <a href="/personvern">Personvern</a></p>
-      </div>
-
-      <div class="bv-visning bv-melding" data-visning="melding">
-        <div class="bv-hode">
-          <button type="button" class="bv-tilbake" data-til="hjem" aria-label="Tilbake">${I.tilbake}</button>
-          <span class="bv-ansikt bv-ansikt-hode">${TOMMY}</span>
-          <span class="bv-hode-tekst"><strong>Tommy Boska</strong><span>Svarer som regel samme dag</span></span>
-          <button type="button" class="bv-lukk" aria-label="Lukk chat">${I.lukk}</button>
-        </div>
-        <form class="bv-skjema" novalidate>
-          <input type="checkbox" name="botcheck" class="bv-gjerde" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label>Navn<input name="navn" required autocomplete="name"></label>
-          <label>Telefon<input name="telefon" type="tel" required autocomplete="tel" inputmode="tel"></label>
-          <label><span>Hva gjelder det? <em>valgfritt</em></span><textarea name="melding" rows="3"></textarea></label>
-          <p class="bv-feil" hidden></p>
-          <button type="submit" class="bv-send-melding">Send til Tommy ${I.send}</button>
-          <p class="bv-fot">Tommy bruker opplysningene bare til å ringe deg tilbake.</p>
-        </form>
-        <div class="bv-takk" hidden>
-          <span class="bv-ansikt bv-ansikt-stor">${TOMMY}</span>
-          <h3>Takk! Tommy har fått beskjeden.</h3>
-          <p>Han ringer deg så snart han kan, vanligvis samme dag.</p>
-          <button type="button" class="bv-kort bv-kort-enkel" data-til="hjem"><span class="bv-kort-tekst"><strong>Tilbake til start</strong></span><span class="bv-kort-pil">${I.pil}</span></button>
-        </div>
-      </div>
-
-      <div class="bv-visning bv-luft" data-visning="luft">
-        <div class="bv-hode">
-          <button type="button" class="bv-tilbake" data-til="hjem" aria-label="Tilbake">${I.tilbake}</button>
-          <span class="bv-hode-merke">${I.luft}</span>
-          <span class="bv-hode-tekst"><strong>Luftsjekken</strong><span>Fem spørsmål. Tar et halvt minutt.</span></span>
-          <button type="button" class="bv-lukk" aria-label="Lukk chat">${I.lukk}</button>
-        </div>
-        <div class="bv-luft-fremdrift" aria-hidden="true"><span></span></div>
-        <div class="bv-luft-innhold"></div>
-      </div>
-
-      <nav class="bv-faner" aria-label="Chat">
-        <button type="button" data-til="hjem">${I.hjem}<span>Start</span></button>
-        <button type="button" data-til="ki">${I.prat}<span>Spør</span></button>
-        <button type="button" data-til="melding">${I.brev}<span>Melding</span></button>
-        <button type="button" data-til="luft">${I.luft}<span>Luftsjekk</span></button>
-      </nav>`;
     document.body.appendChild(win);
     document.body.appendChild(bubble);
     return { bubble, win };
   }
 
-  function addBubble(el, html, who) {
-    const m = document.createElement('div');
-    m.className = 'bv-msg' + (who === 'user' ? ' bv-bruker' : '');
-    const b = document.createElement('div');
-    b.className = 'bv-tekst';
-    b.innerHTML = html;
-    m.appendChild(b);
-    el.appendChild(m);
-    el.scrollTop = el.scrollHeight;
-    return b;
+  /* ── Meldingsbobler ────────────────────────────────────── */
+  function addBubble(messagesEl, html, who) {
+    const msg = document.createElement('div');
+    msg.className = 'br-msg' + (who === 'user' ? ' br-user' : '');
+    const bub = document.createElement('div');
+    bub.className = 'br-bubble-msg';
+    bub.innerHTML = html;
+    msg.appendChild(bub);
+    messagesEl.appendChild(msg);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    return bub;
   }
 
+  function addTyping(messagesEl) {
+    const bub = addBubble(
+      messagesEl,
+      '<span class="br-dot"></span><span class="br-dot"></span><span class="br-dot"></span>',
+      'bot'
+    );
+    bub.classList.add('br-typing');
+    bub.setAttribute('aria-label', 'Skriver …');
+    return bub;
+  }
+
+  function renderStarters(buttonsEl, onPick) {
+    buttonsEl.innerHTML = '';
+    STARTERS.forEach((label) => {
+      const btn = document.createElement('button');
+      btn.className = 'br-btn';
+      btn.type = 'button';
+      btn.textContent = label;
+      btn.addEventListener('click', () => onPick(label));
+      buttonsEl.appendChild(btn);
+    });
+  }
+
+  /* ── Send + stream ─────────────────────────────────────── */
+  async function send(text, ui) {
+    text = text.trim();
+    if (busy || !text) return;
+    busy = true;
+    ui.buttonsEl.innerHTML = '';
+    ui.input.disabled = true;
+    ui.sendBtn.disabled = true;
+
+    addBubble(ui.messagesEl, escapeHtml(text), 'user');
+    history.push({ role: 'user', content: text });
+    saveHistory();
+
+    const typing = addTyping(ui.messagesEl);
+    let answer = '';
+    let answerBubble = null;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), REQUEST_TIMEOUT_MS);
+
+    const onText = (t) => {
+      answer += t;
+      if (!answerBubble) {
+        typing.remove();
+        answerBubble = addBubble(ui.messagesEl, '', 'bot');
+      }
+      answerBubble.innerHTML = formatMessage(answer);
+      ui.messagesEl.scrollTop = ui.messagesEl.scrollHeight;
+    };
+
+    try {
+      const lead = await streamChat({ messages: history }, ctrl.signal, onText);
+
+      /* Modellen vil sende beskjed til Tommy. E-posten går frå
+         nettlesaren (Web3Forms tek berre imot kall frå klientsida),
+         og så hentar vi stadfestinga frå modellen. */
+      if (lead) {
+        const ok = await sendLead(lead.lead);
+        if (answer && !/\s$/.test(answer)) onText(' ');
+        try {
+          await streamChat(
+            { messages: history, continuation: { text: lead.text, tool_use: lead.tool_use, ok } },
+            ctrl.signal,
+            onText
+          );
+        } catch {
+          onText(ok
+            ? 'Beskjeden er sendt til Tommy. Han tar kontakt så snart han kan.'
+            : 'Beskjeden ble dessverre ikke sendt. Ring oss på ' + PHONE_DISPLAY + ' eller send e-post til ' + EMAIL + '.');
+        }
+      }
+
+      if (!answer) throw new Error('Tomt svar');
+      history.push({ role: 'assistant', content: answer });
+      saveHistory();
+    } catch (err) {
+      typing.remove();
+      if (answerBubble) answerBubble.remove();
+      /* Rull tilbake brukarmeldinga så historikken held seg gyldig */
+      if (history.length && history[history.length - 1].role === 'user') {
+        history.pop();
+        saveHistory();
+      }
+      addBubble(ui.messagesEl, ERROR_MSG, 'bot');
+    } finally {
+      clearTimeout(timer);
+      busy = false;
+      ui.input.disabled = false;
+      ui.sendBtn.disabled = false;
+      if (isDesktop()) ui.input.focus();
+    }
+  }
+
+  /* POST til /api/chat og les SSE-straumen. Tekst går til onText etter
+     kvart som han kjem. Returnerer br_lead-hendinga om tenaren sende ei,
+     elles null. */
   async function streamChat(payload, signal, onText) {
-    const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal });
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal,
+    });
     if (!res.ok || !res.body) throw new Error('HTTP ' + res.status);
+
     const reader = res.body.getReader();
-    const dec = new TextDecoder();
-    let buf = '';
+    const decoder = new TextDecoder();
+    let buffer = '';
     let lead = null;
+
     for (;;) {
       const { done, value } = await reader.read();
       if (done) break;
-      buf += dec.decode(value, { stream: true });
-      const lines = buf.split('\n');
-      buf = lines.pop();
+      buffer += decoder.decode(value, { stream: true });
+
+      const lines = buffer.split('\n');
+      buffer = lines.pop(); /* siste linje kan vere ufullstendig */
+
       for (const line of lines) {
         if (!line.startsWith('data: ')) continue;
         let ev;
         try { ev = JSON.parse(line.slice(6)); } catch { continue; }
-        if (ev.type === 'content_block_delta' && ev.delta && ev.delta.type === 'text_delta') onText(ev.delta.text);
-        else if (ev.type === 'br_lead' && ev.lead && ev.tool_use) lead = ev;
-        else if (ev.type === 'error') throw new Error(ev.error && ev.error.message);
+
+        if (ev.type === 'content_block_delta' && ev.delta && ev.delta.type === 'text_delta') {
+          onText(ev.delta.text);
+        } else if (ev.type === 'br_lead' && ev.lead && ev.tool_use) {
+          lead = ev;
+        } else if (ev.type === 'error') {
+          throw new Error(ev.error && ev.error.message);
+        }
       }
     }
     return lead;
   }
 
-  async function w3f(felter) {
+  /* Send beskjeden til Tommy via Web3Forms, same teneste og nøkkel som
+     kontaktskjemaet i main.js. Returnerer true når e-posten er sendt. */
+  async function sendLead(lead) {
     const data = new FormData();
     data.append('access_key', W3F_KEY);
-    Object.entries(felter).forEach(([k, v]) => data.append(k, v));
+    data.append('subject', 'Kunde vil bli ringt opp (fra chatboten på nettsiden)');
+    data.append('from_name', 'Chatboten til Boska Ventilasjon');
+    data.append('Navn', lead.namn);
+    data.append('Telefon', lead.telefon);
+    data.append('Hva det gjelder', lead.melding);
+    data.append('Utdrag fra samtalen', lead.transcript || '');
     try {
       const res = await fetch(W3F_URL, { method: 'POST', body: data });
       const json = await res.json();
       return !!(res.ok && json && json.success);
-    } catch { return false; }
+    } catch {
+      return false;
+    }
   }
 
+  function isDesktop() {
+    return window.matchMedia('(min-width: 481px)').matches;
+  }
+
+  /* ── Init ───────────────────────────────────────────────── */
   function init() {
-    const { bubble, win } = bygg();
-    const meldinger = win.querySelector('#bv-meldinger');
-    const forslag = win.querySelector('#bv-forslag');
-    const skriv = win.querySelector('#bv-skriv');
-    const input = win.querySelector('#bv-input');
-    const sendBtn = win.querySelector('#bv-send');
-    const skjema = win.querySelector('.bv-skjema');
-    const takk = win.querySelector('.bv-takk');
-    const luftInnhold = win.querySelector('.bv-luft-innhold');
-    const luftStrek = win.querySelector('.bv-luft-fremdrift span');
-    const desktop = () => window.matchMedia('(min-width: 481px)').matches;
-    let visning = 'hjem';
-    try { visning = sessionStorage.getItem(VIEW_KEY) || 'hjem'; } catch {}
-    let kiTegnet = false;
+    const { bubble, win } = buildWidget();
+    const messagesEl = win.querySelector('#br-messages');
+    const buttonsEl = win.querySelector('#br-buttons');
+    const form = win.querySelector('#br-inputrow');
+    const input = win.querySelector('#br-input');
+    const sendBtn = win.querySelector('#br-send');
+    const badge = bubble.querySelector('#br-badge');
+    const ui = { messagesEl, buttonsEl, input, sendBtn };
+    let opened = false;
 
-    function vis(ny) {
-      visning = ny;
-      win.dataset.visning = ny;
-      try { sessionStorage.setItem(VIEW_KEY, ny); } catch {}
-      win.querySelectorAll('.bv-faner button').forEach((b) => b.setAttribute('aria-current', b.dataset.til === ny ? 'page' : 'false'));
-      if (ny === 'ki') { tegnKi(); if (desktop()) input.focus(); }
-      if (ny === 'luft') startLuft();
-      if (ny === 'melding' && desktop()) setTimeout(() => skjema.navn && skjema.navn.focus(), 60);
-    }
+    loadHistory();
 
-    function tegnKi() {
-      if (kiTegnet) return;
-      kiTegnet = true;
-      addBubble(meldinger, 'Hei! Spør meg om priser, tjenester, område eller befaring, så svarer jeg med en gang.', 'bot');
-      if (!history.length) visForslag();
-      history.forEach((m) => addBubble(meldinger, m.role === 'user' ? escapeHtml(m.content) : formatMessage(m.content), m.role === 'user' ? 'user' : 'bot'));
-    }
-    function visForslag() {
-      forslag.innerHTML = '';
-      STARTERS.forEach((t) => {
-        const b = document.createElement('button');
-        b.type = 'button'; b.className = 'bv-forslag-knapp'; b.textContent = t;
-        b.addEventListener('click', () => send(t));
-        forslag.appendChild(b);
-      });
-    }
-
-    async function send(text) {
-      text = text.trim();
-      if (busy || !text) return;
-      busy = true;
-      forslag.innerHTML = '';
-      input.disabled = true; sendBtn.disabled = true;
-      addBubble(meldinger, escapeHtml(text), 'user');
-      history.push({ role: 'user', content: text });
-      saveHistory();
-      const skriver = addBubble(meldinger, '<span class="bv-prikk"></span><span class="bv-prikk"></span><span class="bv-prikk"></span>', 'bot');
-      skriver.classList.add('bv-skriver');
-      let svar = '';
-      let svarBoble = null;
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), REQUEST_TIMEOUT_MS);
-      const onText = (t) => {
-        svar += t;
-        if (!svarBoble) { skriver.parentElement.remove(); svarBoble = addBubble(meldinger, '', 'bot'); }
-        svarBoble.innerHTML = formatMessage(svar);
-        meldinger.scrollTop = meldinger.scrollHeight;
-      };
-      try {
-        const lead = await streamChat({ messages: history }, ctrl.signal, onText);
-        if (lead) {
-          const ok = await w3f({
-            subject: 'Kunde vil bli ringt opp (fra chatten på nettsiden)', from_name: 'Chatten til Boska Ventilasjon',
-            Navn: lead.lead.namn, Telefon: lead.lead.telefon, 'Hva det gjelder': lead.lead.melding, 'Utdrag fra samtalen': lead.lead.transcript || '',
-          });
-          if (svar && !/\s$/.test(svar)) onText(' ');
-          try {
-            await streamChat({ messages: history, continuation: { text: lead.text, tool_use: lead.tool_use, ok } }, ctrl.signal, onText);
-          } catch {
-            onText(ok ? 'Beskjeden er sendt til Tommy. Han tar kontakt så snart han kan.' : 'Beskjeden ble dessverre ikke sendt. Ring Tommy på ' + PHONE_DISPLAY + ' eller send e-post til ' + EMAIL + '.');
-          }
-        }
-        if (!svar) throw new Error('Tomt svar');
-        history.push({ role: 'assistant', content: svar });
-        saveHistory();
-      } catch {
-        if (skriver.parentElement) skriver.parentElement.remove();
-        if (svarBoble) svarBoble.parentElement.remove();
-        if (history.length && history[history.length - 1].role === 'user') { history.pop(); saveHistory(); }
-        addBubble(meldinger, 'Jeg fikk ikke kontakt akkurat nå. Ring Tommy på <a href="tel:' + PHONE_TEL + '">' + PHONE_DISPLAY + '</a>, eller send melding til Tommy.', 'bot');
-      } finally {
-        clearTimeout(timer);
-        busy = false; input.disabled = false; sendBtn.disabled = false;
-        if (desktop()) input.focus();
+    function renderExisting() {
+      addBubble(messagesEl, WELCOME, 'bot');
+      if (history.length === 0) {
+        renderStarters(buttonsEl, (label) => send(label, ui));
+      } else {
+        history.forEach((m) => {
+          addBubble(
+            messagesEl,
+            m.role === 'user' ? escapeHtml(m.content) : formatMessage(m.content),
+            m.role === 'user' ? 'user' : 'bot'
+          );
+        });
       }
     }
 
-    /* Luftsjekken */
-    let svarene = [];
-    function startLuft() { svarene = []; tegnLuft(); }
-    function tegnLuft() {
-      const n = svarene.length;
-      luftStrek.style.width = (n / LUFT.length) * 100 + '%';
-      if (n < LUFT.length) {
-        luftInnhold.innerHTML = `
-          <p class="bv-luft-teller">Spørsmål ${n + 1} av ${LUFT.length}</p>
-          <p class="bv-luft-sporsmal">${LUFT[n]}</p>
-          <div class="bv-luft-valg">
-            <button type="button" data-svar="ja">Ja</button>
-            <button type="button" data-svar="nei">Nei</button>
-          </div>`;
-        luftInnhold.querySelectorAll('[data-svar]').forEach((b) => b.addEventListener('click', () => { svarene.push(b.dataset.svar === 'ja'); tegnLuft(); }));
-        return;
+    function open() {
+      win.classList.add('br-open');
+      bubble.classList.add('br-open');
+      bubble.setAttribute('aria-expanded', 'true');
+      badge.classList.add('br-hidden');
+      /* br-open på <html> lèt CSS-en låse bakgrunnsrullinga og gøyme
+         nav-en når vindauget dekkjer heile skjermen på mobil. */
+      document.documentElement.classList.add('br-open');
+      if (!opened) {
+        opened = true;
+        renderExisting();
       }
-      const ja = svarene.filter(Boolean).length;
-      const [tittel, tekst] = ja === 0
-        ? ['Det høres bra ut.', 'Ingen av tegnene passet. Husk at filteret må byttes jevnlig. Med en filteravtale minner Tommy deg på det.']
-        : ja <= 2
-          ? ['Det kan være lurt å få anlegget sett på.', 'Du svarte ja på ' + ja + ' av 5. Service eller kanalrens med innregulering kan være nok. På en gratis befaring får du et ærlig svar.']
-          : ['Anlegget bør ses på.', 'Du svarte ja på ' + ja + ' av 5. Bestill en gratis befaring, så får du et ærlig svar på hva som trengs, og et tydelig tilbud.'];
-      luftInnhold.innerHTML = `
-        <p class="bv-luft-teller">Resultat</p>
-        <p class="bv-luft-sporsmal">${tittel}</p>
-        <p class="bv-luft-tekst">${tekst}</p>
-        <div class="bv-luft-handling">
-          <button type="button" class="bv-send-melding" data-befaring>Be Tommy ringe meg ${I.pil}</button>
-          <a href="/artikler/tegn-pa-at-ventilasjonen-trenger-service">Les mer om tegnene</a>
-          <button type="button" class="bv-lenkeknapp" data-pa-nytt>Ta sjekken på nytt</button>
-        </div>`;
-      luftInnhold.querySelector('[data-befaring]').addEventListener('click', () => {
-        const valgte = LUFT.filter((_, i) => svarene[i]);
-        skjema.melding.value = 'Luftsjekken: ja på ' + ja + ' av 5' + (valgte.length ? ': ' + valgte.map((q) => q.replace('?', '').toLowerCase()).join('; ') : '') + '. Jeg vil gjerne ha en gratis befaring.';
-        vis('melding');
-      });
-      luftInnhold.querySelector('[data-pa-nytt]').addEventListener('click', startLuft);
+      /* Ikkje auto-fokus på mobil: fokus opnar tastaturet oppå eit vindauge
+         som nett gleid inn. */
+      if (isDesktop()) input.focus();
     }
 
-    /* Melding til Tommy */
-    skjema.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const feil = skjema.querySelector('.bv-feil');
-      feil.hidden = true;
-      const navn = skjema.navn.value.trim();
-      const tlf = skjema.telefon.value.trim();
-      if (!navn || !tlf) { feil.textContent = 'Skriv navn og telefonnummer, så ringer Tommy deg.'; feil.hidden = false; return; }
-      const knapp = skjema.querySelector('.bv-send-melding');
-      knapp.classList.add('sender'); knapp.disabled = true;
-      const ok = await w3f({
-        subject: 'Melding fra chatten på nettsiden', from_name: 'Chatten til Boska Ventilasjon',
-        Navn: navn, Telefon: tlf, Melding: skjema.melding.value.trim(), botcheck: skjema.botcheck.checked ? 'on' : '',
-      });
-      knapp.classList.remove('sender'); knapp.disabled = false;
-      if (ok) { skjema.reset(); skjema.hidden = true; takk.hidden = false; }
-      else { feil.innerHTML = 'Meldingen ble ikke sendt. Ring <a href="tel:' + PHONE_TEL + '">' + PHONE_DISPLAY + '</a> eller send e-post til <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.'; feil.hidden = false; }
-    });
-    takk.querySelector('[data-til="hjem"]').addEventListener('click', () => { takk.hidden = true; skjema.hidden = false; vis('hjem'); });
-
-    /* Åpne og lukke */
-    function apne() {
-      win.classList.add('apen'); bubble.classList.add('apen');
-      bubble.setAttribute('aria-expanded', 'true'); bubble.setAttribute('aria-label', 'Lukk chat');
-      document.documentElement.classList.add('bv-apen');
-      vis(visning);
-    }
-    function lukk() {
-      win.classList.remove('apen'); bubble.classList.remove('apen');
-      bubble.setAttribute('aria-expanded', 'false'); bubble.setAttribute('aria-label', 'Åpne chat');
-      document.documentElement.classList.remove('bv-apen');
+    function close() {
+      win.classList.remove('br-open');
+      bubble.classList.remove('br-open');
+      bubble.setAttribute('aria-expanded', 'false');
+      document.documentElement.classList.remove('br-open');
       bubble.focus();
     }
-    bubble.addEventListener('click', () => (win.classList.contains('apen') ? lukk() : apne()));
-    win.addEventListener('click', (e) => {
-      const til = e.target.closest('[data-til]');
-      if (til && !til.closest('.bv-takk')) vis(til.dataset.til);
-      if (e.target.closest('.bv-lukk')) lukk();
+
+    bubble.addEventListener('click', () => {
+      win.classList.contains('br-open') ? close() : open();
     });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && win.classList.contains('apen')) lukk(); });
-    skriv.addEventListener('submit', (e) => { e.preventDefault(); const t = input.value; input.value = ''; send(t); });
-    meldinger.addEventListener('click', (e) => {
-      const a = e.target.closest('a[href^="/"]');
-      if (a && !desktop()) lukk();
+    win.querySelector('#br-close').addEventListener('click', close);
+    document.querySelectorAll('[data-open-chat]').forEach((b) => b.addEventListener('click', open));
+
+    /* Lenkjer til ankerpunkt på same side: rull dit med same 64px-offset
+       som main.js bruker for nav-en, og lukk chatten på mobil der
+       vindauget dekkjer heile sida. */
+    messagesEl.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="/#"], a[href^="#"]');
+      if (!a) return;
+      const id = a.getAttribute('href').split('#')[1];
+      const target = id && document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      if (!isDesktop()) close();
+      window.history.replaceState(null, '', '#' + id);
+      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 64, behavior: 'smooth' });
     });
-    document.querySelectorAll('[data-apne-chat]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); apne(); }));
-    loadHistory();
-    win.dataset.visning = visning;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = input.value;
+      input.value = '';
+      send(text, ui);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && win.classList.contains('br-open')) close();
+    });
+
+    setTimeout(() => {
+      if (!opened) badge.classList.remove('br-hidden');
+    }, 4000);
   }
 
+  /* Stilarket blir lasta med media="print" og bytt til all ved onload,
+     så det ikkje blokkerer rendering. Blir vindauget sett inn i DOM-en
+     før CSS-en er framme, ligg det ustyla i sideflyten eit augneblink og
+     gjev layout shift. Vent difor til stilarket er lasta. */
   function whenStyled(fn) {
     const link = document.querySelector('link[href*="chatbot-widget.css"]');
     if (!link || link.media === 'all' || link.media === '') { fn(); return; }
     let done = false;
     const go = () => { if (!done) { done = true; fn(); } };
     link.addEventListener('load', go, { once: true });
-    setTimeout(go, 3000);
+    link.addEventListener('error', go, { once: true });
+    setTimeout(go, 3000); /* aldri utan chat om onload skulle utebli */
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => whenStyled(init));
-  else whenStyled(init);
+
+  function start() { whenStyled(init); }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
 })();

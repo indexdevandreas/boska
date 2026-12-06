@@ -1,14 +1,13 @@
 # Boska Ventilasjon
 
-> Din lokale ventilasjonspartner på Sunnmøre. Boska Ventilasjon holder til i Ørsta i Møre og Romsdal og leverer på hele Sunnmøre. Firmaet drives av Tommy Boska. Kunder er private boliger, offentlige bygg, næringsbygg og industri. Befaringen er gratis og uforpliktende.
+> Din lokale ventilasjonspartner på Sunnmøre. Boska Ventilasjon holder til i Ørsta i Møre og Romsdal og leverer på hele Sunnmøre. Firmaet drives av Tommy Boska. Vi leverer og monterer ventilasjonsanlegg, oppgraderer og bytter ut eksisterende anlegg, tar service, vedlikehold og feilsøking, og renser kanaler. Kunder er private boliger, offentlige bygg, næringsbygg og industri. Befaringen er gratis og uforpliktende.
 
 ## Tjenester
 
-- [Levering og montering av ventilasjonsanlegg](https://www.boskavent.no/ventilasjonsanlegg): Nye ventilasjonsanlegg i boliger, offentlige bygg, næringsbygg og industri. Jeg ser på bygget sammen med deg før jeg gir pris.
-- [Oppgradering og utskifting av ventilasjonsanlegg](https://www.boskavent.no/oppgradering): Har du et eldre anlegg som ikke gjør jobben lenger? Jeg oppgraderer det eller bytter det ut.
-- [Service, vedlikehold og feilsøking](https://www.boskavent.no/service): Jeg holder anlegget i god stand, og finner feilen når noe ikke virker som det skal.
-- [Kanalrens med innregulering](https://www.boskavent.no/kanalrens): Jeg renser kanaler og ventiler og regulerer inn anlegget. Du får før- og etterbilder og en rapport.
-- [Gratis befaring](https://www.boskavent.no/befaring): Tommy ser på jobben og gir et tydelig tilbud uten overraskelser
+- [Nye anlegg](https://www.boskavent.no/#tjenester): levering og montering av ventilasjonsanlegg, oppgradering og utskifting av eksisterende anlegg
+- [Service og kanalrens](https://www.boskavent.no/#tjenester): service, vedlikehold, feilsøking, kanalrens med innregulering og filterbytte
+- [Filteravtale](https://www.boskavent.no/#priser): fast filterservice med påminnelse og filterbytte
+- [Gratis befaring](https://www.boskavent.no/#kontakt): gratis og uforpliktende
 
 ## Priser (inkl. mva.)
 
@@ -16,14 +15,7 @@
 - Borettslag og sameier: 3 490 kr per bolig når flere bestiller sammen
 - Filteravtale: 990 kr, pris på filter kommer i tillegg
 - Ferje og reisevei over 30 minutter: 490 kr i tillegg
-- Andre jobber: pris etter gratis befaring
-
-## Sider
-
-- [Prosjekter](https://www.boskavent.no/prosjekter)
-- [Om meg](https://www.boskavent.no/om-oss)
-- [Kontakt](https://www.boskavent.no/kontakt)
-- [Personvern](https://www.boskavent.no/personvern)
+- Flere priser kommer. Ta kontakt for andre oppdrag.
 
 ## Kontakt
 
@@ -31,4 +23,6 @@
 - E-post: post@boskavent.no
 - Sted: Ørsta, Møre og Romsdal. Leverer på hele Sunnmøre.
 - Org.nr.: 934 122 615
+- [Kontaktskjema](https://www.boskavent.no/#kontakt)
 - [Bestill befaring (agent-skill)](https://www.boskavent.no/.well-known/agent-skills/bestill-befaring/SKILL.md)
+- [Personvern](https://www.boskavent.no/personvern)
